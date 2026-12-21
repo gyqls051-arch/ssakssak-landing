@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>음원 코드 분석 무료 — 싹싹김치 음원 코드 냠냠 (조성·BPM·코드 진행 추출)</title>
+<title>음원 코드 분석 무료 — 싹싹곡분석 (조성·BPM·코드 진행 추출)</title>
 <meta name="description" content="mp3·wav 음원 파일을 넣으면 코드 진행과 조성(키), BPM을 자동으로 분석하는 무료 프로그램. 결과를 텍스트·이미지·MIDI로 내보내기 — 기타 채보·카피 시작점으로. 가입 없이 바로 쓰는 Windows 도구.">
 <meta name="theme-color" content="#faf7f1">
 <link rel="canonical" href="https://www.ssakkimchi.com/chord-analyzer.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="싹싹김치">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="음원 코드 분석 무료 — 싹싹김치 음원 코드 냠냠">
+<meta property="og:title" content="음원 코드 분석 무료 — 싹싹곡분석">
 <meta property="og:description" content="음원을 넣으면 코드 진행·조성·BPM이 풀립니다. MIDI 내보내기까지.">
 <meta property="og:url" content="https://www.ssakkimchi.com/chord-analyzer.html">
 <meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"싹싹김치 음원 코드 냠냠","url":"https://www.ssakkimchi.com/chord-analyzer.html","image":"https://www.ssakkimchi.com/og-image.png","description":"mp3·wav 음원에서 코드 진행·조성·BPM을 자동 분석하고 텍스트·이미지·MIDI로 내보내는 무료 음악 분석 도구.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.1","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"downloadUrl":"https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer.exe","publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"싹싹곡분석","url":"https://www.ssakkimchi.com/chord-analyzer.html","image":"https://www.ssakkimchi.com/og-image.png","description":"mp3·wav 음원에서 코드 진행·조성·BPM을 자동 분석하고 텍스트·이미지·MIDI로 내보내는 무료 음악 분석 도구.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.4","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"downloadUrl":"https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer-Setup.exe","publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"영상 도구","item":"https://www.ssakkimchi.com/archive.html#cat-video"},{"@type":"ListItem","position":3,"name":"음원 코드 냠냠"}]}
@@ -63,7 +63,7 @@
               <a class="dd-item" href="video-downloader.html"><b>비디오 다운로더</b><span>1800+ 사이트 영상 저장</span></a>
               <a class="dd-item" href="player.html"><b>플레이어</b><span>가볍고 빠른 동영상 재생</span></a>
               <a class="dd-item" href="compressor.html"><b>비디오 압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
-              <a class="dd-item" href="chord-analyzer.html"><b>음원 코드 냠냠</b><span>노래→코드·조성·BPM</span></a>
+              <a class="dd-item" href="chord-analyzer.html"><b>싹싹곡분석</b><span>노래→코드·조성·BPM</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서 도구</div>
@@ -167,19 +167,21 @@
             영상 도구
           </span>
           <span class="beta-chip">베타</span>
-          <span class="ver-chip">v1.0.1</span>
+          <span class="ver-chip">v1.0.4</span>
         </div>
-        <h1>싹싹김치 음원 코드 냠냠</h1>
+        <h1>싹싹곡분석</h1>
         <span class="pen" style="color:var(--yellow-ink)">노래를 넣으면, 코드가 풀립니다.</span>
         <p class="desc">mp3·wav·flac 음원을 넣으면 <b>코드 진행</b>과 <b>조성(키)</b>, <b>BPM</b>을 자동으로 분석합니다. 코드 타임라인을 눈으로 보고, 결과를 텍스트·이미지·MIDI로 내보내세요 — 기타 채보·카피의 첫 단서로 딱 좋습니다.</p>
         <div class="prod-cta">
-          <a class="btn btn-primary" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer.exe" download>
+          <a class="btn btn-primary" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer-Setup.exe" download>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5"/></svg>
-            Windows용 무료 다운로드
+            Windows용 설치판 다운로드
           </a>
+          <a class="btn btn-ghost" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/download/v1.0.4/SsakSsakChordAnalyzer-Portable.zip" download>무설치 ZIP</a>
           <a class="btn btn-ghost" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest" target="_blank" rel="noopener">릴리즈 노트</a>
         </div>
-        <div class="prod-meta">단일 실행 파일 · 설치 불필요 · Windows 10/11</div>
+        <div class="prod-meta"><span>설치판 · 98,240,600바이트 · Windows 10/11</span> · 무료</div>
+        <p class="prod-meta"><a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/download/v1.0.4/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/download/v1.0.4/SsakSsakChordAnalyzer-1.0.4-lgpl-sources.zip">LGPL 오디오 대응 소스 ZIP</a></p>
       </div>
       <img class="prod-hero-img" src="img/hero-chord.webp" width="1100" height="730" alt="음원 코드 냠냠 화면 — 코드 진행 타임라인" fetchpriority="high">
     </header>
@@ -208,16 +210,26 @@
     </section>
 
     <!-- INSTALL -->
+    <section class="panel">
+      <h2>v1.0.4에서 바뀐 점</h2>
+      <p class="guide-intro">이전 이름은 음원 코드 냠냠입니다. 이전 단일 실행판에서 설치판으로 옮기려면 새 설치 파일을 한 번 직접 실행하세요. 설정과 최근 분석은 이어서 사용할 수 있습니다.</p>
+      <div class="feat">
+        <div><b>전자피아노로 코드 듣기</b>분석이 끝나면 <b>코드 듣기</b> 단추로 코드 진행을 들을 수 있습니다.</div>
+        <div><b>설치판과 무설치판</b>설치판은 설치와 제거를 지원합니다. 무설치판은 ZIP을 풀고 안의 실행 파일을 실행합니다.</div>
+        <div><b>앱 내 업데이트</b>설치판은 새 버전이 있을 때 업데이트 안내의 서명과 설치 파일의 SHA-256을 검증합니다.</div>
+      </div>
+    </section>
+
     <section class="panel" id="install">
       <h2>사용 방법</h2>
       <div class="steps">
         <div class="step">
           <span class="step-no">1</span>
-          <div class="step-body">위 <b>다운로드</b> 버튼으로 받은 <code>SsakSsakChordAnalyzer.exe</code>를 실행하세요. 설치 과정이 없는 단일 파일입니다.</div>
+          <div class="step-body">위 <b>Windows용 설치판 다운로드</b>로 <code>SsakSsakChordAnalyzer-Setup.exe</code>를 받아 확인한 뒤 설치 안내를 따르세요. 무설치판을 선택했다면 ZIP을 풀고 안의 <code>SsakSsakChordAnalyzer.exe</code>를 실행하세요.</div>
         </div>
         <div class="step">
           <span class="step-no">2</span>
-          <div class="step-body">"Windows의 PC 보호" 파란 창이 뜨면 <b>추가 정보 → 실행</b>. 서명 없는 개인 개발 프로그램이라 나오는 정상 안내예요.</div>
+          <div class="step-body">설치판의 Authenticode 서명이 없어 Windows 경고가 나타날 수 있습니다. <a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest" target="_blank" rel="noopener">공식 GitHub 릴리스</a>에서 받았는지 확인하고 PowerShell의 <code>Get-FileHash</code>로 아래 SHA-256과 대조하세요. 값이 다르거나 백신이 악성 파일로 막으면 실행하지 마세요.<br><code style="overflow-wrap:anywhere">5832548e71840e183f77001eb92f5a3ca0f2a9ed97d23c0d2f1d908b2cc818ee</code></div>
         </div>
         <div class="step">
           <span class="step-no">3</span>
