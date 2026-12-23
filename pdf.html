@@ -2,21 +2,38 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 합치기 무료 — 분할·압축까지 설치 없이 (싹싹김치 PDF 도구)</title>
-<meta name="description" content="PDF 합치기, 페이지 분할·추출, 용량 줄이기, 이미지→PDF 변환까지. 파일을 서버에 올리지 않고 브라우저에서 100% 처리하는 무료 PDF 도구. 무제한·무광고·설치 불필요.">
+<meta name="description" content="PDF 합치기, 페이지 분할·추출, 용량 줄이기, 이미지→PDF, PDF→JPG·PNG, 페이지 회전·삭제·순서·쪽 번호까지. 파일을 서버에 올리지 않고 브라우저에서 100% 처리하는 무료 PDF 도구. 무제한·설치 불필요.">
 <meta name="theme-color" content="#faf7f1">
 <link rel="canonical" href="https://www.ssakkimchi.com/pdf.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="싹싹김치">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="PDF 합치기·분할·압축 무료 — 싹싹김치">
-<meta property="og:description" content="업로드 없이 브라우저에서 바로. PDF 합치기·분할·압축·이미지 변환 무료 도구.">
+<meta property="og:description" content="업로드 없이 브라우저에서 바로. PDF 합치기·분할·압축·이미지 변환·페이지 정리 무료 도구.">
 <meta property="og:url" content="https://www.ssakkimchi.com/pdf.html">
 <meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 PDF 도구","url":"https://www.ssakkimchi.com/pdf.html","image":"https://www.ssakkimchi.com/og-image.png","description":"PDF 합치기·분할·압축·이미지 변환을 브라우저 안에서 처리하는 무료 도구. 파일 업로드 없이 100% 로컬 처리.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 PDF 도구","url":"https://www.ssakkimchi.com/pdf.html","image":"https://www.ssakkimchi.com/og-image.png","description":"PDF 합치기·분할·압축·이미지 변환·페이지 정리를 브라우저 안에서 처리하는 무료 도구. 파일 업로드 없이 100% 로컬 처리.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"문서 도구","item":"https://www.ssakkimchi.com/archive.html#cat-doc"},{"@type":"ListItem","position":3,"name":"PDF 도구"}]}
@@ -24,12 +41,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PDF 합치기가 정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 무제한 무료이며 파일을 서버에 업로드하지 않고 브라우저 안에서 처리합니다."}},{"@type":"Question","name":"파일이 서버에 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리가 브라우저 메모리 안에서 일어나며 네트워크로 파일이 나가지 않습니다."}}]}
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="ssak.css?v=2d97cfe0">
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
 <script>
   (function(){
     var KEY='ssak-theme', root=document.documentElement;
@@ -47,8 +63,7 @@
     };
   })();
 </script>
-<script defer src="ssak.js?v=d3cfb39c"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="ssak.js?v=1fe11504"></script>
 <style>
   .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
@@ -89,44 +104,100 @@
   .btn-ghost.disabled{pointer-events:none;opacity:.45}
   .prog-wrap{margin-top:14px;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;display:none}
   .prog-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s ease}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:16px}
+  .pgcard{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+  .pgcard.pgdel{opacity:.45}
+  .pgthumb{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--card);border-radius:8px}
+  .pgthumb img{max-width:100%;max-height:100%;transition:transform .15s ease}
+  .pglabel{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .pgbtns{display:flex;gap:4px}.pgbtns .fbtn{width:26px;height:26px;font-size:12px}.pgbtns .fbtn:disabled{opacity:.35;cursor:not-allowed}
+  .pg-sel,.pg-num{font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;outline:none}.pg-num{width:84px;margin-left:6px}
+  #pgOpts[hidden],.btn[hidden]{display:none}
   @media (max-width:620px){.tool{padding:22px 16px}}
 </style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-in">
-      <a href="index.html" class="brand"><span class="brand-mark">🥬</span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
       <div class="nav-links">
-        <div class="dd">
-          <button class="navlink dd-btn" aria-haspopup="true" aria-expanded="false">자료실
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dd-menu" aria-label="다운로드 소프트웨어">
-            <div class="dd-group">
-              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상 도구</div>
-              <a class="dd-item" href="video-downloader.html"><b>비디오 다운로더</b><span>1800+ 사이트 영상 저장</span></a>
-              <a class="dd-item" href="player.html"><b>플레이어</b><span>가볍고 빠른 동영상 재생</span></a>
-              <a class="dd-item" href="compressor.html"><b>비디오 압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
-              <a class="dd-item" href="chord-analyzer.html"><b>음원 코드 냠냠</b><span>노래→코드·조성·BPM</span></a>
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
             </div>
-            <div class="dd-group">
-              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서 도구</div>
-              <a class="dd-item" href="hangeul-viewer.html"><b>한글뷰어</b><span>HWP·PDF·오피스 한 창에서</span></a>
-            </div>
-            <div class="dd-group">
-              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면 도구</div>
-              <a class="dd-item" href="capture.html"><b>캡처</b><span>캡처·녹화·GIF·OCR</span></a>
-              <a class="dd-item" href="macro.html"><b>마우스 매크로</b><span>예약·반복 자동 클릭</span></a>
-            </div>
-            <a class="dd-all" href="archive.html">자료실 한눈에 보기 →</a>
           </div>
-        </div>
-        <div class="dd">
-          <button class="navlink dd-btn" aria-haspopup="true" aria-expanded="false">웹 도구
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dd-menu dd-right" aria-label="설치 없이 바로 쓰는 웹 도구">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
             <div class="dd-group">
               <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
               <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
@@ -137,21 +208,36 @@
               <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
               <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
               <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
               <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
               <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
               <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
               <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
               <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
               <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
               <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
               <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
               <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
@@ -160,14 +246,14 @@
               <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
               <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
               <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
-              <a class="dd-item" href="domino/index.html"><b>도미노 아트</b><span>3D 도미노 시뮬레이션</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
             </div>
-            <a class="dd-all" href="archive.html">자료실에서 전부 보기 →</a>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
           </div>
         </div>
-
-        <a class="navlink nav-hide-m" href="archive.html#install">설치 방법</a>
-        <a class="navlink nav-hide-m" href="terms.html">이용약관</a>
         <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
           <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
           <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
@@ -197,7 +283,7 @@
         </div>
         <h1>PDF 도구</h1>
         <span class="pen" style="color:var(--green-ink)">합치고, 나누고, 줄이고 — 다 여기서.</span>
-        <p class="desc">PDF 합치기·페이지 추출·용량 줄이기·이미지 변환. 다른 사이트처럼 파일을 업로드하지 않아요 — <b>전부 이 창 안에서 끝납니다.</b> 횟수 제한도 없습니다.</p>
+        <p class="desc">PDF 합치기·페이지 추출·용량 줄이기·이미지 변환·페이지 정리(회전·삭제·순서·쪽 번호). 다른 사이트처럼 파일을 업로드하지 않아요 — <b>전부 이 창 안에서 끝납니다.</b> 횟수 제한도 없습니다.</p>
       </div>
       <img class="prod-hero-img" src="img/hero-pdf.webp" width="1100" height="730" alt="PDF 도구 일러스트 — 문서 합치기·자르기" fetchpriority="high">
     </header>
@@ -208,6 +294,8 @@
         <button class="tab" data-tab="split" role="tab">분할·페이지 추출</button>
         <button class="tab" data-tab="compress" role="tab">용량 줄이기</button>
         <button class="tab" data-tab="imgpdf" role="tab">이미지→PDF</button>
+        <button class="tab" data-tab="toimg" role="tab">PDF→이미지</button>
+        <button class="tab" data-tab="pages" role="tab">페이지 정리</button>
       </div>
 
       <!-- ═══ 합치기 ═══ -->
@@ -311,6 +399,75 @@
           <button class="btn btn-ghost btn-sm" id="clearImg">목록 비우기</button>
         </div>
       </div>
+
+      <!-- ═══ PDF→이미지 (2026-12-18) ═══ -->
+      <div class="tabpane" id="pane-toimg">
+        <div class="drop" id="dropToimg" role="button" tabindex="0">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5L6 20"/></svg>
+          <div class="drop-main">PDF 파일 하나를 놓거나 클릭해서 선택</div>
+          <div class="drop-sub">페이지를 JPG·PNG 이미지로 저장합니다 (여러 쪽이면 ZIP)</div>
+          <input type="file" id="inToimg" accept=".pdf" hidden>
+        </div>
+        <ul class="flist" id="toimgList"></ul>
+        <div class="field">
+          <label>이미지 형식</label>
+          <div class="seg">
+            <label><input type="radio" name="tiFmt" value="jpg" checked> JPG (용량 작음)</label>
+            <label><input type="radio" name="tiFmt" value="png"> PNG (글자 선명)</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>화질</label>
+          <div class="seg">
+            <label><input type="radio" name="tiScale" value="1.5"> 보통 (108dpi)</label>
+            <label><input type="radio" name="tiScale" value="2" checked> 선명 (144dpi)</label>
+            <label><input type="radio" name="tiScale" value="3"> 아주 선명 (216dpi)</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tiRange">페이지 범위 (비우면 전체)</label>
+          <input type="text" id="tiRange" placeholder="예: 1-3, 5" spellcheck="false">
+        </div>
+        <div class="prog-wrap" id="progToimg"><div class="prog-bar" id="barToimg"></div></div>
+        <div class="status-line" role="status" aria-live="polite"><span class="dot" id="dotToimg"></span><span id="stToimg">PDF를 선택하세요</span></div>
+        <div class="err-box" id="errToimg" role="alert"></div>
+        <div class="tool-row">
+          <button class="btn btn-primary" id="btnToimg" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5"/></svg>
+            이미지로 저장
+          </button>
+          <button class="btn btn-ghost btn-sm" id="cancelToimg" hidden>멈추기</button>
+        </div>
+      </div>
+
+      <!-- ═══ 페이지 정리: 회전·삭제·순서·쪽 번호 (2026-12-18) ═══ -->
+      <div class="tabpane" id="pane-pages">
+        <div class="drop" id="dropPages" role="button" tabindex="0">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="13" rx="1.5"/><path d="M8 20h10a2 2 0 0 0 2-2V8"/></svg>
+          <div class="drop-main">PDF 파일 하나를 놓거나 클릭해서 선택</div>
+          <div class="drop-sub">쪽을 돌리고, 지우고, 순서를 바꾸고, 쪽 번호를 넣습니다</div>
+          <input type="file" id="inPages" accept=".pdf" hidden>
+        </div>
+        <ul class="flist" id="pagesList"></ul>
+        <div class="pgrid" id="pgGrid"></div>
+        <div class="field" id="pgOpts" hidden>
+          <label for="pgNum">쪽 번호 넣기</label>
+          <div class="seg">
+            <select id="pgNum" class="pg-sel"><option value="">넣지 않음</option><option value="center">아래 가운데</option><option value="right">아래 오른쪽</option></select>
+            <label>시작 번호 <input type="number" id="pgStart" value="1" min="0" max="9999" class="pg-num"></label>
+          </div>
+        </div>
+        <div class="prog-wrap" id="progPages"><div class="prog-bar" id="barPages"></div></div>
+        <div class="status-line" role="status" aria-live="polite"><span class="dot" id="dotPages"></span><span id="stPages">PDF를 선택하세요</span></div>
+        <div class="err-box" id="errPages" role="alert"></div>
+        <div class="tool-row">
+          <button class="btn btn-primary" id="btnPages" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5"/></svg>
+            정리한 PDF 저장
+          </button>
+          <button class="btn btn-ghost btn-sm" id="resetPages" hidden>처음 상태로</button>
+        </div>
+      </div>
     </section>
 
     <section class="notice">
@@ -320,7 +477,8 @@
       </div>
       <ul>
         <li>모든 처리는 브라우저 안에서만 일어납니다. 파일이 서버로 전송되지 않아 개인정보 문서도 안심하고 쓸 수 있어요.</li>
-        <li>암호(비밀번호)가 걸린 PDF는 열 수 없습니다. 수백 페이지 문서는 브라우저 메모리를 많이 씁니다.</li>
+        <li>암호(비밀번호)나 편집 제한이 걸린 PDF는 합치거나 나눌 수 없습니다. 수백 페이지 문서는 브라우저 메모리를 많이 씁니다.</li>
+        <li>「PDF→이미지」는 쪽마다 그림으로 그려 저장하므로 쪽이 많거나 화질이 높으면 시간이 걸리고 메모리를 많이 써요. 「페이지 정리」는 원본을 바꾸지 않고 새 PDF 로 저장하며, 쪽 번호는 영문·숫자로만 넣습니다.</li>
         <li>엔진: <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a>·<a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a> (MIT·Apache-2.0). 도구는 '있는 그대로' 제공됩니다. <a href="terms.html">이용약관</a></li>
       </ul>
     </section>
@@ -334,20 +492,24 @@
       <div class="rail-label">SPONSORED</div>
       <div class="banner-box">
         <span class="ad-tag">AD</span>
-        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener" aria-label="OFFCUT 광고"></a>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
         <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
       </div>
     </div>
   </main>
 
   <footer>
-    <div class="foot-brand"><span class="foot-mark">🥬</span>싹싹김치</div>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
     <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
-    <div class="foot-beta">🚧 지금은 <b>베타</b>예요 — 사이트도 프로그램도 계속 다듬는 중입니다. 오류나 아쉬운 점은 언제든 알려주세요.</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
     <div class="foot-links">
       <a class="foot-link" href="archive.html">자료실</a>
       <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
       <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
       <span>·</span>
       <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
     </div>
@@ -374,14 +536,54 @@ function st(dotId,txtId,msg,kind){
   document.getElementById(txtId).textContent=msg;
   var d=document.getElementById(dotId);d.className="dot";if(kind)d.classList.add(kind);
 }
+/* 작업 중에는 그 탭의 파일을 바꾸지 못하게 한다. 바꾸면 앞 파일의 결과가 새 이름으로 저장될 수 있다 */
+var busy={};
+function locked(tab){
+  if(busy[tab])err('err'+tab,'지금 작업이 끝난 뒤에 파일을 바꿀 수 있어요.');
+  return busy[tab];
+}
+/* 암호나 편집 제한이 걸린 PDF 는 pdf-lib 이 풀지 못한다. 억지로 열면 빈 쪽이 나오므로 여는 자리에서 막는다 */
+function pdfErr(msg){var e=new Error(msg);e._pdfMsg=true;return e;}
+function lockedPdf(name){
+  return pdfErr("'"+name+"'에 암호나 편집 제한이 걸려 있어 쓸 수 없어요. 암호를 알고 있다면 크롬 같은 프로그램에서 파일을 연 뒤, 인쇄 메뉴에서 'PDF로 저장'을 골라 암호 없는 사본을 만들어 넣어 주세요. 암호를 모르면 파일을 만든 사람에게 제한 없는 사본을 부탁해 주세요.");
+}
+function brokenPdf(name){
+  return pdfErr("'"+name+"'을(를) 열 수 없어요. 파일이 손상됐거나 지원하지 않는 PDF 형식일 수 있어요.");
+}
+function emptyPdf(name){
+  return pdfErr("'"+name+"'에는 페이지가 없어요(0페이지). 내용이 있는 정상 PDF 파일을 선택해 주세요.");
+}
+function isLocked(buf){
+  var b=new Uint8Array(buf),k=[47,69,110,99,114,121,112,116]; /* "/Encrypt" */
+  for(var i=b.indexOf(47);i>=0;i=b.indexOf(47,i+1)){
+    for(var j=1;j<8&&b[i+j]===k[j];j++);
+    if(j===8)return true;
+  }
+  return false;
+}
+function openPdf(buf,name){
+  return PL.PDFDocument.load(buf,{ignoreEncryption:true}).then(function(doc){
+    if(doc.isEncrypted)throw lockedPdf(name);
+    var pages;
+    try{
+      pages=doc.getPageCount();
+      if(pages>0)doc.getPages();
+    }catch(e){
+      throw isLocked(buf)?lockedPdf(name):brokenPdf(name);
+    }
+    if(!pages||pages<1)throw emptyPdf(name);
+    return doc;
+  },function(){throw isLocked(buf)?lockedPdf(name):brokenPdf(name);});
+}
 function wireDrop(dropId,inputId,onFiles){
+  var tab=inputId.slice(2);
   var d=document.getElementById(dropId),inp=document.getElementById(inputId);
   d.addEventListener('click',function(){inp.click();});
   d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});
-  inp.addEventListener('change',function(){onFiles(Array.prototype.slice.call(inp.files));inp.value="";});
+  inp.addEventListener('change',function(){if(!locked(tab))onFiles(Array.prototype.slice.call(inp.files));inp.value="";});
   ['dragover','dragenter'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('over');});});
   ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('over');});});
-  d.addEventListener('drop',function(e){onFiles(Array.prototype.slice.call(e.dataTransfer.files));});
+  d.addEventListener('drop',function(e){if(!locked(tab))onFiles(Array.prototype.slice.call(e.dataTransfer.files));});
 }
 function fileItem(file,extra,cbs){
   var li=document.createElement('li');li.className='fitem';
@@ -402,13 +604,13 @@ function makeZip(entries){
   entries.forEach(function(e){
     var nameBytes=enc.encode(e.name),data=e.data;
     var lh=new DataView(new ArrayBuffer(30));
-    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0,true);
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);
     lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0,true);
     lh.setUint32(14,crc32(data),true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);
     lh.setUint16(26,nameBytes.length,true);lh.setUint16(28,0,true);
     parts.push(lh.buffer,nameBytes,data);
     var ch=new DataView(new ArrayBuffer(46));
-    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
     ch.setUint32(16,crc32(data),true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);
     ch.setUint16(28,nameBytes.length,true);ch.setUint32(42,offset,true);
     central.push(ch.buffer,nameBytes);
@@ -427,26 +629,25 @@ function crc32(data){
   for(var j=0;j<data.length;j++)crc=CRC_T[(crc^data[j])&0xFF]^(crc>>>8);
   return (crc^0xFFFFFFFF)>>>0;
 }
-function parseRanges(str,max){
-  var out=[],seen={};
-  str.split(',').forEach(function(part){
-    var p=part.trim();if(!p)return;
-    var m=p.match(/^(\d+)\s*-\s*(\d+)$/);
-    if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t;}for(var i=a;i<=b&&i<=max;i++){if(i>=1&&!seen[i]){seen[i]=1;out.push(i-1);}}}
-    else{var n=parseInt(p,10);if(n>=1&&n<=max&&!seen[n]){seen[n]=1;out.push(n-1);}}
-  });
-  return out;
-}
+/* "1-3, 5" 를 쪽 묶음으로 읽는다. 한 칸이라도 잘못되면 그 칸을 알려 주고 멈춘다 */
 function parseRangeGroups(str,max){
   var groups=[];
+  str=str.trim().replace(/\s*,$/,'');  // 맨 끝에 남은 쉼표 하나는 봐준다
+  if(!str)throw new Error('페이지 범위를 입력하세요 (예: 1-3, 5)');
   str.split(',').forEach(function(part){
-    var p=part.trim();if(!p)return;
-    var m=p.match(/^(\d+)\s*-\s*(\d+)$/),g=[];
-    if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t;}for(var i=a;i<=b&&i<=max;i++)if(i>=1)g.push(i-1);}
-    else{var n=parseInt(p,10);if(n>=1&&n<=max)g.push(n-1);}
-    if(g.length)groups.push(g);
+    var p=part.trim();
+    if(!p)throw new Error("'"+str+"'에 쉼표 사이가 빈 곳이 있어요. 빠진 쪽이 없는지 보고 1-3, 5 처럼 적어 주세요.");
+    var m=/^(\d+)(?:\s*[-~]\s*(\d+))?$/.exec(p);
+    if(!m)throw new Error("'"+p+"'은(는) 쪽 번호로 읽을 수 없어요. 1-3, 5 처럼 숫자로 적어 주세요.");
+    var a=+m[1],b=m[2]?+m[2]:a;
+    if(Math.min(a,b)<1||Math.max(a,b)>max)throw new Error("'"+p+"'은(는) 이 문서에 없는 쪽이에요. 1부터 "+max+"까지 적어 주세요.");
+    var g=[];for(var i=Math.min(a,b);i<=Math.max(a,b);i++)g.push(i-1);
+    groups.push(g);
   });
   return groups;
+}
+function parseRanges(str,max){
+  return [].concat.apply([],parseRangeGroups(str,max)).filter(function(n,i,all){return all.indexOf(n)===i;});
 }
 
 /* ─── 탭 ─── */
@@ -464,12 +665,12 @@ function renderMerge(){
   var ul=document.getElementById('mergeList');ul.innerHTML='';
   mergeFiles.forEach(function(f,i){
     ul.appendChild(fileItem(f.file,f.pages+'페이지',[
-      {label:'↑',title:'위로',fn:function(){if(i>0){var t=mergeFiles[i-1];mergeFiles[i-1]=mergeFiles[i];mergeFiles[i]=t;renderMerge();}}},
-      {label:'↓',title:'아래로',fn:function(){if(i<mergeFiles.length-1){var t=mergeFiles[i+1];mergeFiles[i+1]=mergeFiles[i];mergeFiles[i]=t;renderMerge();}}},
-      {label:'✕',title:'제거',fn:function(){mergeFiles.splice(i,1);renderMerge();}}
+      {label:'↑',title:'위로',fn:function(){if(!locked('Merge')&&i>0){var t=mergeFiles[i-1];mergeFiles[i-1]=mergeFiles[i];mergeFiles[i]=t;renderMerge();}}},
+      {label:'↓',title:'아래로',fn:function(){if(!locked('Merge')&&i<mergeFiles.length-1){var t=mergeFiles[i+1];mergeFiles[i+1]=mergeFiles[i];mergeFiles[i]=t;renderMerge();}}},
+      {label:'✕',title:'제거',fn:function(){if(locked('Merge'))return;mergeFiles.splice(i,1);renderMerge();}}
     ]));
   });
-  document.getElementById('btnMerge').disabled=mergeFiles.length<2;
+  document.getElementById('btnMerge').disabled=busy.Merge||mergeFiles.length<2;
   st('dotMerge','stMerge',mergeFiles.length?mergeFiles.length+'개 파일 · 합계 '+mergeFiles.reduce(function(s,f){return s+f.pages;},0)+'페이지':'PDF를 추가하세요 (2개 이상)',mergeFiles.length?'ready':null);
 }
 wireDrop('dropMerge','inMerge',function(files){
@@ -479,23 +680,23 @@ wireDrop('dropMerge','inMerge',function(files){
   st('dotMerge','stMerge','페이지 수 읽는 중…','busy');
   Promise.all(pdfFiles.map(function(f){
     return f.arrayBuffer().then(function(b){
-      return PL.PDFDocument.load(b,{ignoreEncryption:true}).then(function(doc){
+      return openPdf(b,f.name).then(function(doc){
         return {file:f,bytes:b,pages:doc.getPageCount()};
       });
     });
   })).then(function(items){
     mergeFiles=mergeFiles.concat(items);renderMerge();
-  }).catch(function(e){err('errMerge','읽지 못한 파일이 있습니다: '+(e.message||e)+' (암호 PDF는 지원하지 않아요)');renderMerge();});
+  }).catch(function(e){err('errMerge',e&&e._pdfMsg?e.message:'PDF 파일을 읽지 못했어요. 파일이 손상됐거나 지원하지 않는 형식일 수 있어요.');if(!busy.Merge)renderMerge();});
 });
-document.getElementById('clearMerge').addEventListener('click',function(){mergeFiles=[];renderMerge();});
+document.getElementById('clearMerge').addEventListener('click',function(){if(locked('Merge'))return;mergeFiles=[];renderMerge();});
 document.getElementById('btnMerge').addEventListener('click',function(){
-  clearErr('errMerge');var btn=this;btn.disabled=true;
+  clearErr('errMerge');var btn=this;btn.disabled=true;busy.Merge=true;
   st('dotMerge','stMerge','합치는 중…','busy');
   PL.PDFDocument.create().then(function(out){
     var chain=Promise.resolve();
     mergeFiles.forEach(function(it){
       chain=chain.then(function(){
-        return PL.PDFDocument.load(it.bytes,{ignoreEncryption:true}).then(function(src){
+        return openPdf(it.bytes,it.file.name).then(function(src){
           return out.copyPages(src,src.getPageIndices()).then(function(pages){
             pages.forEach(function(p){out.addPage(p);});
           });
@@ -505,36 +706,41 @@ document.getElementById('btnMerge').addEventListener('click',function(){
     return chain.then(function(){return out.save();});
   }).then(function(bytes){
     saveBlob(new Blob([bytes],{type:'application/pdf'}),'merged.pdf');
-    st('dotMerge','stMerge','완료 — merged.pdf 저장됨','ready');btn.disabled=false;
-  }).catch(function(e){err('errMerge','합치기 실패: '+(e.message||e));st('dotMerge','stMerge','실패','error');btn.disabled=false;});
+    st('dotMerge','stMerge','완료 — merged.pdf 저장됨','ready');btn.disabled=busy.Merge=false;
+  }).catch(function(e){err('errMerge','합치기 실패: '+(e.message||e));st('dotMerge','stMerge','실패','error');btn.disabled=busy.Merge=false;});
 });
 
 /* ═══ 2) 분할 ═══ */
-var splitFile=null,splitBytes=null,splitPages=0;
+var splitFile=null,splitBytes=null,splitPages=0,splitPick=0;
 function renderSplit(){
   var ul=document.getElementById('splitList');ul.innerHTML='';
-  if(splitFile){
-    ul.appendChild(fileItem(splitFile,splitPages+'페이지',[{label:'✕',title:'제거',fn:function(){splitFile=null;splitBytes=null;renderSplit();}}]));
+  if(splitFile&&splitPages>0){
+    ul.appendChild(fileItem(splitFile,splitPages+'페이지',[{label:'✕',title:'제거',fn:function(){if(locked('Split'))return;splitPick++;splitFile=null;splitBytes=null;splitPages=0;renderSplit();}}]));
     document.getElementById('splitHint').textContent='1~'+splitPages+' 페이지 중에서 고르세요';
-  }else{document.getElementById('splitHint').textContent='';}
-  document.getElementById('btnSplit').disabled=!splitFile;
+  }else{splitFile=null;splitBytes=null;splitPages=0;document.getElementById('splitHint').textContent='';}
+  document.getElementById('btnSplit').disabled=busy.Split||!splitFile||splitPages<1;
   st('dotSplit','stSplit',splitFile?splitPages+'페이지 문서 준비됨':'PDF를 선택하세요',splitFile?'ready':null);
 }
 wireDrop('dropSplit','inSplit',function(files){
   clearErr('errSplit');var f=files[0];
   if(!f||!/\.pdf$/i.test(f.name)){err('errSplit','PDF 파일 하나를 선택하세요.');return;}
   st('dotSplit','stSplit','읽는 중…','busy');
-  f.arrayBuffer().then(function(b){return PL.PDFDocument.load(b,{ignoreEncryption:true});}).then(function(doc){
-    splitFile=f;splitBytes=null;splitPages=doc.getPageCount();renderSplit();
-    f.arrayBuffer().then(function(b){splitBytes=b;});
-  }).catch(function(e){err('errSplit','읽기 실패: '+(e.message||e)+' (암호 PDF는 지원하지 않아요)');renderSplit();});
+  /* 잇달아 고르면 마지막에 고른 파일만 남긴다. 파일·내용·쪽 수는 늘 함께 바꾼다 */
+  var pick=++splitPick;
+  splitFile=null;splitBytes=null;splitPages=0;document.getElementById('btnSplit').disabled=true;
+  f.arrayBuffer().then(function(b){
+    return openPdf(b,f.name).then(function(doc){
+      if(pick!==splitPick)return;
+      var pages=doc.getPageCount();
+      if(!pages||pages<1)throw emptyPdf(f.name);
+      splitFile=f;splitBytes=b;splitPages=pages;renderSplit();
+    });
+  }).catch(function(e){if(pick!==splitPick)return;splitFile=null;splitBytes=null;splitPages=0;renderSplit();err('errSplit',e&&e._pdfMsg?e.message:brokenPdf(f.name).message);});
 });
 document.getElementById('btnSplit').addEventListener('click',function(){
-  clearErr('errSplit');var btn=this;btn.disabled=true;
+  clearErr('errSplit');var btn=this;btn.disabled=true;busy.Split=true;
   st('dotSplit','stSplit','처리 중…','busy');
-  Promise.resolve(splitBytes||splitFile.arrayBuffer()).then(function(b){
-    splitBytes=b;return PL.PDFDocument.load(b,{ignoreEncryption:true});
-  }).then(function(src){
+  openPdf(splitBytes,splitFile.name).then(function(src){
     var mode=document.querySelector('input[name=splitMode]:checked').value;
     var base=splitFile.name.replace(/\.pdf$/i,'');
     if(mode==='all'){
@@ -551,7 +757,6 @@ document.getElementById('btnSplit').addEventListener('click',function(){
     }
     if(mode==='each'){
       var groups=parseRangeGroups(document.getElementById('rangeInput').value,splitPages);
-      if(!groups.length)throw new Error('페이지 범위를 입력하세요 (예: 1-3, 5)');
       return Promise.all(groups.map(function(g,gi){
         return PL.PDFDocument.create().then(function(d){
           return d.copyPages(src,g).then(function(pg){pg.forEach(function(p){d.addPage(p);});return d.save();});
@@ -562,22 +767,21 @@ document.getElementById('btnSplit').addEventListener('click',function(){
       });
     }
     var idx=parseRanges(document.getElementById('rangeInput').value,splitPages);
-    if(!idx.length)throw new Error('페이지 범위를 입력하세요 (예: 1-3, 5)');
     return PL.PDFDocument.create().then(function(d){
       return d.copyPages(src,idx).then(function(pg){pg.forEach(function(p){d.addPage(p);});return d.save();});
     }).then(function(bytes){
       saveBlob(new Blob([bytes],{type:'application/pdf'}),base+'_extract.pdf');
       return '완료 — '+idx.length+'페이지 추출 저장';
     });
-  }).then(function(msg){st('dotSplit','stSplit',msg,'ready');btn.disabled=false;})
-    .catch(function(e){err('errSplit',e.message||String(e));st('dotSplit','stSplit','실패','error');btn.disabled=false;});
+  }).then(function(msg){st('dotSplit','stSplit',msg,'ready');btn.disabled=busy.Split=false;})
+    .catch(function(e){err('errSplit',e.message||String(e));st('dotSplit','stSplit','실패','error');btn.disabled=busy.Split=false;});
 });
 
 /* ═══ 3) 압축 ═══ */
 var compFile=null;
 function renderComp(){
   var ul=document.getElementById('compList');ul.innerHTML='';
-  if(compFile)ul.appendChild(fileItem(compFile,null,[{label:'✕',title:'제거',fn:function(){compFile=null;renderComp();}}]));
+  if(compFile)ul.appendChild(fileItem(compFile,null,[{label:'✕',title:'제거',fn:function(){if(locked('Comp'))return;compFile=null;renderComp();}}]));
   document.getElementById('btnComp').disabled=!compFile;
   st('dotComp','stComp',compFile?compFile.name+' 준비됨':'PDF를 선택하세요',compFile?'ready':null);
 }
@@ -588,15 +792,15 @@ wireDrop('dropComp','inComp',function(files){
 });
 document.getElementById('btnComp').addEventListener('click',function(){
   if(!compFile||!window.pdfjsLib)return;
-  clearErr('errComp');var btn=this;btn.disabled=true;
+  clearErr('errComp');var btn=this,file=compFile;btn.disabled=true;busy.Comp=true;
   var level=document.querySelector('input[name=cLevel]:checked').value;
   var scale={light:2.0,mid:1.4,max:1.0}[level],q={light:0.85,mid:0.7,max:0.5}[level];
   var wrap=document.getElementById('progComp'),bar=document.getElementById('barComp');
   wrap.style.display='block';bar.style.width='0%';
   var srcBytes,out,i=0,total=0;
-  compFile.arrayBuffer().then(function(b){
+  file.arrayBuffer().then(function(b){
     srcBytes=b;
-    return pdfjsLib.getDocument({data:b.slice(0)}).promise;
+    return pdfjsLib.getDocument({isEvalSupported:false,data:b.slice(0)}).promise;
   }).then(function(pdf){
     total=pdf.numPages;
     st('dotComp','stComp','0/'+total+' 페이지 처리 중…','busy');
@@ -607,14 +811,15 @@ document.getElementById('btnComp').addEventListener('click',function(){
       i++;
       if(i>total)return pdf;
       return pdf.getPage(i).then(function(page){
-        var vp=page.getViewport({scale:scale});
-        var cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+        /* 강도는 그림 해상도만 바꾼다. 종이 크기는 원본 쪽(배율 1, 단위 pt) 그대로다 */
+        var vp=page.getViewport({scale:scale}),paper=page.getViewport({scale:1});
+        var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
         return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){
           return new Promise(function(res){cv.toBlob(res,'image/jpeg',q);});
         }).then(function(blob){return blob.arrayBuffer();}).then(function(buf){
           return out.embedJpg(buf).then(function(img){
-            var pt=out.addPage([vp.width*72/96,vp.height*72/96]);
-            pt.drawImage(img,{x:0,y:0,width:vp.width*72/96,height:vp.height*72/96});
+            var pt=out.addPage([paper.width,paper.height]);
+            pt.drawImage(img,{x:0,y:0,width:paper.width,height:paper.height});
             bar.style.width=Math.round(i/total*100)+'%';
             st('dotComp','stComp',i+'/'+total+' 페이지 처리 중…','busy');
             return nextPage(pdf);
@@ -624,11 +829,15 @@ document.getElementById('btnComp').addEventListener('click',function(){
     }
     return nextPage(pdf);
   }).then(function(){return out.save({useObjectStreams:true});}).then(function(bytes){
-    var ratio=Math.round((1-bytes.length/srcBytes.byteLength)*100);
-    saveBlob(new Blob([bytes],{type:'application/pdf'}),compFile.name.replace(/\.pdf$/i,'')+'_small.pdf');
-    st('dotComp','stComp','완료 — '+fmt(srcBytes.byteLength)+' → '+fmt(bytes.length)+' ('+(ratio>0?ratio+'% 줄었어요':'용량 변화 없음')+')','ready');
-    wrap.style.display='none';btn.disabled=false;
-  }).catch(function(e){err('errComp','압축 실패: '+(e.message||e));st('dotComp','stComp','실패','error');wrap.style.display='none';btn.disabled=false;});
+    var before=srcBytes.byteLength,ratio=Math.floor((1-bytes.length/before)*100);  // 99.6% 를 100% 로 올리지 않는다
+    wrap.style.display='none';btn.disabled=busy.Comp=false;
+    if(bytes.length>=before){
+      st('dotComp','stComp','저장하지 않았어요. 원본('+fmt(before)+')이 줄인 결과('+fmt(bytes.length)+')보다 작거나 같으니 원본을 그대로 쓰세요','ready');
+      return;
+    }
+    saveBlob(new Blob([bytes],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'_small.pdf');
+    st('dotComp','stComp','완료 — '+fmt(before)+' → '+fmt(bytes.length)+' ('+(ratio>0?ratio+'%':'1% 미만')+' 줄었어요)','ready');
+  }).catch(function(e){err('errComp',e&&e.name==='PasswordException'?lockedPdf(file.name).message:'압축 실패: '+(e.message||e));st('dotComp','stComp','실패','error');wrap.style.display='none';btn.disabled=busy.Comp=false;});
 });
 
 /* ═══ 4) 이미지→PDF ═══ */
@@ -637,9 +846,9 @@ function renderImg(){
   var ul=document.getElementById('imgList');ul.innerHTML='';
   imgFiles.forEach(function(f,i){
     ul.appendChild(fileItem(f,null,[
-      {label:'↑',title:'위로',fn:function(){if(i>0){var t=imgFiles[i-1];imgFiles[i-1]=imgFiles[i];imgFiles[i]=t;renderImg();}}},
-      {label:'↓',title:'아래로',fn:function(){if(i<imgFiles.length-1){var t=imgFiles[i+1];imgFiles[i+1]=imgFiles[i];imgFiles[i]=t;renderImg();}}},
-      {label:'✕',title:'제거',fn:function(){imgFiles.splice(i,1);renderImg();}}
+      {label:'↑',title:'위로',fn:function(){if(!locked('Img')&&i>0){var t=imgFiles[i-1];imgFiles[i-1]=imgFiles[i];imgFiles[i]=t;renderImg();}}},
+      {label:'↓',title:'아래로',fn:function(){if(!locked('Img')&&i<imgFiles.length-1){var t=imgFiles[i+1];imgFiles[i+1]=imgFiles[i];imgFiles[i]=t;renderImg();}}},
+      {label:'✕',title:'제거',fn:function(){if(locked('Img'))return;imgFiles.splice(i,1);renderImg();}}
     ]));
   });
   document.getElementById('btnImg').disabled=!imgFiles.length;
@@ -651,9 +860,9 @@ wireDrop('dropImg','inImg',function(files){
   if(!ok.length){err('errImg','JPG·PNG 이미지만 추가할 수 있어요.');return;}
   imgFiles=imgFiles.concat(ok);renderImg();
 });
-document.getElementById('clearImg').addEventListener('click',function(){imgFiles=[];renderImg();});
+document.getElementById('clearImg').addEventListener('click',function(){if(locked('Img'))return;imgFiles=[];renderImg();});
 document.getElementById('btnImg').addEventListener('click',function(){
-  clearErr('errImg');var btn=this;btn.disabled=true;
+  clearErr('errImg');var btn=this;btn.disabled=true;busy.Img=true;
   st('dotImg','stImg','PDF 만드는 중…','busy');
   PL.PDFDocument.create().then(function(doc){
     var chain=Promise.resolve();
@@ -669,8 +878,189 @@ document.getElementById('btnImg').addEventListener('click',function(){
     return chain.then(function(){return doc.save();});
   }).then(function(bytes){
     saveBlob(new Blob([bytes],{type:'application/pdf'}),'images.pdf');
-    st('dotImg','stImg','완료 — images.pdf 저장됨','ready');btn.disabled=false;
-  }).catch(function(e){err('errImg','실패: '+(e.message||e));st('dotImg','stImg','실패','error');btn.disabled=false;});
+    st('dotImg','stImg','완료 — images.pdf 저장됨','ready');btn.disabled=busy.Img=false;
+  }).catch(function(e){err('errImg','실패: '+(e.message||e));st('dotImg','stImg','실패','error');btn.disabled=busy.Img=false;});
+});
+/* ═══ 5) PDF→이미지 (2026-12-18) — PDF.js 로 쪽을 그려 JPG·PNG 로 저장한다 ═══ */
+var tiFile=null,tiCancel=false;
+function renderTi(){
+  var ul=document.getElementById('toimgList');ul.innerHTML='';
+  if(tiFile)ul.appendChild(fileItem(tiFile,null,[{label:'✕',title:'제거',fn:function(){if(locked('Toimg'))return;tiFile=null;renderTi();}}]));
+  document.getElementById('btnToimg').disabled=!tiFile;
+  st('dotToimg','stToimg',tiFile?tiFile.name+' 준비됨':'PDF를 선택하세요',tiFile?'ready':null);
+}
+wireDrop('dropToimg','inToimg',function(files){
+  clearErr('errToimg');var f=files[0];
+  if(!f||!/\.pdf$/i.test(f.name)){err('errToimg','PDF 파일 하나를 선택하세요.');return;}
+  tiFile=f;renderTi();
+});
+document.getElementById('cancelToimg').addEventListener('click',function(){tiCancel=true;});
+document.getElementById('btnToimg').addEventListener('click',function(){
+  if(!tiFile)return;
+  if(!window.pdfjsLib){err('errToimg','PDF 읽는 부품을 불러오지 못했어요. 새로고침(F5) 후 다시 시도해 주세요.');return;}
+  clearErr('errToimg');var btn=this,file=tiFile,cancel=document.getElementById('cancelToimg');
+  var fmtKind=document.querySelector('input[name=tiFmt]:checked').value,mime=fmtKind==='png'?'image/png':'image/jpeg',ext=fmtKind==='png'?'png':'jpg';
+  var scale=parseFloat(document.querySelector('input[name=tiScale]:checked').value);
+  var wrap=document.getElementById('progToimg'),bar=document.getElementById('barToimg');
+  btn.disabled=true;busy.Toimg=true;tiCancel=false;cancel.hidden=false;wrap.style.display='block';bar.style.width='0%';
+  var pdfDoc,list,done=0,files=[];
+  var bytesSum=0;
+  function finish(){wrap.style.display='none';btn.disabled=busy.Toimg=false;cancel.hidden=true;if(pdfDoc&&pdfDoc.destroy){try{pdfDoc.destroy();}catch(e){}}pdfDoc=null;}
+  file.arrayBuffer().then(function(b){return pdfjsLib.getDocument({isEvalSupported:false,data:b}).promise;}).then(function(pdf){
+    pdfDoc=pdf;var rng=document.getElementById('tiRange').value.trim();
+    if(rng){try{parseRanges(rng,pdf.numPages);}catch(re){re._pdfMsg=true;throw re;}}
+    list=rng?parseRanges(rng,pdf.numPages).sort(function(a,b){return a-b;}):Array.from({length:pdf.numPages},function(_,i){return i;});
+    st('dotToimg','stToimg','0/'+list.length+' 쪽 그리는 중…','busy');
+    var base=file.name.replace(/\.pdf$/i,''),pad=String(pdf.numPages).length;
+    return list.reduce(function(chain,pi){return chain.then(function(){
+      if(tiCancel)return;
+      return pdf.getPage(pi+1).then(function(page){
+        var s=scale,vp=page.getViewport({scale:s}),m=Math.max(vp.width,vp.height);
+        if(m>8000){s=s*8000/m;vp=page.getViewport({scale:s});}  /* 브라우저가 못 그리는 크기는 줄인다 */
+        var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+        var c=cv.getContext('2d');if(mime==='image/jpeg'){c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);}
+        return page.render({canvasContext:c,viewport:vp}).promise.then(function(){
+          return new Promise(function(res,rej){cv.toBlob(function(bl){cv.width=cv.height=0;bl?res(bl):rej(new Error('이미지를 만들지 못했어요(메모리 부족일 수 있어요)'));},mime,0.9);});
+        });
+      }).then(function(bl){
+        return bl.arrayBuffer().then(function(buf){
+          bytesSum+=buf.byteLength;if(bytesSum>700*1048576)throw new Error('MEM_LIMIT');
+          files.push({name:base+'_'+String(pi+1).padStart(pad,'0')+'.'+ext,data:new Uint8Array(buf)});
+          done++;bar.style.width=Math.round(done/list.length*100)+'%';
+          st('dotToimg','stToimg',done+'/'+list.length+' 쪽 그리는 중…','busy');
+        });
+      });
+    });},Promise.resolve());
+  }).then(function(){
+    finish();
+    if(tiCancel){st('dotToimg','stToimg','멈췄어요 — 다시 하려면 「이미지로 저장」을 누르세요','ready');return;}
+    if(files.length===1){saveBlob(new Blob([files[0].data],{type:mime}),files[0].name);}
+    else saveBlob(makeZip(files),file.name.replace(/\.pdf$/i,'')+'_images.zip');
+    st('dotToimg','stToimg','완료 — '+files.length+'쪽을 '+ext.toUpperCase()+' '+(files.length===1?'이미지':'ZIP')+'로 저장했어요','ready');
+    files=[];  /* 저장한 뒤에는 메모리를 바로 돌려준다 */
+  }).catch(function(e){
+    finish();files=[];
+    if(e&&e.message==='MEM_LIMIT'){err('errToimg','결과가 너무 커서(700MB 초과) 중간에 멈췄어요. 쪽 범위를 나누거나 화질을 낮춰 다시 시도해 주세요.');st('dotToimg','stToimg','실패','error');return;}
+    var msg=e&&e.name==='PasswordException'?lockedPdf(file.name).message:(e&&e._pdfMsg?e.message:(/범위|쪽|페이지/.test(e&&e.message||'')&&!(e&&e.name)?e.message:'이미지로 저장하지 못했어요. 파일이 손상됐거나 너무 커서 브라우저 메모리가 모자란 것 같아요. 화질을 낮추거나 쪽 범위를 줄여 다시 시도해 주세요.'));
+    err('errToimg',msg);
+    if(msg.indexOf('이미지로 저장하지 못했어요')===0){var raw=String(e&&e.message||e||'');if(raw){var dt=document.createElement('details'),sm=document.createElement('summary'),cd=document.createElement('code');sm.textContent='자세한 내용';cd.textContent=raw;cd.style.cssText='display:block;margin-top:6px;white-space:pre-wrap;word-break:break-all';dt.appendChild(sm);dt.appendChild(cd);document.getElementById('errToimg').appendChild(dt);}}st('dotToimg','stToimg','실패','error');
+  });
+});
+
+/* ═══ 6) 페이지 정리 (2026-12-18) — 쪽 돌리기·지우기·순서·쪽 번호. pdf-lib 으로 새 PDF 를 만든다 ═══ */
+var pgFile=null,pgBuf=null,pgItems=[],pgToken=0;
+function pgLabel(){return pgItems.filter(function(p){return !p.del;}).length+'쪽 남김 / 전체 '+pgItems.length+'쪽';}
+function pgChanged(){return pgItems.some(function(p,i){return p.del||p.rot||p.src!==i;})||!!document.getElementById('pgNum').value;}
+function pgRefreshBtns(){
+  var keep=pgItems.some(function(p){return !p.del;});
+  document.getElementById('btnPages').disabled=!pgFile||!keep;
+  document.getElementById('resetPages').hidden=!pgFile;
+  document.getElementById('pgOpts').hidden=!pgFile;
+  if(pgFile)st('dotPages','stPages',keep?pgLabel()+(pgChanged()?' · 저장하면 바뀐 내용이 적용돼요':' · 아직 바꾼 곳이 없어요'):'모든 쪽을 지웠어요 — 「처음 상태로」를 누르거나 쪽을 되살려 주세요',keep?'ready':'error');
+}
+function pgDraw(){
+  var g=document.getElementById('pgGrid');g.textContent='';
+  pgItems.forEach(function(p,i){
+    var card=document.createElement('div');card.className='pgcard'+(p.del?' pgdel':'');
+    var box=document.createElement('div');box.className='pgthumb';
+    if(p.thumb){var im=document.createElement('img');im.src=p.thumb;im.alt=(p.src+1)+'쪽 미리보기';im.style.transform='rotate('+p.rot+'deg)';box.appendChild(im);}
+    card.appendChild(box);
+    var lb=document.createElement('div');lb.className='pglabel';lb.textContent=(p.src+1)+'쪽'+(p.del?' · 지움':'')+(p.rot?' · '+p.rot+'°':'');card.appendChild(lb);
+    var row=document.createElement('div');row.className='pgbtns';
+    function mk(t,title,fn,dis){var b=document.createElement('button');b.type='button';b.className='fbtn';b.textContent=t;b.title=title;b.setAttribute('aria-label',(p.src+1)+'쪽 '+title);b.disabled=!!dis;b.addEventListener('click',function(){if(locked('Pages'))return;fn();pgDraw();pgRefreshBtns();});row.appendChild(b);}
+    mk('←','앞으로',function(){var t=pgItems[i-1];pgItems[i-1]=pgItems[i];pgItems[i]=t;},i===0);
+    mk('↻','오른쪽으로 돌리기',function(){p.rot=(p.rot+90)%360;});
+    mk(p.del?'+':'✕',p.del?'되살리기':'지우기',function(){p.del=!p.del;});
+    mk('→','뒤로',function(){var t=pgItems[i+1];pgItems[i+1]=pgItems[i];pgItems[i]=t;},i===pgItems.length-1);
+    card.appendChild(row);g.appendChild(card);
+  });
+}
+function pgThumbs(token,pdf){
+  var chain=Promise.resolve();
+  pgItems.forEach(function(p){chain=chain.then(function(){
+    if(token!==pgToken)return;
+    return pdf.getPage(p.src+1).then(function(page){
+      var vp0=page.getViewport({scale:1}),s=150/Math.max(vp0.width,vp0.height),vp=page.getViewport({scale:s});
+      var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+      var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+      return page.render({canvasContext:c,viewport:vp}).promise.then(function(){p.thumb=cv.toDataURL('image/jpeg',0.7);cv.width=cv.height=0;if(token===pgToken)pgDraw();});
+    });
+  });});
+  return chain;
+}
+function pgLoad(f){
+  var token=++pgToken;pgFile=f;pgItems=[];document.getElementById('pgGrid').textContent='';
+  st('dotPages','stPages','쪽을 불러오는 중…','busy');busy.Pages=true;
+  f.arrayBuffer().then(function(b){
+    pgBuf=b;return openPdf(b.slice(0),f.name);
+  }).then(function(doc){
+    if(token!==pgToken)return;
+    var n=doc.getPageCount();
+    if(n>300)throw pdfErr('쪽이 '+n+'개라 한 번에 정리하기엔 많아요. 「분할·페이지 추출」로 나눈 뒤 다시 시도해 주세요(최대 300쪽).');
+    for(var i=0;i<n;i++)pgItems.push({src:i,rot:0,del:false,thumb:null,base:doc.getPage(i).getRotation().angle});
+    pgDraw();pgRefreshBtns();
+    document.getElementById('pagesList').textContent='';
+    document.getElementById('pagesList').appendChild(fileItem(f,n+'쪽',[{label:'✕',title:'제거',fn:function(){if(locked('Pages'))return;pgClear();}}]));
+    if(!window.pdfjsLib)return;
+    return pdfjsLib.getDocument({isEvalSupported:false,data:pgBuf.slice(0)}).promise.then(function(pdf){return pgThumbs(token,pdf).then(function(){pdf.destroy&&pdf.destroy();});});
+  }).then(function(){busy.Pages=false;}).catch(function(e){
+    busy.Pages=false;if(token!==pgToken)return;
+    pgClear();err('errPages',e&&e._pdfMsg?e.message:'PDF 를 읽지 못했어요. 파일이 손상됐을 수 있어요. 다른 PDF 로 다시 시도해 주세요.');st('dotPages','stPages','실패','error');
+  });
+}
+function pgClear(){pgToken++;pgFile=null;pgBuf=null;pgItems=[];document.getElementById('pgGrid').textContent='';document.getElementById('pagesList').textContent='';pgRefreshBtns();st('dotPages','stPages','PDF를 선택하세요');}
+wireDrop('dropPages','inPages',function(files){
+  clearErr('errPages');var f=files[0];
+  if(!f||!/\.pdf$/i.test(f.name)){err('errPages','PDF 파일 하나를 선택하세요.');return;}
+  pgLoad(f);
+});
+document.getElementById('resetPages').addEventListener('click',function(){
+  if(locked('Pages'))return;
+  if(pgChanged()&&!confirm('돌리고 지우고 옮긴 내용을 모두 되돌릴까요?'))return;
+  pgItems.sort(function(a,b){return a.src-b.src;});pgItems.forEach(function(p){p.rot=0;p.del=false;});
+  document.getElementById('pgNum').value='';pgDraw();pgRefreshBtns();
+});
+document.getElementById('pgNum').addEventListener('change',pgRefreshBtns);
+document.getElementById('btnPages').addEventListener('click',function(){
+  if(!pgFile)return;clearErr('errPages');
+  var btn=this,file=pgFile,keep=pgItems.filter(function(p){return !p.del;}),mode=document.getElementById('pgNum').value;
+  var start=parseInt(document.getElementById('pgStart').value,10);if(isNaN(start)||start<0)start=1;
+  var wrap=document.getElementById('progPages'),bar=document.getElementById('barPages');
+  btn.disabled=true;busy.Pages=true;wrap.style.display='block';bar.style.width='20%';st('dotPages','stPages','새 PDF 를 만드는 중…','busy');
+  var src,out;
+  openPdf(pgBuf.slice(0),file.name).then(function(d){
+    src=d;return PL.PDFDocument.create();
+  }).then(function(o){
+    out=o;return out.copyPages(src,keep.map(function(p){return p.src;}));
+  }).then(function(pages){
+    bar.style.width='60%';
+    return out.embedFont(PL.StandardFonts.Helvetica).then(function(font){
+      pages.forEach(function(pg,i){
+        var p=keep[i];
+        if(p.rot)pg.setRotation(PL.degrees((p.base+p.rot)%360));
+        out.addPage(pg);
+        if(mode){
+          var a=((pg.getRotation().angle%360)+360)%360,cb=pg.getCropBox(),w=cb.width,h=cb.height,fs=11,t=String(start+i),tw=font.widthOfTextAtSize(t,fs),m=22,x,y,rot=a;
+          if(mode==='center'){
+            if(a===0){x=w/2-tw/2;y=m;}else if(a===90){x=w-m;y=h/2-tw/2;}else if(a===180){x=w/2+tw/2;y=h-m;}else{x=m;y=h/2+tw/2;}
+          }else{
+            if(a===0){x=w-m-tw;y=m;}else if(a===90){x=w-m;y=h-m-tw;}else if(a===180){x=m+tw;y=h-m;}else{x=m;y=m+tw;}
+          }
+          x+=cb.x;y+=cb.y;
+          pg.drawText(t,{x:x,y:y,size:fs,font:font,color:PL.rgb(0.2,0.2,0.2),rotate:PL.degrees(rot)});
+        }
+      });
+      return out.save();
+    });
+  }).then(function(bytes){
+    bar.style.width='100%';
+    saveBlob(new Blob([bytes],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'_정리.pdf');
+    wrap.style.display='none';busy.Pages=false;btn.disabled=false;
+    st('dotPages','stPages','완료 — '+keep.length+'쪽짜리 '+file.name.replace(/\.pdf$/i,'')+'_정리.pdf 로 저장했어요 (원본은 그대로예요)','ready');
+  }).catch(function(e){
+    wrap.style.display='none';busy.Pages=false;btn.disabled=false;
+    err('errPages',e&&e._pdfMsg?e.message:'저장하지 못했어요. 파일이 손상됐거나 브라우저 메모리가 모자란 것 같아요. 쪽 수를 줄여 다시 시도해 주세요. ('+(e&&e.message||e)+')');st('dotPages','stPages','실패','error');
+  });
 });
 })();
 </script>

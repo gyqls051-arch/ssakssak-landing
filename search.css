@@ -1,0 +1,138 @@
+/* 공통 검색 */
+.find-dialog,.finder,.find-button,.find-row,.find-icon{box-sizing:border-box}
+.find-dialog,.finder,.find-row{--find-fg:var(--ink,#191820);--find-sub:var(--muted,#53535c);--find-bg:var(--card,#fff);--find-line:var(--line,#dad9df);--find-ring:#5343c7}
+html[data-theme=dark] :is(.find-dialog,.finder,.find-row){--find-ring:#c3baff}
+.find-icon{flex:none;display:grid;place-items:center;background:var(--tone,var(--group,#dfdcff));color:#191820;border-radius:13px;width:44px;height:44px;overflow:hidden}
+.find-icon img{display:block;width:100%;height:auto}
+.find-icon svg,.find-bar svg,.find-button svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px;flex:none}
+.find-button{display:grid;place-items:center;padding:0;border:0;box-shadow:none;border-radius:50%;background:transparent;color:inherit;width:38px;height:38px;cursor:pointer;flex:none}
+.find-button[hidden],.find-results[hidden]{display:none}
+.find-button:hover{background:#ffce73;color:#191820}
+.nav .find-button:focus-visible{outline:2px solid currentColor;outline-offset:0}
+.panel-top .find-button{color:#fff;width:30px;height:30px}
+.panel-top .find-button:hover{color:#191820}
+.finder{position:relative;min-width:0;color:var(--find-fg);text-align:left}
+.find-bar{display:flex;align-items:center;gap:14px;background:var(--find-bg);border:2px solid var(--find-fg);border-radius:36px;height:64px;padding:0 14px 0 22px}
+.find-bar:focus-within{border-color:var(--find-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--find-ring) 18%,transparent)}
+.find-bar input[type=search]{min-width:0;flex:1;width:100%;padding:0;height:100%;margin:0;border:none;background:none;color:inherit;font:650 19px/1.3 Pretendard,system-ui,sans-serif;letter-spacing:-.03em;outline:none!important;box-shadow:none}
+.find-bar input::placeholder{color:var(--find-sub);opacity:1}
+.find-bar input::-webkit-search-cancel-button{display:none}
+.find-results{overflow:hidden}
+.find-status{padding:18px 8px 10px;font-size:15px;font-weight:650;color:var(--find-sub);line-height:1.5}
+.find-list{overflow-y:auto;overscroll-behavior:contain;max-height:min(492px,51dvh)}
+.find-row{display:flex;align-items:center;gap:15px;padding:13px 12px;min-width:0;line-height:1.35;color:var(--find-fg);text-decoration:none;text-align:left;letter-spacing:-.025em;border-radius:16px}
+.find-row:hover,.find-row[aria-selected=true],.find-row:focus-visible{background:var(--bg2,#efeff5)}
+.find-row[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--find-ring)}
+.find-copy{flex:1;min-width:0}
+.find-copy b{display:block;font-size:19px;font-weight:820;letter-spacing:-.045em}
+.find-copy small{display:block;font-size:15px;color:var(--find-sub);margin-top:3px}
+.find-kind{font-size:14px;color:var(--find-sub);font-weight:700;flex:none}
+.find-dialog{position:fixed;inset:0;margin:clamp(18px,10vh,120px) auto auto;width:min(650px,100vw - 24px);max-width:none;max-height:calc(88dvh - 16px);border:0;border-radius:30px;padding:24px;background:var(--find-bg);color:var(--find-fg);font-family:Pretendard,system-ui,sans-serif;box-shadow:0 22px 80px #15152c40;overscroll-behavior:contain}
+.find-dialog::backdrop{background:rgb(16 15 28/.54)}
+body:has(.find-dialog[open]){overflow:hidden}
+.find-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px 6px;font-size:25px;letter-spacing:-.05em}
+.find-heading strong{font-weight:850}
+.find-dialog .find-list{max-height:min(480px,86dvh - 235px)}
+.finder:not(.find-dialog .finder) .find-results{position:absolute;z-index:25;left:0;right:0;top:calc(100% + 8px);background:var(--find-bg);border-radius:22px;border:1px solid var(--find-line);box-shadow:0 14px 36px #19182020;padding:0 14px 12px}
+.archive>.finder{margin-top:20px;max-width:940px}
+:is(.archive,.directory)>.finder .find-bar{height:54px}
+.archive .tool-list a.prog{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:start}
+.archive .tool-list .find-icon{grid-row:span 2}
+.archive .tool-list .prog-go{grid-column:2}
+@media(max-width:760px){
+  .nav .find-button{width:31px;height:31px}
+  .nav .find-button svg{width:18px;height:18px}
+  .nav .nav-links{gap:0}
+  .nav .brand{font-size:15px;padding-right:7px;gap:3px}
+  .nav .navlink{padding:6px 5px}
+  .find-dialog{margin-top:12px;padding:16px 12px;border-radius:23px;max-height:calc(100dvh - 24px)}
+  .find-dialog .find-list{max-height:calc(100dvh - 214px)}
+  .find-heading{font-size:22px;margin-bottom:10px}
+  .find-bar,:is(.archive,.directory)>.finder .find-bar{height:52px;gap:9px;padding:0 7px 0 15px}
+  .find-bar input[type=search]{font-size:16px}
+  .find-row{gap:9px;padding:12px 4px}
+  .find-copy b{font-size:16px}
+  .find-copy small{font-size:14px}
+  .find-kind{font-size:12px}
+  .find-icon{width:34px;height:34px;border-radius:10px}
+  .find-icon svg{width:19px;height:19px}
+  .finder:not(.find-dialog .finder) .find-results{padding:0 6px 8px}
+}
+@media(max-width:385px){
+  .nav .brand-mark{width:26px;height:26px}
+  .nav .brand{font-size:14px}
+  .nav .navlink{padding-inline:4px;font-size:12px}
+}
+
+/* 홈의 분류별 도구 목록 */
+.directory:has(.finder){display:grid;grid-template-columns:27% 1fr;gap:0;align-items:start}
+.directory:has(.finder)>h2{grid-area:1/1;margin:5px 12px 24px 0;max-width:21cqw;font-size:3.65cqw;text-wrap:balance}
+.directory>.finder{display:block;margin:0 0 22px;padding:0;grid-column:2;border-radius:0}
+.directory:has(.finder)>div[class^=group-]{grid-column:1/-1;grid-template-columns:27% minmax(0,1fr);margin:0;border-radius:0;padding:22px 0;border-top:1px solid var(--line);align-items:start;background:none;color:var(--ink)}
+.directory:has(.finder) h3{padding-top:8px;font-size:clamp(19px,2.1cqw,30px);gap:10px}
+.directory:has(.finder) h3 svg{display:none}
+.directory:has(.finder) h3:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--group)}
+.directory:has(.finder) .tool-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px;transform:none}
+.directory:has(.finder) .tool-names a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 12px;margin:0;padding:8px;font-size:clamp(17px,1.5cqw,22px);font-weight:820;line-height:1.24;text-decoration:none}
+.directory .tool-names .find-icon{grid-row:span 2}
+.directory:has(.finder) .tool-names a small{color:var(--muted);font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-.025em}
+@media(max-width:1279px){
+  .directory:has(.finder) .tool-names{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .directory:has(.finder){display:block}
+  .directory:has(.finder)>h2{font-size:clamp(26px,7.5cqw,38px);max-width:none;margin:0 0 14px}
+  .directory:has(.finder)>div[class^=group-]{display:block;padding:16px 0 24px}
+  .directory:has(.finder) h3{margin:0 0 16px;padding:0}
+  .directory:has(.finder) .tool-names{gap:18px 12px}
+  .directory:has(.finder) .tool-names a{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
+  .directory:has(.finder) .tool-names a small{width:100%;font-size:14px}
+  .directory .tool-names .find-icon{width:26px;height:26px;border-radius:8px}
+  .directory .tool-names .find-icon svg{width:16px;height:16px}
+}
+
+/* 검색으로 도구에 들어오면 짧은 설명과 입력부터 보인다. */
+.wrap:has(>.tool) .crumb{padding-top:10px;font-size:14px}
+.wrap:has(>.tool) .prod-hero:has(.tool-summary){display:flex;flex-direction:row;align-items:center;padding:0;margin:22px 0 0;gap:20px}
+.wrap:has(>.tool) .prod-hero:has(.tool-summary) h1{margin:0;font-size:clamp(32px,3vw,48px)}
+.wrap:has(>.tool) .prod-hero:has(.tool-summary) .prod-chips{display:none}
+.tool-summary{font-size:18px;font-weight:600;letter-spacing:-.025em;color:var(--muted);line-height:1.4;margin:8px 0 0}
+.prod-hero>.find-icon{height:78px;width:78px;border-radius:24px;order:-1}
+.prod-hero>.find-icon svg{width:42px;height:42px}
+.wrap:has(>.tool)>.tool{margin-top:22px}
+.tool-details{margin:22px 0 0;font-size:16px;color:var(--muted);line-height:1.7;max-width:880px}
+.tool-details .pen{font:750 17px/1.5 Pretendard,sans-serif;color:var(--ink)!important}
+.tool-details p{margin:4px 0 0}
+.related-tools{margin-top:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.related-tools h2{margin:0 0 4px;grid-column:1/-1;font-size:clamp(22px,2vw,30px);letter-spacing:-.045em}
+.related-tools .find-row{padding:12px 0;gap:12px}
+.related-tools .find-row:hover{text-decoration:underline;text-underline-offset:4px;background:none}
+.related-tools .find-kind{font-size:13px;margin-right:18px}
+@media(max-width:1200px){
+  .related-tools .find-kind{display:none}
+}
+@media(max-width:850px){
+  .related-tools{grid-template-columns:1fr;gap:0}
+  .related-tools .find-kind{display:block;margin-right:0}
+}
+@media(max-width:760px){
+  .wrap:has(>.tool) .crumb{padding-top:8px;font-size:13px}
+  .wrap:has(>.tool) .prod-hero:has(.tool-summary){margin-top:17px;gap:12px}
+  .wrap:has(>.tool) .prod-hero:has(.tool-summary) h1{font-size:clamp(24px,6.6vw,32px)}
+  .prod-hero>.find-icon{height:50px;width:50px;border-radius:16px}
+  .prod-hero>.find-icon svg{width:27px;height:27px}
+  .tool-summary{margin-top:4px;font-size:15px}
+  .wrap:has(>.tool)>.tool{margin-top:18px}
+  .tool-details{font-size:15px}
+  .related-tools{margin-top:34px}
+}
+
+/* 테스트를 시작하는 버튼을 키보드 위에 둔다. */
+.it-sec:has(#kCapture){display:flex;flex-direction:column}
+.it-sec:has(#kCapture) .tool-row{order:-1;margin:0 0 16px}
+.it-sec:has(#kCapture) .it-h{order:-2}
+@media(min-width:1100px){
+  .tool:has(#kCapture){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 4%}
+  .tool .it-sec+.it-sec{margin-top:8px;border:0;padding-top:0}
+  .tool:has(#kCapture) .status-line{grid-column:1/-1}
+}

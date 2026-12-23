@@ -1,0 +1,7 @@
+@silurus/ooxml@0.91.2 preset shape definitions (MPL-2.0)
+
+- 포함 파일: presetShapeDefinitions.xml (538,972바이트, SHA-256 eaff19f4405b3be6822428c96ef46cc685499217366fd58e5e63a5a24739f02f)
+- 원문: LibreOffice/core 커밋 500a70ba19d9c1207fd9121531950e55a70fd940
+  https://github.com/LibreOffice/core/blob/500a70ba19d9c1207fd9121531950e55a70fd940/oox/source/drawingml/customshapes/presetShapeDefinitions.xml
+- 라이선스: Mozilla Public License 2.0 (전문: MPL-2.0.txt, https://www.mozilla.org/en-US/MPL/2.0/)
+- 비고: @silurus/ooxml 패키지 자체는 MIT이며, 이 XML을 컴파일한 도형 프리셋 데이터에 MPL-2.0이 적용된다. 고지의 `licenseSha256` 3f3d9e...는 XML이 아니라 MPL-2.0 라이선스 전문의 해시다.

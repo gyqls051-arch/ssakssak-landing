@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퍼센트 계산기 — 비율·증감률·할인가·%p 차이 한 번에 (싹싹김치)</title>
+<meta name="description" content="A의 B%는 얼마인지, A는 B의 몇 %인지, 증가·감소율, 할인가, 퍼센트포인트(%p) 차이를 바로 계산하는 무료 퍼센트 계산기. 숫자만 넣으면 결과가 바로 나옵니다.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://www.ssakkimchi.com/percent-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="싹싹김치">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퍼센트 계산기 무료 — 싹싹김치">
+<meta property="og:description" content="비율·증가율·할인가·%p 차이를 한 화면에서. 숫자만 넣으면 바로 계산.">
+<meta property="og:url" content="https://www.ssakkimchi.com/percent-calc.html">
+<meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 퍼센트 계산기","url":"https://www.ssakkimchi.com/percent-calc.html","image":"https://www.ssakkimchi.com/og-image.png","description":"A의 B%는 얼마인지, A는 B의 몇 %인지, 증가·감소율, 할인가, 퍼센트포인트(%p) 차이를 바로 계산하는 무료 퍼센트 계산기. 숫자만 넣으면 결과가 바로 나옵니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"생활 도구","item":"https://www.ssakkimchi.com/archive.html#cat-life"},{"@type":"ListItem","position":3,"name":"퍼센트 계산기"}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
+<script>
+  (function(){
+    var KEY='ssak-theme', root=document.documentElement;
+    try{
+      var saved=localStorage.getItem(KEY);
+      if(saved==='dark'||saved==='light'){ root.setAttribute('data-theme',saved); }
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ root.setAttribute('data-theme','dark'); }
+      else { root.setAttribute('data-theme','light'); }
+    }catch(e){ root.setAttribute('data-theme','light'); }
+    window.toggleTheme=function(){
+      var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem(KEY,next); }catch(e){}
+    };
+  })();
+</script>
+<script defer src="ssak.js?v=1fe11504"></script>
+
+<style>
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
+  .status-line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:16px;min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ready{background:var(--green)}
+  .dot.warn{background:var(--accent)}
+
+  .wt-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+  .wt-card h2,.wt-card h3{margin:0 0 12px;font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .wt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .wt-grid.three{grid-template-columns:repeat(3,1fr)}
+  .wt-f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);min-width:0}
+  .wt-f+.wt-f{margin-top:12px}
+  .wt-in{font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;outline:none;width:100%;box-sizing:border-box;min-width:0}
+  textarea.wt-in{line-height:1.6;resize:vertical;min-height:150px;font-weight:600}
+  .wt-in:focus{border-color:var(--accent)}
+  .wt-in:disabled{opacity:.5;cursor:not-allowed}
+  .wt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .wt-row>.wt-in{flex:1 1 110px}
+  .wt-hint{font-size:12.5px;font-weight:600;color:var(--muted);margin:8px 0 0;line-height:1.6}
+  .wt-err{margin-top:14px;border:1px solid var(--accent);background:var(--soft);border-radius:14px;padding:11px 15px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .wt-err[hidden],.wt-card[hidden],[hidden].wt-tools{display:none}
+  .wt-res .res-main{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+  .wt-res .res-main.err{font-size:14px;color:var(--accent);letter-spacing:0;font-weight:800}
+  .wt-res .res-sub{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+  .wt-res{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);min-height:56px}
+  .wt-formula{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 10px}
+  .wt-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .wt-small{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .wt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card);max-height:460px;overflow-y:auto}
+  .wt-table{border-collapse:collapse;width:100%;min-width:480px;font-size:13px}
+  .wt-table th,.wt-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wt-table thead th{position:sticky;top:0;background:var(--bg2);font-weight:900;font-size:12px;color:var(--muted)}
+  .wt-table tbody th{text-align:left;font-weight:800}
+  select.wt-in{padding-right:10px}
+  .wt-seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .wt-seg button{font-family:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;min-height:44px;border:0;background:none;color:var(--muted);cursor:pointer}
+  .wt-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .wt-check{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:44px;cursor:pointer}
+  .wt-check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+  @media (max-width:760px){.wt-grid,.wt-grid.three{grid-template-columns:1fr}}
+
+  .pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  .pc .wt-row{flex-wrap:nowrap}
+  .pc .wt-row .mid{flex:none;font-size:13px;font-weight:800;color:var(--muted)}
+  .pc .wt-row .wt-in{flex:1 1 0}
+  @media (max-width:760px){.pc-grid{grid-template-columns:1fr}.pc .wt-row{flex-wrap:wrap}}
+
+  @media (max-width:620px){.tool{padding:22px 16px}}
+</style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <div class="nav-links">
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
+            <div class="dd-group">
+              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
+              <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
+              <a class="dd-item" href="video-gif.html"><b>영상→GIF</b><span>움짤 만들기</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서</div>
+              <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
+              <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
+              <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
+              <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
+              <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
+              <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
+              <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
+              <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
+              <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
+              <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
+              <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
+              <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
+              <a class="dd-item" href="saju.html"><b>무료 사주</b><span>생일로 뽑는 사주 캐릭터</span></a>
+              <a class="dd-item" href="mbti.html"><b>성격유형 테스트</b><span>24문항 유형 검사</span></a>
+              <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
+              <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
+              <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
+            </div>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
+          </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
+          <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
+          <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="archive.html">자료실</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <a href="archive.html#cat-life">생활 도구</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <span class="here">퍼센트 계산기</span>
+    </nav>
+
+    <header class="prod-hero">
+      <div class="prod-hero-main">
+        <div class="prod-chips">
+          <span class="cat-chip cat-life">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>
+            생활 도구
+          </span>
+          <span class="live-chip">설치 없이 바로 사용</span>
+        </div>
+        <h1>퍼센트 계산기</h1>
+        <span class="pen" style="color:var(--green-ink)">비율, 할인, 증가율, 한 번에.</span>
+        <p class="desc"><b>A의 B%</b>, <b>A는 B의 몇 %</b>, 증가·감소율, 할인가, 퍼센트포인트(%p) 차이까지 여섯 가지를 한 화면에서 계산합니다. 숫자를 넣으면 바로 결과가 나오고, 입력값은 이 기기에 남습니다.</p>
+      </div>
+      <img class="prod-hero-img" src="img/hero-percent-calc.webp" width="1100" height="730" alt="퍼센트 계산기 화면 미리보기" fetchpriority="high">
+    </header>
+
+    <section class="tool">
+      <div class="pc-grid pc">
+        <div class="wt-card">
+          <h2>A의 B%는 얼마?</h2>
+          <p class="wt-formula">A × B ÷ 100</p>
+          <div class="wt-row"><input class="wt-in" id="a1" inputmode="decimal" autocomplete="off" aria-label="A (전체 값)" placeholder="A 예: 50000"><span class="mid">의</span><input class="wt-in" id="a2" inputmode="decimal" autocomplete="off" aria-label="B (퍼센트)" placeholder="B 예: 15"><span class="mid">%</span></div>
+          <div class="wt-res" id="aOut" aria-live="polite"></div>
+        </div>
+        <div class="wt-card">
+          <h2>A는 B의 몇 %?</h2>
+          <p class="wt-formula">A ÷ B × 100</p>
+          <div class="wt-row"><input class="wt-in" id="b1" inputmode="decimal" autocomplete="off" aria-label="A (비교할 값)" placeholder="A 예: 30"><span class="mid">은(는)</span><input class="wt-in" id="b2" inputmode="decimal" autocomplete="off" aria-label="B (기준 값)" placeholder="B 예: 120"><span class="mid">의</span></div>
+          <div class="wt-res" id="bOut" aria-live="polite"></div>
+        </div>
+        <div class="wt-card">
+          <h2>얼마나 늘었고 줄었을까 (증가·감소율)</h2>
+          <p class="wt-formula">(나중 값 − 처음 값) ÷ 처음 값 × 100</p>
+          <div class="wt-row"><input class="wt-in" id="c1" inputmode="decimal" autocomplete="off" aria-label="처음 값" placeholder="처음 예: 80"><span class="mid">→</span><input class="wt-in" id="c2" inputmode="decimal" autocomplete="off" aria-label="나중 값" placeholder="나중 예: 100"></div>
+          <div class="wt-res" id="cOut" aria-live="polite"></div>
+        </div>
+        <div class="wt-card">
+          <h2>할인가</h2>
+          <p class="wt-formula">정가 × (1 − 할인율 ÷ 100)</p>
+          <div class="wt-row"><input class="wt-in" id="d1" inputmode="decimal" autocomplete="off" aria-label="정가" placeholder="정가 예: 39000"><span class="mid">에서</span><input class="wt-in" id="d2" inputmode="decimal" autocomplete="off" aria-label="할인율(퍼센트)" placeholder="할인율 예: 30"><span class="mid">% 할인</span></div>
+          <div class="wt-res" id="dOut" aria-live="polite"></div>
+        </div>
+        <div class="wt-card">
+          <h2>A에 B% 더하기·빼기</h2>
+          <p class="wt-formula">A × (1 ± B ÷ 100) — 부가세, 인상·인하 계산에도</p>
+          <div class="wt-row"><input class="wt-in" id="e1" inputmode="decimal" autocomplete="off" aria-label="A" placeholder="A 예: 100000"><input class="wt-in" id="e2" inputmode="decimal" autocomplete="off" aria-label="B (퍼센트)" placeholder="B 예: 10"><span class="mid">%</span>
+            <select class="wt-in" id="e3" aria-label="더하기 또는 빼기" style="flex:0 0 auto;width:auto"><option value="plus">더하기</option><option value="minus">빼기</option></select></div>
+          <div class="wt-res" id="eOut" aria-live="polite"></div>
+        </div>
+        <div class="wt-card">
+          <h2>%p(퍼센트포인트) 차이</h2>
+          <p class="wt-formula">나중 % − 처음 % (%p) · 변화율은 따로 보여줘요</p>
+          <div class="wt-row"><input class="wt-in" id="f1" inputmode="decimal" autocomplete="off" aria-label="처음 퍼센트" placeholder="처음 % 예: 12.5"><span class="mid">→</span><input class="wt-in" id="f2" inputmode="decimal" autocomplete="off" aria-label="나중 퍼센트" placeholder="나중 % 예: 15"></div>
+          <div class="wt-res" id="fOut" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="wt-tools"><button type="button" class="btn btn-ghost btn-sm" id="pcReset">입력 모두 지우기</button></div>
+      <div class="status-line"><span class="dot ready"></span><span id="pcSt" aria-live="polite">숫자를 넣으면 바로 계산돼요</span></div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <h2>이용 안내</h2>
+      </div>
+      <ul>
+        <li>쉼표(1,200)와 소수점(12.5)을 넣어도 됩니다. 계산한 값은 소수점 아래 4자리(할인가는 2자리)까지 보여주고, 12자리를 넘는 부동소수점 오차는 정리해서 보여줍니다.</li>
+        <li><b>%p</b> 는 퍼센트끼리의 차이입니다. 금리가 3%에서 4%가 되면 1%p 올랐고, 변화율로는 약 33.3% 오른 거예요.</li>
+        <li>할인율은 0~100% 사이만 계산합니다. 증가·감소율의 처음 값은 0보다 커야 해요.</li>
+        <li>15자리 이상의 큰 수는 계산하지 않고 안내만 합니다. 입력값은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다.</li>
+        <li>도구는 '있는 그대로' 제공됩니다. <a href="terms.html">이용약관</a></li>
+      </ul>
+    </section>
+
+    <a class="back" href="archive.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+      자료실로 돌아가기
+    </a>
+
+    <div class="banner-wrap">
+      <div class="rail-label">SPONSORED</div>
+      <div class="banner-box">
+        <span class="ad-tag">AD</span>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
+        <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
+    <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
+    <div class="foot-links">
+      <a class="foot-link" href="archive.html">자료실</a>
+      <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
+      <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
+      <span>·</span>
+      <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
+    </div>
+  </footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var KEY='ssak-percent',IDS=['a1','a2','b1','b2','c1','c2','d1','d2','e1','e2','e3','f1','f2'];
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+IDS.forEach(function(id){var el=$(id);if(el&&typeof saved[id]==='string')el.value=saved[id];});
+/* 입력 글자 → 숫자. 빈칸 null, 글자 NaN, 너무 큰 수 'big' */
+function num(id){
+  var s=$(id).value.trim().replace(/,/g,'');
+  if(s==='')return null;
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  var v=parseFloat(s);
+  if(Math.abs(v)>=1e15)return 'big';
+  return v;
+}
+function clean(x){return parseFloat(x.toPrecision(15));}
+function fmt(x,d){
+  x=clean(x);
+  if(Math.abs(x)>=1e15)return '너무 큰 수';
+  return x.toLocaleString('ko-KR',{maximumFractionDigits:d==null?4:d});
+}
+/* 칸마다 공통 검사: 비었으면 안내, 글자면 오류. 문제 없으면 '' */
+function problem(vals){
+  for(var i=0;i<vals.length;i++){
+    if(vals[i]===null)return {t:'두 칸을 모두 채우면 바로 계산돼요',err:false};
+    if(vals[i]==='big')return {t:'15자리 미만의 숫자만 계산할 수 있어요',err:true};
+    if(vals[i]!==vals[i])return {t:'숫자만 넣어 주세요(예: 1,200 또는 12.5)',err:true};
+  }
+  return null;
+}
+function show(id,main,sub,err){
+  var box=$(id);box.textContent='';
+  var m=document.createElement('div');m.className='res-main'+(err?' err':'');m.textContent=main;box.appendChild(m);
+  if(sub){var s=document.createElement('div');s.className='res-sub';s.textContent=sub;box.appendChild(s);}
+}
+function card(out,ids,fn){
+  var v=ids.map(num),p=problem(v);
+  if(p){show(out,p.t,'',p.err);return;}
+  var r=fn.apply(null,v);
+  if(r.err)show(out,r.err,'',true);else show(out,r.main,r.sub);
+}
+function calc(){
+  card('aOut',['a1','a2'],function(A,B){return {main:fmt(A*B/100),sub:fmt(A)+' × '+fmt(B)+' ÷ 100'};});
+  card('bOut',['b1','b2'],function(A,B){
+    if(B===0)return {err:'기준이 되는 값(B)은 0이 아니어야 해요'};
+    return {main:fmt(A/B*100)+'%',sub:fmt(A)+' ÷ '+fmt(B)+' × 100'};});
+  card('cOut',['c1','c2'],function(A,B){
+    if(A<=0)return {err:'처음 값은 0보다 커야 해요'};
+    var r=(B-A)/A*100,diff=B-A;
+    if(r===0)return {main:'변화 없음 (0%)',sub:'처음 값과 같아요'};
+    return {main:(r>0?'증가 ':'감소 ')+fmt(Math.abs(r))+'%',sub:'차이 '+(diff>0?'+':'−')+fmt(Math.abs(diff))+' · ('+fmt(B)+' − '+fmt(A)+') ÷ '+fmt(A)+' × 100'};});
+  card('dOut',['d1','d2'],function(P,R){
+    if(R<0||R>100)return {err:'할인율은 0%에서 100% 사이로 넣어 주세요'};
+    var off=P*R/100;
+    return {main:fmt(P-off,2),sub:'할인액 '+fmt(off,2)+' · '+fmt(P)+' × (1 − '+fmt(R)+'%)'};});
+  card('eOut',['e1','e2'],function(A,B){
+    var plus=$('e3').value!=='minus',x=A*(plus?1+B/100:1-B/100);
+    return {main:fmt(x,2),sub:fmt(A)+(plus?' + ':' − ')+fmt(A*B/100,2)+' ('+fmt(B)+'%)'};});
+  card('fOut',['f1','f2'],function(A,B){
+    var d=B-A,rel=A===0?null:d/Math.abs(A)*100;
+    return {main:(d>0?'+':d<0?'−':'')+fmt(Math.abs(d))+' %p',sub:rel==null?'처음 값이 0%라서 변화율(%)은 계산하지 않아요':'변화율로 보면 '+(rel>0?'+':rel<0?'−':'')+fmt(Math.abs(rel))+'%'};});
+  var o={};IDS.forEach(function(id){var el=$(id);if(el)o[id]=el.value;});
+  try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+}
+document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.pc'))calc();});
+document.addEventListener('change',function(ev){if(ev.target.closest&&ev.target.closest('.pc'))calc();});
+$('pcReset').addEventListener('click',function(){IDS.forEach(function(id){var el=$(id);if(el&&el.tagName==='INPUT')el.value='';});$('e3').value='plus';calc();$('pcSt').textContent='입력을 모두 지웠어요';});
+calc();
+})();
+</script>
+</body>
+</html>

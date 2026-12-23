@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+
+    <linearGradient id="bg-teal" x1="88%" y1="8%" x2="18%" y2="94%">
+      <stop offset="0%" stop-color="#195d69" />
+      <stop offset="50%" stop-color="#0e414b" />
+      <stop offset="100%" stop-color="#062028" />
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="46%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#1f6d7a" stop-opacity="0.45" />
+      <stop offset="65%" stop-color="#10444e" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#062028" stop-opacity="0" />
+    </radialGradient>
+
+
+    <linearGradient id="cursor-mint" x1="15%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#ebfdf8" />
+      <stop offset="52%" stop-color="#d6f6ee" />
+      <stop offset="100%" stop-color="#b7e9e0" />
+    </linearGradient>
+
+
+    <linearGradient id="cursor-rim" x1="15%" y1="10%" x2="75%" y2="75%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#9ad8cf" stop-opacity="0" />
+    </linearGradient>
+
+
+    <linearGradient id="echo-1-grad" x1="20%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#73bbb7" />
+      <stop offset="100%" stop-color="#4e9596" />
+    </linearGradient>
+    <linearGradient id="echo-2-grad" x1="20%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#3c858c" />
+      <stop offset="100%" stop-color="#28646d" />
+    </linearGradient>
+    <linearGradient id="echo-3-grad" x1="20%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#1e5e68" />
+      <stop offset="100%" stop-color="#154751" />
+    </linearGradient>
+
+
+    <linearGradient id="eyelid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#98b9bd" />
+      <stop offset="100%" stop-color="#b4d2d3" />
+    </linearGradient>
+
+
+    <filter id="shadow-main" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="9" flood-color="#051c22" flood-opacity="0.34" />
+    </filter>
+    <filter id="shadow-echo" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="7" stdDeviation="7" flood-color="#04181d" flood-opacity="0.26" />
+    </filter>
+    <filter id="eye-soft-shadow" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" />
+    </filter>
+
+
+    <path id="cursor-shape" d="       M 204.7 215.9       Q 195.0 175.0 233.6 191.5       L 716.4 398.5       Q 755.0 415.0 717.3 433.5       L 587.4 497.0       Q 573.0 504.0 583.3 516.2       L 697.4 651.5       Q 718.0 676.0 693.5 696.6       L 623.5 755.4       Q 599.0 776.0 578.4 751.5       L 464.3 616.2       Q 454.0 604.0 444.5 616.9       L 360.0 731.2       Q 335.0 765.0 325.3 724.1       Z" />
+
+    <clipPath id="cursor-clip">
+      <use href="#cursor-shape" />
+    </clipPath>
+
+
+    <clipPath id="eyeball-clip">
+      <ellipse cx="0" cy="0" rx="45" ry="31" />
+    </clipPath>
+  </defs>
+
+
+  <g id="cursor-assembly" transform="translate(-11, -26)">
+
+    <g id="cursor-echoes">
+      <use id="echo-3" href="#cursor-shape" transform="translate(96, 126)" fill="url(#echo-3-grad)" filter="url(#shadow-echo)" />
+      <use id="echo-2" href="#cursor-shape" transform="translate(64, 84)" fill="url(#echo-2-grad)" filter="url(#shadow-echo)" />
+      <use id="echo-1" href="#cursor-shape" transform="translate(32, 42)" fill="url(#echo-1-grad)" filter="url(#shadow-echo)" />
+    </g>
+
+
+    <g id="cursor-body">
+      <use href="#cursor-shape" fill="url(#cursor-mint)" filter="url(#shadow-main)" />
+      <use href="#cursor-shape" fill="none" stroke="url(#cursor-rim)" stroke-width="5" clip-path="url(#cursor-clip)" />
+    </g>
+
+
+    <g id="eyes">
+
+      <g id="eye-left" transform="translate(362, 396) rotate(2)">
+        <ellipse cx="0" cy="4.5" rx="46" ry="31" fill="#99c1bc" opacity="0.52" filter="url(#eye-soft-shadow)" />
+        <g clip-path="url(#eyeball-clip)">
+          <ellipse cx="0" cy="0" rx="45" ry="31" fill="#f9ffff" />
+          <ellipse cx="0" cy="3" rx="20" ry="19" fill="#0c1e24" />
+          <path d="M -48 -2 Q 0 3.5 48 -2" fill="none" stroke="#0b1d22" stroke-opacity="0.16" stroke-width="6" />
+          <path d="M -48 -35 L 48 -35 L 48 -2 Q 0 3.5 -48 -2 Z" fill="url(#eyelid-grad)" />
+          <path d="M -48 -2 Q 0 3.5 48 -2" fill="none" stroke="#183238" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+        <ellipse cx="0" cy="0" rx="45" ry="31" fill="none" stroke="#8cb4b2" stroke-width="1.6" opacity="0.7" />
+      </g>
+
+
+      <g id="eye-right" transform="translate(466, 400) rotate(2)">
+        <ellipse cx="0" cy="4.5" rx="46" ry="31" fill="#99c1bc" opacity="0.52" filter="url(#eye-soft-shadow)" />
+        <g clip-path="url(#eyeball-clip)">
+          <ellipse cx="0" cy="0" rx="45" ry="31" fill="#f9ffff" />
+          <ellipse cx="0" cy="3" rx="20" ry="19" fill="#0c1e24" />
+          <path d="M -48 -2 Q 0 3.5 48 -2" fill="none" stroke="#0b1d22" stroke-opacity="0.16" stroke-width="6" />
+          <path d="M -48 -35 L 48 -35 L 48 -2 Q 0 3.5 -48 -2 Z" fill="url(#eyelid-grad)" />
+          <path d="M -48 -2 Q 0 3.5 48 -2" fill="none" stroke="#183238" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+        <ellipse cx="0" cy="0" rx="45" ry="31" fill="none" stroke="#8cb4b2" stroke-width="1.6" opacity="0.7" />
+      </g>
+    </g>
+  </g>
+</svg>

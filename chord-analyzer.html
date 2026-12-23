@@ -2,8 +2,25 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>음원 코드 분석 무료 — 싹싹곡분석 (조성·BPM·코드 진행 추출)</title>
+<title>음원 코드 분석 무료 — 싹싹곡분석 (음원 코드 냠냠 · 조성·BPM·코드 진행 추출)</title>
 <meta name="description" content="mp3·wav 음원 파일을 넣으면 코드 진행과 조성(키), BPM을 자동으로 분석하는 무료 프로그램. 결과를 텍스트·이미지·MIDI로 내보내기 — 기타 채보·카피 시작점으로. 가입 없이 바로 쓰는 Windows 도구.">
 <meta name="theme-color" content="#faf7f1">
 <link rel="canonical" href="https://www.ssakkimchi.com/chord-analyzer.html">
@@ -16,17 +33,16 @@
 <meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"싹싹곡분석","url":"https://www.ssakkimchi.com/chord-analyzer.html","image":"https://www.ssakkimchi.com/og-image.png","description":"mp3·wav 음원에서 코드 진행·조성·BPM을 자동 분석하고 텍스트·이미지·MIDI로 내보내는 무료 음악 분석 도구.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.4","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"downloadUrl":"https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer-Setup.exe","publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"싹싹곡분석","alternateName":"싹싹김치 음원 코드 냠냠","url":"https://www.ssakkimchi.com/chord-analyzer.html","image":"https://www.ssakkimchi.com/og-image.png","description":"mp3·wav 음원에서 코드 진행·조성·BPM을 자동 분석하고 텍스트·이미지·MIDI로 내보내는 무료 음악 분석 도구.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.4","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"downloadUrl":"https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer-Setup.exe","publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"영상 도구","item":"https://www.ssakkimchi.com/archive.html#cat-video"},{"@type":"ListItem","position":3,"name":"음원 코드 냠냠"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"영상·음악","item":"https://www.ssakkimchi.com/archive.html#apps-video"},{"@type":"ListItem","position":3,"name":"싹싹곡분석"}]}
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="ssak.css?v=2d97cfe0">
+<link rel="icon" type="image/svg+xml" href="brand/ssak-chord.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
 <script>
   (function(){
     var KEY='ssak-theme', root=document.documentElement;
@@ -44,44 +60,90 @@
     };
   })();
 </script>
-<script defer src="ssak.js?v=d3cfb39c"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="ssak.js?v=1fe11504"></script>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-in">
-      <a href="index.html" class="brand"><span class="brand-mark">🥬</span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
       <div class="nav-links">
-        <div class="dd">
-          <button class="navlink dd-btn" aria-haspopup="true" aria-expanded="false">자료실
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dd-menu" aria-label="다운로드 소프트웨어">
-            <div class="dd-group">
-              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상 도구</div>
-              <a class="dd-item" href="video-downloader.html"><b>비디오 다운로더</b><span>1800+ 사이트 영상 저장</span></a>
-              <a class="dd-item" href="player.html"><b>플레이어</b><span>가볍고 빠른 동영상 재생</span></a>
-              <a class="dd-item" href="compressor.html"><b>비디오 압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
-              <a class="dd-item" href="chord-analyzer.html"><b>싹싹곡분석</b><span>노래→코드·조성·BPM</span></a>
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
             </div>
-            <div class="dd-group">
-              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서 도구</div>
-              <a class="dd-item" href="hangeul-viewer.html"><b>한글뷰어</b><span>HWP·PDF·오피스 한 창에서</span></a>
-            </div>
-            <div class="dd-group">
-              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면 도구</div>
-              <a class="dd-item" href="capture.html"><b>캡처</b><span>캡처·녹화·GIF·OCR</span></a>
-              <a class="dd-item" href="macro.html"><b>마우스 매크로</b><span>예약·반복 자동 클릭</span></a>
-            </div>
-            <a class="dd-all" href="archive.html">자료실 한눈에 보기 →</a>
           </div>
-        </div>
-        <div class="dd">
-          <button class="navlink dd-btn" aria-haspopup="true" aria-expanded="false">웹 도구
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dd-menu dd-right" aria-label="설치 없이 바로 쓰는 웹 도구">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
             <div class="dd-group">
               <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
               <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
@@ -92,21 +154,36 @@
               <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
               <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
               <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
               <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
               <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
               <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
               <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
               <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
               <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
               <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
               <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
               <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
@@ -115,14 +192,14 @@
               <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
               <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
               <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
-              <a class="dd-item" href="domino/index.html"><b>도미노 아트</b><span>3D 도미노 시뮬레이션</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
             </div>
-            <a class="dd-all" href="archive.html">자료실에서 전부 보기 →</a>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
           </div>
         </div>
-
-        <a class="navlink nav-hide-m" href="archive.html#install">설치 방법</a>
-        <a class="navlink nav-hide-m" href="terms.html">이용약관</a>
         <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
           <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
           <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
@@ -135,7 +212,7 @@
     <div class="rail-label">SPONSORED</div>
     <div class="rail-box">
       <span class="ad-tag">AD</span>
-      <a href="https://www.offcut.dev/?utm_source=ssakssak_chord&utm_medium=side_left" target="_blank" rel="noopener" aria-label="OFFCUT 광고"></a>
+      <a href="https://www.offcut.dev/?utm_source=ssakssak_chord&utm_medium=side_left" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
       <img src="banner_side.png" alt="광고" onerror="this.closest('aside').style.display='none'"/>
     </div>
   </aside>
@@ -143,37 +220,36 @@
     <div class="rail-label">SPONSORED</div>
     <div class="rail-box">
       <span class="ad-tag">AD</span>
-      <a href="https://www.offcut.dev/?utm_source=ssakssak_chord&utm_medium=side_right" target="_blank" rel="noopener" aria-label="OFFCUT 광고"></a>
+      <a href="https://www.offcut.dev/?utm_source=ssakssak_chord&utm_medium=side_right" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
       <img src="banner_right.png" alt="광고" onerror="this.closest('aside').style.display='none'"/>
     </div>
   </aside>
 
-  <main class="wrap">
+  <main class="wrap product cast-chord">
 
     <nav class="crumb" aria-label="현재 위치">
       <a href="archive.html">자료실</a>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
-      <a href="archive.html#cat-video">영상 도구</a>
+      <a href="archive.html#apps-video">영상·음악</a>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
-      <span class="here">음원 코드 냠냠</span>
+      <span class="here">싹싹곡분석</span>
     </nav>
 
     <!-- PRODUCT HERO -->
-    <header class="prod-hero">
+    <header class="prod-hero cast-chord">
       <div class="prod-hero-main">
         <div class="prod-chips">
           <span class="cat-chip cat-video">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
-            영상 도구
+            영상·음악
           </span>
           <span class="beta-chip">베타</span>
-          <span class="ver-chip">v1.0.4</span>
+          <span class="ver-chip" data-sync="ver:chord-analyzer">v1.0.4</span>
         </div>
         <h1>싹싹곡분석</h1>
-        <span class="pen" style="color:var(--yellow-ink)">노래를 넣으면, 코드가 풀립니다.</span>
-        <p class="desc">mp3·wav·flac 음원을 넣으면 <b>코드 진행</b>과 <b>조성(키)</b>, <b>BPM</b>을 자동으로 분석합니다. 코드 타임라인을 눈으로 보고, 결과를 텍스트·이미지·MIDI로 내보내세요 — 기타 채보·카피의 첫 단서로 딱 좋습니다.</p>
+        <p class="desc">mp3·wav·flac 음원을 넣으면 <b>코드 진행·조성(키)·BPM</b>을 100% 로컬에서 자동 분석합니다. 코드 타임라인을 눈으로 보고 텍스트·이미지·MIDI로 바로 내보내세요.</p>
         <div class="prod-cta">
-          <a class="btn btn-primary" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer-Setup.exe" download>
+          <a class="btn btn-primary" data-sync="dl:chord-analyzer" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest/download/SsakSsakChordAnalyzer-Setup.exe" download>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5"/></svg>
             Windows용 설치판 다운로드
           </a>
@@ -183,33 +259,27 @@
         <div class="prod-meta"><span>설치판 · 98,240,600바이트 · Windows 10/11</span> · 무료</div>
         <p class="prod-meta"><a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/download/v1.0.4/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/download/v1.0.4/SsakSsakChordAnalyzer-1.0.4-lgpl-sources.zip">LGPL 오디오 대응 소스 ZIP</a></p>
       </div>
-      <img class="prod-hero-img" src="img/hero-chord.webp" width="1100" height="730" alt="음원 코드 냠냠 화면 — 코드 진행 타임라인" fetchpriority="high">
+      <img class="portrait" src="brand/cast/chord.svg" width="300" height="300" alt="">
     </header>
 
-    <!-- FEATURES -->
     <section class="panel">
-      <h2>주요 기능</h2>
-      <div class="feat">
-        <div><b>코드 진행 추출</b>곡 전체를 시간대별 코드로 풀어 타임라인에 표시</div>
-        <div><b>조성(키) 분석</b>곡이 무슨 조인지 자동 추정 — 카포 위치 잡기에</div>
-        <div><b>BPM 추정</b>템포까지 같이 분석 — 카피 연습 속도 기준</div>
-        <div><b>3종 내보내기</b>텍스트 문서(.txt) · 타임라인 이미지(.png) · MIDI(.mid)</div>
-        <div><b>세븐스 코드 지원</b>단순 트라이어드 말고 7코드까지 옵션으로</div>
-        <div><b>100% 로컬 분석</b>음원이 서버에 안 올라갑니다 — 전부 내 PC에서</div>
+      <h2>실제 화면</h2>
+      <div class="shot-grid">
+        <figure class="shot-card">
+          <button type="button" class="shot-btn" data-lightbox data-caption="1. 노래 열기. 파일을 끌어다 놓거나 음원 열기로 고른 뒤 분석을 시작합니다.">
+            <img src="img/screens/chord-analyzer/01-ready.webp" width="960" height="700" alt="노래 파일을 열고 분석을 기다리는 싹싹곡분석 화면" loading="lazy">
+          </button>
+          <figcaption class="shot-cap"><b>노래 열기</b>파일을 끌어다 놓거나 음원 열기로 고른 뒤 분석을 시작합니다.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <button type="button" class="shot-btn" data-lightbox data-caption="2. 분석 결과. 조성과 코드 진행을 칸으로 보여 주고 문서·이미지·MIDI로 저장합니다.">
+            <img src="img/screens/chord-analyzer/02-result.webp" width="960" height="700" alt="C, G, Am, F 코드 진행을 보여 주는 싹싹곡분석 결과 화면" loading="lazy">
+          </button>
+          <figcaption class="shot-cap"><b>분석 결과</b>조성과 코드 진행을 칸으로 보여 주고 문서·이미지·MIDI로 저장합니다.</figcaption>
+        </figure>
       </div>
-      <p class="note">※ 분석은 참고용 근사치입니다. 디스토션 기타·신스 레이어가 많은 밴드 음악은 정확도가 낮아져요 — 완성 채보가 아닌 "채보 시작점"으로 써주세요.</p>
     </section>
 
-    <!-- SUPPORT -->
-    <section class="panel">
-      <h2>지원 포맷</h2>
-      <div class="chips">
-        <span>mp3</span><span>wav</span><span>flac</span><span>m4a</span><span>ogg</span>
-      </div>
-      <p class="note">※ mp3·m4a·ogg 계열은 디코딩을 위해 PC에 ffmpeg가 필요할 수 있습니다 (없으면 프로그램이 안내합니다).</p>
-    </section>
-
-    <!-- INSTALL -->
     <section class="panel">
       <h2>v1.0.4에서 바뀐 점</h2>
       <p class="guide-intro">이전 이름은 음원 코드 냠냠입니다. 이전 단일 실행판에서 설치판으로 옮기려면 새 설치 파일을 한 번 직접 실행하세요. 설정과 최근 분석은 이어서 사용할 수 있습니다.</p>
@@ -220,8 +290,33 @@
       </div>
     </section>
 
+    <!-- FEATURES & FORMATS -->
+    <section class="panel">
+      <h2>주요 기능 · 지원 포맷</h2>
+      <div class="feat">
+        <div><b>코드 진행 · 조성 · BPM</b>곡 전체를 시간대별 코드로 풀어 타임라인에 표시하고 키와 템포를 추정합니다.</div>
+        <div><b>3종 내보내기</b>텍스트(.txt) · 타임라인 이미지(.png) · DAW용 MIDI(.mid) 파일 생성</div>
+        <div><b>세븐스 코드 옵션</b>기본 트라이어드뿐 아니라 7코드까지 선택해 분석할 수 있습니다.</div>
+        <div><b>100% 로컬 · 무설치</b>음원을 서버에 올리지 않고 PC에서 분석합니다. 시작할 때 새 버전이 있는지 GitHub에 접속해 확인합니다.</div>
+      </div>
+      <div class="chips">
+        <span>mp3</span><span>wav</span><span>flac</span><span>ogg</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>이럴 때 쓰세요</h2>
+      <p class="guide-intro">구독형 웹 코드 추출 사이트에 음원을 올리기 부담스러웠던 분들을 위한 <b>100% 로컬 무료 코드·BPM·조성 분석기</b>입니다.</p>
+      <div class="audience-list">
+        <span>기타·피아노 카피와 채보의 빠른 시작점</span>
+        <span>자작곡·BGM 레퍼런스의 조성(키)과 BPM 파악</span>
+        <span>DAW 작업용 코드 진행 MIDI(.mid) 바로 내보내기</span>
+        <span>미공개 데모 음원을 서버 업로드 없이 로컬 분석</span>
+      </div>
+    </section>
+
     <section class="panel" id="install">
-      <h2>사용 방법</h2>
+      <h2>사용법</h2>
       <div class="steps">
         <div class="step">
           <span class="step-no">1</span>
@@ -233,12 +328,21 @@
         </div>
         <div class="step">
           <span class="step-no">3</span>
-          <div class="step-body"><b>[🎵 음원 파일 열기]</b>로 노래를 고르고 <b>[▶ 분석 시작]</b>. 진행바가 6단계로 진행 상황을 보여줍니다.</div>
+          <div class="step-body"><b>음원 열기</b>로 노래를 고르거나 창에 끌어다 놓고 <b>분석 시작</b>을 누르면 진행바로 분석 현황을 보여줍니다.</div>
         </div>
         <div class="step">
           <span class="step-no">4</span>
-          <div class="step-body">조성·BPM·코드 진행이 뜨면 필요한 버튼으로 저장 — <b>문서 내보내기</b>, <b>이미지 저장</b>, <b>MIDI 저장</b>.</div>
+          <div class="step-body">조성·BPM·코드 진행이 뜨면 <b>문서(.txt)</b>, <b>이미지(.png)</b>, <b>MIDI(.mid)</b> 중 원하는 형식으로 저장합니다.</div>
         </div>
+      </div>
+    </section>
+
+    <section class="panel requirements">
+      <h2>설치 전 확인</h2>
+      <div class="sys-grid">
+        <div class="sys-box"><b>시스템 요구사항</b>Windows 10 / 11 (64비트), 설치판 또는 무설치 ZIP. mp3·wav·flac·ogg를 읽습니다. m4a는 다른 형식으로 바꾼 뒤 넣어 주세요.</div>
+        <div class="sys-box"><b>알려진 제한</b>분석 결과는 참고용 근사치입니다. 디스토션 기타·신스 레이어가 두꺼운 밴드 곡은 정확도가 낮아질 수 있어 "채보 시작점"으로 활용하세요.</div>
+        <div class="sys-box"><b>공식 배포처</b> 공식 다운로드 및 SHA256 해시는 <a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>에서 확인하세요.</div>
       </div>
     </section>
 
@@ -247,7 +351,7 @@
       <div class="rail-label">SPONSORED</div>
       <div class="banner-box">
         <span class="ad-tag">AD</span>
-        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=bottom" target="_blank" rel="noopener" aria-label="OFFCUT 광고"></a>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
         <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
       </div>
     </div>
@@ -259,8 +363,8 @@
         <h2>이용 안내</h2>
       </div>
       <ul>
-        <li>분석 결과는 <b>참고용 근사치</b>입니다 — 실제 채보를 대체하지 않습니다. 코드가 이상하게 나오면 귀도 같이 써주세요.</li>
-        <li>분석할 음원은 합법적으로 소유한 파일만 넣어주세요. 프로그램이 파일을 복사·전송하지는 않습니다.</li>
+        <li>분석 결과는 <b>참고용 근사치</b>입니다 — 실제 채보를 대체하지 않습니다.</li>
+        <li>분석할 음원은 합법적으로 소유한 파일만 넣어주세요. 프로그램이 파일을 외부로 전송하지 않습니다.</li>
         <li>완전 무료이며 가입과 결제가 필요 없습니다. 프로그램은 '있는 그대로(AS-IS)' 제공됩니다.</li>
         <li>버그 제보·기능 요청은 <a href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/issues" target="_blank" rel="noopener">GitHub Issues</a>로. 자세한 내용은 <a href="terms.html">이용약관</a> 참고.</li>
       </ul>
@@ -282,13 +386,17 @@
   </main>
 
   <footer>
-    <div class="foot-brand"><span class="foot-mark">🥬</span>싹싹김치</div>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
     <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
-    <div class="foot-beta">🚧 지금은 <b>베타</b>예요 — 사이트도 프로그램도 계속 다듬는 중입니다. 오류나 아쉬운 점은 언제든 알려주세요.</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
     <div class="foot-links">
       <a class="foot-link" href="archive.html">자료실</a>
       <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
       <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
       <span>·</span>
       <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-chord-analyzer/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
     </div>

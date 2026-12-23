@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사람 사진 배경 지우기 무료 — 인물 누끼 따기 (싹싹김치)</title>
+<meta name="description" content="사람이 나온 사진의 배경을 지워 투명 PNG 나 단색 배경으로 저장합니다. 증명사진·프로필 사진용. 사람 전용이며 서버 업로드 없이 브라우저에서 100% 처리되는 무료 인물 누끼.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://www.ssakkimchi.com/bg-remove.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="싹싹김치">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사람 사진 배경 지우기 무료 — 싹싹김치">
+<meta property="og:description" content="사람 사진 배경을 투명하게. 올리지 않고 브라우저에서 바로, 무료. 사람 전용.">
+<meta property="og:url" content="https://www.ssakkimchi.com/bg-remove.html">
+<meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 사람 사진 배경 지우기","url":"https://www.ssakkimchi.com/bg-remove.html","image":"https://www.ssakkimchi.com/og-image.png","description":"사람이 나온 사진의 배경을 지워 투명 PNG 나 단색 배경으로 저장합니다. 증명사진·프로필 사진용. 사람 전용이며 서버 업로드 없이 브라우저에서 100% 처리되는 무료 인물 누끼.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"화면 도구","item":"https://www.ssakkimchi.com/archive.html#cat-screen"},{"@type":"ListItem","position":3,"name":"사람 사진 배경 지우기"}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
+<script>
+  (function(){
+    var KEY='ssak-theme', root=document.documentElement;
+    try{
+      var saved=localStorage.getItem(KEY);
+      if(saved==='dark'||saved==='light'){ root.setAttribute('data-theme',saved); }
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ root.setAttribute('data-theme','dark'); }
+      else { root.setAttribute('data-theme','light'); }
+    }catch(e){ root.setAttribute('data-theme','light'); }
+    window.toggleTheme=function(){
+      var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem(KEY,next); }catch(e){}
+    };
+  })();
+</script>
+<script defer src="ssak.js?v=1fe11504"></script>
+<script src="js/imgkit.js?v=07171bca"></script>
+<script defer src="js/vendor/fflate.min.js"></script>
+<style>
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
+  .status-line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:16px;min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ready{background:var(--green)}
+  .dot.warn{background:var(--accent)}
+
+  .drop[hidden],.qr-res[hidden],.qr-wifi[hidden],.errbox[hidden],.barwrap[hidden],.result[hidden],.btn[hidden]{display:none}
+  .drop{border:2px dashed var(--line);border-radius:18px;padding:38px 20px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease;background:var(--bg2)}
+  .drop:hover,.drop.over,.drop:focus-visible{border-color:var(--accent);background:var(--soft);color:var(--accent);outline:none}
+  .drop b{color:var(--accent)}
+  .drop small{display:block;font-size:12px;font-weight:600;color:var(--faint);margin-top:4px}
+  .flist{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .fitem{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .fitem img{width:52px;height:52px;object-fit:cover;border-radius:9px;flex:none}
+  .fitem .nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+  .fitem .sub{font-size:11.5px;color:var(--faint);font-weight:600;margin-top:2px}
+  .fitem .sub.err{color:var(--accent)}
+  .fitem .act{flex:none;display:flex;gap:6px;align-items:center}
+  .tool-row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  .opt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--faint)}
+  .opt select{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;outline:none}
+  .errbox{margin-top:16px;border:1px solid var(--accent);background:var(--soft);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--ink)}
+  .errbox b{display:block;margin-bottom:2px}.errbox p{margin:0;color:var(--muted);font-weight:600}
+  .errbox code{display:block;margin-top:6px;font-size:11.5px;white-space:pre-wrap;word-break:break-all}
+  .barwrap{margin-top:16px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .2s ease}
+  .result{margin-top:20px}
+  .result textarea{width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font-family:inherit;font-size:14.5px;line-height:1.7;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+  .result textarea:focus{border-color:var(--accent)}
+  .exd{margin-top:6px;font-size:12.5px}.exd summary{cursor:pointer;color:var(--muted);font-weight:700}
+  .exd dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0 0}
+  .exd dt{color:var(--faint);font-weight:700}.exd dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  .qr-res{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:start;margin-top:20px}
+  .qr-res img{width:160px;height:160px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .qr-kind{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:6px}
+  .qr-host{margin-top:10px;font-size:13px;font-weight:700;overflow-wrap:anywhere}.qr-host.warn{color:var(--accent)}
+  .qr-host[hidden]{display:none}
+  .qr-res>div{min-width:0}
+  #qrOpen{max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;word-break:break-all;text-align:center;line-height:1.35}
+  .qr-wifi{margin-top:10px;display:grid;gap:4px;font-size:13px}.qr-wifi span{color:var(--faint);font-weight:700;margin-right:10px}
+  @media (max-width:620px){
+    .fitem{flex-wrap:wrap}.fitem .nm{flex:1 1 calc(100% - 66px)}.fitem .act{width:100%;justify-content:flex-end}
+    .qr-res{grid-template-columns:1fr}
+  }
+
+  .errbox details{margin-top:6px}.errbox summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:12px}
+  .drop[hidden],.cwork[hidden],.row[hidden],.opt[hidden],.pvwrap[hidden],input[hidden],select[hidden]{display:none}
+  .tool-row.col{align-items:flex-start}
+  .opt input[type=number],.opt input[type=text]{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline:none;max-width:100%;min-width:0}
+  .opt input[type=number]{width:96px}.opt input[type=text]{width:min(100%,260px)}
+  .opt input[type=color]{width:44px;height:36px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer}
+  .opt input[type=range]{width:min(100%,170px);accent-color:var(--accent)}
+  .opt{flex-wrap:wrap}.opt select{max-width:100%}
+  .opt input:focus-visible,.opt select:focus-visible,.chip:focus-visible,.cbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+  .chip:hover{border-color:var(--accent);color:var(--ink)}
+  .pvwrap{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:12px;text-align:center}
+  .pvwrap canvas{max-width:100%;height:auto;border-radius:8px;background:repeating-conic-gradient(#d8d6d0 0 25%,#f4f3ee 0 50%) 0 0/16px 16px}
+  .pvwrap .cap{margin-top:8px;font-size:12.5px;color:var(--faint);font-weight:600;overflow-wrap:anywhere}
+  .fitem img.checker{background:repeating-conic-gradient(#d8d6d0 0 25%,#f4f3ee 0 50%) 0 0/10px 10px}
+  .cwork{margin-top:4px}
+  .cwork .fname{font-size:13px;font-weight:700;color:var(--muted);overflow-wrap:anywhere;margin-bottom:10px}
+  .stage{position:relative;margin:0 auto;max-width:100%;overflow:hidden;border-radius:10px;touch-action:none;background:repeating-conic-gradient(#d8d6d0 0 25%,#f4f3ee 0 50%) 0 0/16px 16px;line-height:0}
+  .stage canvas{display:block;max-width:100%;touch-action:none;cursor:crosshair}
+  .cbox{position:absolute;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.6) inset;cursor:move;touch-action:none}
+  .cbox i{position:absolute;width:22px;height:22px;background:#fff;border:2px solid var(--accent);border-radius:6px;touch-action:none}
+  .cbox i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}.cbox i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
+  .cbox i[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}.cbox i[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
+  .keyhint{font-size:12px;color:var(--faint);font-weight:600;margin-top:8px}
+  .warnbox{margin-top:16px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--bg2);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--ink);line-height:1.6}
+  .warnbox b{color:var(--accent)}
+  @media (max-width:620px){
+    .opt input[type=text]{width:100%}.tool-row{gap:8px}.tool-row .btn{flex:0 1 auto}
+    .cbox i{width:26px;height:26px}.cbox i[data-h=nw]{left:-13px;top:-13px}.cbox i[data-h=ne]{right:-13px;top:-13px}.cbox i[data-h=sw]{left:-13px;bottom:-13px}.cbox i[data-h=se]{right:-13px;bottom:-13px}
+  }
+
+  @media (max-width:620px){.tool{padding:22px 16px}}
+</style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <div class="nav-links">
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
+            <div class="dd-group">
+              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
+              <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
+              <a class="dd-item" href="video-gif.html"><b>영상→GIF</b><span>움짤 만들기</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서</div>
+              <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
+              <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
+              <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
+              <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
+              <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
+              <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
+              <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
+              <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
+              <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
+              <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
+              <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
+              <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
+              <a class="dd-item" href="saju.html"><b>무료 사주</b><span>생일로 뽑는 사주 캐릭터</span></a>
+              <a class="dd-item" href="mbti.html"><b>성격유형 테스트</b><span>24문항 유형 검사</span></a>
+              <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
+              <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
+              <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
+            </div>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
+          </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
+          <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
+          <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="archive.html">자료실</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <a href="archive.html#cat-screen">화면 도구</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <span class="here">사람 사진 배경 지우기</span>
+    </nav>
+
+    <header class="prod-hero">
+      <div class="prod-hero-main">
+        <div class="prod-chips">
+          <span class="cat-chip cat-screen">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+            화면 도구
+          </span>
+          <span class="live-chip">설치 없이 바로 사용</span>
+        </div>
+        <h1>사람 사진 배경 지우기</h1>
+        <span class="pen" style="color:var(--green-ink)">사람만 남기고 배경은 쓱.</span>
+        <p class="desc"><b>사람이 나온 사진</b>의 배경을 지워 투명 PNG 나 단색 배경으로 저장합니다. 사진은 서버에 올라가지 않고 이 창 안에서만 처리돼요.</p>
+      </div>
+      <img class="prod-hero-img" src="img/hero-bg-remove.webp" width="1100" height="730" alt="사람 사진 배경 지우기 화면 미리보기" fetchpriority="high">
+    </header>
+
+    <section class="tool">
+      <div class="warnbox" role="note"><b>사람 사진 전용이에요.</b> 사람 모습을 찾아 남기는 모델이라 <b>제품·음식·동물·물건 사진은 배경이 잘 안 지워지거나 통째로 사라질 수 있어요.</b> 머리카락 끝·투명한 안경·손에 든 물건은 가장자리가 거칠 수 있으니, 결과를 꼭 확인하세요.</div>
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="사람 사진 선택 또는 끌어놓기">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m21 16-5-5L5 21"/></svg>
+        <div><b>사람 사진</b>을 끌어놓거나 클릭해서 선택하세요</div>
+        <small>JPG · PNG · WebP · GIF · BMP — 붙여넣기(Ctrl+V)도 돼요</small>
+      </div>
+      <input type="file" id="fi" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple hidden>
+      <div class="flist" id="flist"></div>
+      <div class="tool-row">
+        <label class="opt">배경 <select id="brBg"><option value="none" selected>투명 (PNG)</option><option value="white">흰색</option><option value="blue">파란색</option><option value="color">직접 고르기</option></select></label><input type="color" id="brColor" value="#dddddd" aria-label="배경색" hidden>
+        <label class="opt">저장 형식 <select id="brFmt"><option value="image/png" selected>PNG</option><option value="image/jpeg">JPG</option></select></label>
+      </div>
+      <div class="tool-row">
+        <label class="opt">남기는 범위 <input type="range" id="brThr" min="20" max="80" value="50" aria-label="남기는 범위. 왼쪽으로 가면 더 많이 남겨요"></label>
+        <label class="opt">가장자리 <select id="brEdge"><option value="0.1">또렷하게</option><option value="0.25" selected>보통</option><option value="0.5">부드럽게</option></select></label>
+      </div>
+      <div class="tool-row">
+        <button class="btn btn-primary" id="brRun" type="button" disabled>배경 지우기</button>
+        <button class="btn btn-ghost" id="brCancel" type="button" hidden>멈추기</button>
+        <button class="btn btn-ghost btn-sm" id="brZip" type="button" hidden>모두 ZIP 으로 저장</button>
+        <button class="btn btn-ghost btn-sm" id="brClear" type="button" style="margin-left:auto" hidden>모두 비우기</button>
+      </div>
+      <div class="barwrap" id="brBarWrap" hidden><div class="bar" id="brBar"></div></div>
+      <div class="errbox" id="brErr" role="alert" hidden></div>
+      <div class="status-line" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="st">사람이 나온 사진을 넣어주세요 — 사물·동물 사진은 잘 안 돼요</span></div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <h2>이용 안내</h2>
+      </div>
+      <ul>
+        <li>사진은 서버로 전송되지 않고 이 브라우저 안에서만 처리합니다. 가입도 필요 없어요. 처음 「배경 지우기」를 누를 때 사람 찾는 엔진(약 1.2MB)과 모델(약 0.3MB)을 이 사이트에서 한 번 불러오고, 그 뒤에는 브라우저가 기억합니다.</li>
+        <li><b>사람 전용</b>이에요. Google 의 MediaPipe 셀피 분할 모델은 상반신이 크게 나온 사람 사진에서 가장 잘 되고, 전신·여러 명·멀리 있는 사람은 덜 정확해요. 사물·동물은 지원하지 않습니다.</li>
+        <li>모델이 보는 그림은 256×256 화소로 아주 작아서, 머리카락 가닥이나 손가락 사이 같은 가는 부분은 뭉개질 수 있어요. 「남기는 범위」와 「가장자리」로 조금 다듬을 수 있어요.</li>
+        <li>지금 쓰는 컴퓨터가 그래픽 가속(WebGL)을 못 쓰면 느리지만 CPU 로 대신 돌립니다. 4096화소보다 긴 사진은 그 크기로 줄여서 처리해요.</li>
+        <li>증명사진처럼 규격이 정해진 곳에는 배경색·크기·옷차림 조건이 따로 있으니, 제출처 기준을 먼저 확인하세요.</li>
+        <li>사용한 오픈소스: <a href="https://github.com/tensorflow/tfjs" target="_blank" rel="noopener">TensorFlow.js</a> 4.22.0(Apache-2.0, 포함 부품 seedrandom MIT·long Apache-2.0·tslib 0BSD) — <a href="LICENSES/tfjs-Apache-2.0.txt">TensorFlow.js 원문</a> · <a href="LICENSES/seedrandom-MIT.txt">seedrandom</a> · <a href="LICENSES/long-Apache-2.0.txt">long</a> · <a href="LICENSES/tslib-0BSD.txt">tslib</a>. 분할 모델: Google MediaPipe Selfie Segmentation(Apache-2.0, TensorFlow.js 형식) — <a href="LICENSES/mediapipe-selfie-segmentation-model-Apache-2.0.txt">모델 고지</a>.</li>
+        <li>여러 장 ZIP 묶기는 <a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">fflate</a>(MIT)를 씁니다. <a href="LICENSES/fflate-MIT.txt">라이선스 원문</a></li>
+        <li>도구는 '있는 그대로' 제공됩니다. <a href="terms.html">이용약관</a></li>
+      </ul>
+    </section>
+
+    <a class="back" href="archive.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+      자료실로 돌아가기
+    </a>
+
+    <div class="banner-wrap">
+      <div class="rail-label">SPONSORED</div>
+      <div class="banner-box">
+        <span class="ad-tag">AD</span>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
+        <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
+    <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
+    <div class="foot-links">
+      <a class="foot-link" href="archive.html">자료실</a>
+      <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
+      <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
+      <span>·</span>
+      <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
+    </div>
+  </footer>
+<script>
+(function(){
+"use strict";
+/* 사람 사진 배경 지우기 — MediaPipe 셀피 분할 모델(Apache-2.0)을 TensorFlow.js(Apache-2.0)로 이 브라우저 안에서 돌린다.
+   엔진(약 1.2MB)과 모델(약 0.3MB)은 「배경 지우기」를 처음 누를 때만 이 사이트에서 불러온다. */
+var K=ImgKit,$=K.$;
+var drop=$('drop'),fi=$('fi'),list=$('flist'),bgSel=$('brBg'),bgColor=$('brColor'),edgeSel=$('brEdge'),thrIn=$('brThr'),fmtSel=$('brFmt'),runBtn=$('brRun'),cancelBtn=$('brCancel'),zipBtn=$('brZip'),clr=$('brClear'),
+    errBox=$('brErr'),bar=$('brBar'),barWrap=$('brBarWrap'),st=$('st'),dot=$('dot');
+var MAX_ITEMS=12,LONG_SIDE=4096,STOP={stop:true},BASE=new URL('.',location.href).href;
+var SCRIPTS=['js/vendor/tfjs-4.22.0/tf-core.min.js','js/vendor/tfjs-4.22.0/tf-converter.min.js','js/vendor/tfjs-4.22.0/tf-backend-cpu.min.js','js/vendor/tfjs-4.22.0/tf-backend-webgl.min.js'];
+var MODEL='js/vendor/selfie-segmentation-general-1/model.json';
+var items=[],seq=0,runId=0,busy=false,zipToken=0,engineP=null,model=null,backend='';
+function setSt(m,c){K.setStatus(st,dot,m,c);}
+function setBar(p){barWrap.hidden=p<0;bar.style.width=(p<0?0:Math.round(p*100))+'%';}
+var loaded={};
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=BASE+src;s.onload=function(){loaded[src]=1;res();};s.onerror=function(){s.remove();rej(new Error('LOAD_FAIL '+src));};document.head.appendChild(s);});}
+/* 엔진 준비 — 한 번만. 실패하면 다음 클릭에서 다시 시도할 수 있게 비운다 */
+function engine(){
+  if(engineP)return engineP;
+  engineP=(async function(){
+    for(var i=0;i<SCRIPTS.length;i++){if(!loaded[SCRIPTS[i]])await loadScript(SCRIPTS[i]);}
+    try{await tf.setBackend('webgl');await tf.ready();backend='webgl';}catch(e){await tf.setBackend('cpu');await tf.ready();backend='cpu';}
+    model=await tf.loadGraphModel(BASE+MODEL);
+    return true;
+  })();
+  engineP.catch(function(){engineP=null;model=null;});
+  return engineP;
+}
+/* 사진 한 장의 사람 확률 지도(256×256, 0~1) */
+async function personMap(bm){
+  var c=K.newCanvas(256,256),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);x.imageSmoothingQuality='high';x.drawImage(bm,0,0,256,256);
+  var out=tf.tidy(function(){
+    var t=tf.expandDims(tf.div(tf.cast(tf.browser.fromPixels(c),'float32'),255),0),y=model.predict(t);if(Array.isArray(y))y=y[0];
+    return tf.slice(y,[0,0,0,1],[-1,-1,-1,1]);
+  });
+  K.freeCanvas(c);
+  var d=await out.data();out.dispose();return d;
+}
+function smooth(p,lo,hi){var t=(p-lo)/(hi-lo);return t<=0?0:t>=1?1:t*t*(3-2*t);}
+function bgFill(){var v=bgSel.value;return v==='white'?'#fff':v==='blue'?'#2f6fdf':v==='color'?bgColor.value:null;}
+async function cutOne(it,token){
+  var bm=await K.decode(it.file),cv=null,mk=null,small=null;
+  try{
+    var W=bm.width,H=bm.height,k=Math.min(1,LONG_SIDE/Math.max(W,H)),fit=K.fitSize(Math.round(W*k),Math.round(H*k));
+    var prob=await personMap(bm);if(token!==runId)throw STOP;
+    var thr=Number(thrIn.value)/100,soft=Number(edgeSel.value),lo=Math.max(0,thr-soft/2),hi=Math.min(1,thr+soft/2);
+    /* 256 지도 → 원래 크기로 부드럽게 키운 뒤, 큰 그림에서 한 번 더 경계를 세운다(네모난 계단 줄이기) */
+    small=K.newCanvas(256,256);var sx=small.getContext('2d'),sd=sx.createImageData(256,256),sum=0;
+    for(var i=0;i<65536;i++){var a=Math.round(Math.max(0,Math.min(1,prob[i]))*255);sd.data[i*4]=sd.data[i*4+1]=sd.data[i*4+2]=255;sd.data[i*4+3]=a;sum+=prob[i]>0.5?1:0;}
+    sx.putImageData(sd,0,0);
+    mk=K.newCanvas(fit.w,fit.h);var mx=mk.getContext('2d',{willReadFrequently:true});mx.imageSmoothingEnabled=true;mx.imageSmoothingQuality='high';mx.drawImage(small,0,0,fit.w,fit.h);
+    var md=mx.getImageData(0,0,fit.w,fit.h),dd=md.data;
+    for(var j=3;j<dd.length;j+=4)dd[j]=Math.round(smooth(dd[j]/255,lo,hi)*255);
+    mx.putImageData(md,0,0);
+    if(token!==runId)throw STOP;
+    cv=K.newCanvas(fit.w,fit.h);var x=cv.getContext('2d'),type=bgFill()?fmtSel.value:'image/png';
+    x.imageSmoothingQuality='high';x.drawImage(bm,0,0,fit.w,fit.h);
+    x.globalCompositeOperation='destination-in';x.drawImage(mk,0,0);
+    var fill=bgFill();x.globalCompositeOperation='destination-over';
+    if(fill){x.fillStyle=fill;x.fillRect(0,0,fit.w,fit.h);}else if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,fit.w,fit.h);}
+    x.globalCompositeOperation='source-over';
+    var blob=await K.toBlob(cv,type,0.95);
+    var person=sum/65536;
+    return {blob:blob,url:URL.createObjectURL(blob),w:fit.w,h:fit.h,small:k<1||fit.k<1,person:person};
+  }finally{K.freeCanvas(cv);K.freeCanvas(mk);K.freeCanvas(small);if(bm.close)bm.close();}
+}
+function outName(it){return K.baseName(it.file.name)+'_배경없음.'+K.extOf(it.res.blob.type);}
+function usable(){return items.filter(function(i){return !i.err;});}
+function render(it){
+  var el=it.el;el.textContent='';
+  var img=document.createElement('img');img.alt='';img.src=it.res?it.res.url:it.url;if(it.res)img.className='checker';el.appendChild(img);
+  var nm=document.createElement('div');nm.className='nm';nm.textContent=it.file.name;
+  var sub=document.createElement('div');sub.className='sub'+(it.err||it.failMsg||(it.res&&it.res.person<0.02)?' err':'');
+  if(it.err)sub.textContent=it.err;else if(it.failMsg)sub.textContent=it.failMsg;else if(it.working)sub.textContent='배경을 지우는 중…';
+  else if(it.res)sub.textContent=it.res.person<0.02?'사람을 거의 찾지 못했어요 — 사람이 크게 나온 사진인지 확인해 주세요('+it.res.w+'×'+it.res.h+')':'완료 · '+it.res.w+'×'+it.res.h+' 화소 · '+K.fmtBytes(it.res.blob.size)+(it.res.small?' · 큰 사진이라 줄여서 처리했어요':'');
+  else sub.textContent=K.fmtBytes(it.file.size)+(it.w?' · '+it.w+'×'+it.h+' 화소':'');
+  nm.appendChild(sub);el.appendChild(nm);
+  var act=document.createElement('div');act.className='act';
+  var sv=document.createElement('button');sv.type='button';sv.className='btn btn-primary btn-sm';sv.textContent='저장';sv.disabled=!it.res;sv.setAttribute('aria-label',it.file.name+' 저장');
+  sv.addEventListener('click',function(){K.save(it.res.blob,outName(it));setSt('저장했어요','ready');});act.appendChild(sv);
+  var del=document.createElement('button');del.type='button';del.className='btn btn-ghost btn-sm';del.textContent='빼기';del.setAttribute('aria-label',it.file.name+' 빼기');del.disabled=busy;
+  del.addEventListener('click',function(){drop_(it);items=items.filter(function(x){return x!==it;});el.remove();sync();});
+  act.appendChild(del);el.appendChild(act);
+}
+function drop_(it){URL.revokeObjectURL(it.url);if(it.res)URL.revokeObjectURL(it.res.url);}
+function sync(){
+  runBtn.hidden=busy;cancelBtn.hidden=!busy;runBtn.disabled=!usable().length;
+  zipBtn.hidden=busy||items.filter(function(i){return i.res;}).length<2;clr.hidden=!items.length;
+  if(!items.length&&!busy)setSt('사람이 나온 사진을 넣어주세요 — 사물·동물 사진은 잘 안 돼요');
+}
+function uiSync(){bgColor.hidden=bgSel.value!=='color';var t=bgSel.value==='none';fmtSel.disabled=t;if(t)fmtSel.value='image/png';}
+function start(){
+  if(busy)return;var todo=usable();if(!todo.length)return;
+  K.hideErr(errBox);var token=++runId,fail=0,noPerson=0;
+  busy=true;todo.forEach(function(i){if(i.res)URL.revokeObjectURL(i.res.url);i.res=null;i.failMsg='';render(i);});sync();setBar(0);
+  setSt(model?'배경을 지우는 중… (0/'+todo.length+')':'사람 찾는 엔진을 불러오는 중… (처음 한 번, 약 1.5MB)');
+  (async function(){
+    try{await engine();}
+    catch(e){
+      if(token!==runId)return;busy=false;sync();setBar(-1);
+      K.showErr(errBox,'사람 찾는 엔진을 불러오지 못했어요','인터넷이 끊겼거나 이 브라우저가 필요한 기능을 막고 있어요.','연결을 확인하고 새로고침(F5) 한 뒤 다시 눌러 주세요.',e&&e.message);
+      setSt('엔진을 불러오지 못했어요','warn');return;
+    }
+    if(token!==runId)return;
+    setSt('배경을 지우는 중… (0/'+todo.length+')'+(backend==='cpu'?' — 이 기기는 그래픽 가속을 못 써서 조금 느려요':''));
+    for(var n=0;n<todo.length;n++){
+      var it=todo[n];if(token!==runId)return;it.working=true;render(it);
+      try{var r=await cutOne(it,token);if(token!==runId){URL.revokeObjectURL(r.url);return;}it.working=false;it.res=r;if(r.person<0.02)noPerson++;}
+      catch(e){if(e===STOP||token!==runId)return;it.working=false;fail++;var known=e&&(e.code==='BROKEN'||e.code==='TOO_BIG'),m=known?K.decodeMsg(e,it.file.name):(e&&(e.code==='ENCODE_FAIL'||e.code==='TYPE_FAIL')?K.encodeMsg(e):{why:'사람 찾는 엔진이 이 사진을 처리하지 못했어요.',next:'더 작은 사진으로 바꾸거나 새로고침(F5) 후 다시 눌러 주세요.'});it.failMsg=m.why+' '+m.next;if(!known)console.error('bg-remove',e);}
+      render(it);setBar((n+1)/todo.length);setSt('배경을 지우는 중… ('+(n+1)+'/'+todo.length+')');
+    }
+    if(token!==runId)return;busy=false;sync();setBar(-1);
+    var okN=todo.filter(function(i){return i.res;}).length;
+    if(!okN){K.showErr(errBox,'배경을 지우지 못했어요','사진을 열 수 없거나 브라우저 메모리가 모자랐어요.','목록의 안내를 보고 더 작은 사진으로 바꿔 다시 눌러 주세요.');setSt('실패','warn');return;}
+    setSt('완료 — '+okN+'장'+(noPerson?' (사람을 못 찾은 사진 '+noPerson+'장)':'')+(fail?' · 실패 '+fail+'장':'')+' · 저장을 눌러 받으세요',noPerson||fail?'warn':'ready');
+  })();
+}
+function stop(){
+  if(!busy)return;runId++;busy=false;items.forEach(function(i){if(i.working){i.working=false;render(i);}});setBar(-1);sync();setSt('멈췄어요 — 「배경 지우기」를 누르면 처음부터 다시 해요');
+}
+var inGen=0;
+K.intake({drop:drop,input:fi,onFiles:function(files,skipped,why){
+  var g=inGen;K.hideErr(errBox);if(busy)stop();
+  var room=MAX_ITEMS-items.length;if(files.length>room){why=why.concat('한 번에 '+MAX_ITEMS+'장까지만 넣을 수 있어 '+(files.length-Math.max(room,0))+'장은 넣지 않았어요');files=files.slice(0,Math.max(room,0));}
+  if(why.length)K.showErr(errBox,'일부 파일을 넣지 못했어요',why.slice(0,3).join(' / ')+'.','JPG·PNG·WebP·GIF·BMP 사진을 60MB 이하로 넣어 주세요.');
+  if(!files.length){if(!items.length)setSt('넣을 수 있는 사진이 없어요','warn');return;}
+  setSt('사진을 읽는 중…');
+  files.reduce(function(p,f){return p.then(function(){
+    if(g!==inGen)return;
+    var it={id:++seq,file:f,url:URL.createObjectURL(f),res:null};it.el=document.createElement('div');it.el.className='fitem';list.appendChild(it.el);items.push(it);
+    return K.decode(f).then(function(bm){it.w=bm.width;it.h=bm.height;if(bm.close)bm.close();},function(e){it.err=K.decodeMsg(e,f.name).why+' 다른 사진으로 바꿔 주세요.';}).then(function(){render(it);});
+  });},Promise.resolve()).then(function(){if(g!==inGen)return;sync();var n=usable().length;if(n)setSt(n+'장 준비됐어요 — 「배경 지우기」를 눌러주세요','ready');else setSt('읽을 수 있는 사진이 없어요 — 다른 사진을 넣어 주세요','warn');});
+}});
+bgSel.addEventListener('change',uiSync);
+runBtn.addEventListener('click',start);cancelBtn.addEventListener('click',stop);
+zipBtn.addEventListener('click',function(){
+  var done=items.filter(function(i){return i.res;}),files={},used={},zt=++zipToken;zipBtn.disabled=true;setSt('ZIP 으로 묶는 중…');
+  Promise.all(done.map(function(it){return it.res.blob.arrayBuffer().then(function(b){files[K.uniqueName(used,outName(it))]=new Uint8Array(b);});})).then(function(){
+    if(zt!==zipToken){zipBtn.disabled=false;return;}
+    K.zip(files,function(err,data){zipBtn.disabled=false;if(zt!==zipToken)return;
+      if(err){K.showErr(errBox,'ZIP 을 만들지 못했어요',err.message==='NO_FFLATE'?'ZIP 만드는 부품을 불러오지 못했어요.':'사진이 너무 많거나 커요.','새로고침(F5) 하거나 사진을 하나씩 저장해 주세요.');setSt('실패','warn');return;}
+      K.save(new Blob([data],{type:'application/zip'}),'배경없음_사진.zip');setSt('ZIP 으로 저장했어요','ready');});
+  });
+});
+clr.addEventListener('click',function(){
+  if(!confirm('목록을 모두 비울까요? 결과는 사라지고, 원본 파일은 그대로 있어요.'))return;
+  if(busy)stop();zipToken++;inGen++;items.forEach(drop_);items=[];list.textContent='';K.hideErr(errBox);sync();
+});
+window.addEventListener('pagehide',function(){items.forEach(drop_);});
+uiSync();sync();
+})();
+</script>
+</body>
+</html>

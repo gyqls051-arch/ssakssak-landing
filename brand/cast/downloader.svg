@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg-red-grad" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FE6460" />
+      <stop offset="52%" stop-color="#F2404D" />
+      <stop offset="100%" stop-color="#E1203C" />
+    </linearGradient>
+
+    <linearGradient id="hole-rim-grad" x1="0" y1="734" x2="0" y2="902" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#841827" />
+      <stop offset="100%" stop-color="#5B0D19" />
+    </linearGradient>
+
+    <linearGradient id="arrow-cream-grad" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7EC" stop-opacity="0.24" />
+      <stop offset="16%" stop-color="#FFF7EC" stop-opacity="0.78" />
+      <stop offset="32%" stop-color="#FFF7EC" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFF4E3" stop-opacity="1" />
+    </linearGradient>
+
+    <clipPath id="hole-clip" clipPathUnits="userSpaceOnUse">
+      <ellipse cx="512" cy="818" rx="382" ry="82" />
+    </clipPath>
+  </defs>
+
+  <g id="layer-hole">
+    <ellipse cx="512" cy="818" rx="382" ry="82" fill="url(#hole-rim-grad)" />
+    <ellipse cx="512" cy="842" rx="362" ry="72" fill="#37050C" clip-path="url(#hole-clip)" />
+  </g>
+
+  <g id="layer-arrow">
+    <path d="M 342 0 L 342 312 Q 342 322 332 322 L 176 322 Q 130 322 157.8 358.8 L 484.2 791.2 Q 512 828 539.8 791.2 L 866.2 358.8 Q 894 322 848 322 L 692 322 Q 682 322 682 312 L 682 0 Z" fill="url(#arrow-cream-grad)" />
+  </g>
+
+  <g id="layer-eyes">
+    <ellipse cx="450" cy="456" rx="28" ry="48" fill="#171115" />
+    <ellipse cx="574" cy="456" rx="28" ry="48" fill="#171115" />
+  </g>
+</svg>

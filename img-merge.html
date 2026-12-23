@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 합치기 무료 — 여러 장 한 장으로 이어붙이기 (싹싹김치)</title>
+<meta name="description" content="여러 장의 사진을 세로·가로·바둑판 모양으로 한 장에 합칩니다. 간격·배경색·순서 조정. 서버 업로드 없이 브라우저에서 100% 처리되는 무료 사진 이어붙이기.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://www.ssakkimchi.com/img-merge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="싹싹김치">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사진 합치기 무료 — 싹싹김치">
+<meta property="og:description" content="사진 여러 장을 한 장으로 이어붙이기. 올리지 않고 브라우저에서 바로, 무료.">
+<meta property="og:url" content="https://www.ssakkimchi.com/img-merge.html">
+<meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 사진 합치기","url":"https://www.ssakkimchi.com/img-merge.html","image":"https://www.ssakkimchi.com/og-image.png","description":"여러 장의 사진을 세로·가로·바둑판 모양으로 한 장에 합칩니다. 간격·배경색·순서 조정. 서버 업로드 없이 브라우저에서 100% 처리되는 무료 사진 이어붙이기.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"화면 도구","item":"https://www.ssakkimchi.com/archive.html#cat-screen"},{"@type":"ListItem","position":3,"name":"사진 합치기"}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
+<script>
+  (function(){
+    var KEY='ssak-theme', root=document.documentElement;
+    try{
+      var saved=localStorage.getItem(KEY);
+      if(saved==='dark'||saved==='light'){ root.setAttribute('data-theme',saved); }
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ root.setAttribute('data-theme','dark'); }
+      else { root.setAttribute('data-theme','light'); }
+    }catch(e){ root.setAttribute('data-theme','light'); }
+    window.toggleTheme=function(){
+      var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem(KEY,next); }catch(e){}
+    };
+  })();
+</script>
+<script defer src="ssak.js?v=1fe11504"></script>
+<script src="js/imgkit.js?v=07171bca"></script>
+<style>
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
+  .status-line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:16px;min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ready{background:var(--green)}
+  .dot.warn{background:var(--accent)}
+
+  .drop[hidden],.qr-res[hidden],.qr-wifi[hidden],.errbox[hidden],.barwrap[hidden],.result[hidden],.btn[hidden]{display:none}
+  .drop{border:2px dashed var(--line);border-radius:18px;padding:38px 20px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease;background:var(--bg2)}
+  .drop:hover,.drop.over,.drop:focus-visible{border-color:var(--accent);background:var(--soft);color:var(--accent);outline:none}
+  .drop b{color:var(--accent)}
+  .drop small{display:block;font-size:12px;font-weight:600;color:var(--faint);margin-top:4px}
+  .flist{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .fitem{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .fitem img{width:52px;height:52px;object-fit:cover;border-radius:9px;flex:none}
+  .fitem .nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+  .fitem .sub{font-size:11.5px;color:var(--faint);font-weight:600;margin-top:2px}
+  .fitem .sub.err{color:var(--accent)}
+  .fitem .act{flex:none;display:flex;gap:6px;align-items:center}
+  .tool-row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  .opt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--faint)}
+  .opt select{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;outline:none}
+  .errbox{margin-top:16px;border:1px solid var(--accent);background:var(--soft);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--ink)}
+  .errbox b{display:block;margin-bottom:2px}.errbox p{margin:0;color:var(--muted);font-weight:600}
+  .errbox code{display:block;margin-top:6px;font-size:11.5px;white-space:pre-wrap;word-break:break-all}
+  .barwrap{margin-top:16px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .2s ease}
+  .result{margin-top:20px}
+  .result textarea{width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font-family:inherit;font-size:14.5px;line-height:1.7;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+  .result textarea:focus{border-color:var(--accent)}
+  .exd{margin-top:6px;font-size:12.5px}.exd summary{cursor:pointer;color:var(--muted);font-weight:700}
+  .exd dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0 0}
+  .exd dt{color:var(--faint);font-weight:700}.exd dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  .qr-res{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:start;margin-top:20px}
+  .qr-res img{width:160px;height:160px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .qr-kind{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:6px}
+  .qr-host{margin-top:10px;font-size:13px;font-weight:700;overflow-wrap:anywhere}.qr-host.warn{color:var(--accent)}
+  .qr-host[hidden]{display:none}
+  .qr-res>div{min-width:0}
+  #qrOpen{max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;word-break:break-all;text-align:center;line-height:1.35}
+  .qr-wifi{margin-top:10px;display:grid;gap:4px;font-size:13px}.qr-wifi span{color:var(--faint);font-weight:700;margin-right:10px}
+  @media (max-width:620px){
+    .fitem{flex-wrap:wrap}.fitem .nm{flex:1 1 calc(100% - 66px)}.fitem .act{width:100%;justify-content:flex-end}
+    .qr-res{grid-template-columns:1fr}
+  }
+
+  .errbox details{margin-top:6px}.errbox summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:12px}
+  .drop[hidden],.cwork[hidden],.row[hidden],.opt[hidden],.pvwrap[hidden],input[hidden],select[hidden]{display:none}
+  .tool-row.col{align-items:flex-start}
+  .opt input[type=number],.opt input[type=text]{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline:none;max-width:100%;min-width:0}
+  .opt input[type=number]{width:96px}.opt input[type=text]{width:min(100%,260px)}
+  .opt input[type=color]{width:44px;height:36px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer}
+  .opt input[type=range]{width:min(100%,170px);accent-color:var(--accent)}
+  .opt{flex-wrap:wrap}.opt select{max-width:100%}
+  .opt input:focus-visible,.opt select:focus-visible,.chip:focus-visible,.cbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+  .chip:hover{border-color:var(--accent);color:var(--ink)}
+  .pvwrap{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:12px;text-align:center}
+  .pvwrap canvas{max-width:100%;height:auto;border-radius:8px;background:repeating-conic-gradient(#d8d6d0 0 25%,#f4f3ee 0 50%) 0 0/16px 16px}
+  .pvwrap .cap{margin-top:8px;font-size:12.5px;color:var(--faint);font-weight:600;overflow-wrap:anywhere}
+  .fitem img.checker{background:repeating-conic-gradient(#d8d6d0 0 25%,#f4f3ee 0 50%) 0 0/10px 10px}
+  .cwork{margin-top:4px}
+  .cwork .fname{font-size:13px;font-weight:700;color:var(--muted);overflow-wrap:anywhere;margin-bottom:10px}
+  .stage{position:relative;margin:0 auto;max-width:100%;overflow:hidden;border-radius:10px;touch-action:none;background:repeating-conic-gradient(#d8d6d0 0 25%,#f4f3ee 0 50%) 0 0/16px 16px;line-height:0}
+  .stage canvas{display:block;max-width:100%;touch-action:none;cursor:crosshair}
+  .cbox{position:absolute;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.6) inset;cursor:move;touch-action:none}
+  .cbox i{position:absolute;width:22px;height:22px;background:#fff;border:2px solid var(--accent);border-radius:6px;touch-action:none}
+  .cbox i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}.cbox i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
+  .cbox i[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}.cbox i[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
+  .keyhint{font-size:12px;color:var(--faint);font-weight:600;margin-top:8px}
+  .warnbox{margin-top:16px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--bg2);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--ink);line-height:1.6}
+  .warnbox b{color:var(--accent)}
+  @media (max-width:620px){
+    .opt input[type=text]{width:100%}.tool-row{gap:8px}.tool-row .btn{flex:0 1 auto}
+    .cbox i{width:26px;height:26px}.cbox i[data-h=nw]{left:-13px;top:-13px}.cbox i[data-h=ne]{right:-13px;top:-13px}.cbox i[data-h=sw]{left:-13px;bottom:-13px}.cbox i[data-h=se]{right:-13px;bottom:-13px}
+  }
+
+  @media (max-width:620px){.tool{padding:22px 16px}}
+</style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <div class="nav-links">
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
+            <div class="dd-group">
+              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
+              <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
+              <a class="dd-item" href="video-gif.html"><b>영상→GIF</b><span>움짤 만들기</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서</div>
+              <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
+              <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
+              <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
+              <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
+              <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
+              <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
+              <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
+              <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
+              <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
+              <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
+              <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
+              <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
+              <a class="dd-item" href="saju.html"><b>무료 사주</b><span>생일로 뽑는 사주 캐릭터</span></a>
+              <a class="dd-item" href="mbti.html"><b>성격유형 테스트</b><span>24문항 유형 검사</span></a>
+              <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
+              <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
+              <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
+            </div>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
+          </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
+          <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
+          <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="archive.html">자료실</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <a href="archive.html#cat-screen">화면 도구</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <span class="here">사진 합치기</span>
+    </nav>
+
+    <header class="prod-hero">
+      <div class="prod-hero-main">
+        <div class="prod-chips">
+          <span class="cat-chip cat-screen">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+            화면 도구
+          </span>
+          <span class="live-chip">설치 없이 바로 사용</span>
+        </div>
+        <h1>사진 합치기</h1>
+        <span class="pen" style="color:var(--green-ink)">여러 장, 한 장으로 쓱.</span>
+        <p class="desc">사진 <b>여러 장을 한 장으로</b> 세로·가로·바둑판 모양으로 이어 붙입니다. 순서를 바꾸고 간격과 배경색도 정해요. 사진은 서버에 올라가지 않아요.</p>
+      </div>
+      <img class="prod-hero-img" src="img/hero-img-merge.webp" width="1100" height="730" alt="사진 합치기 화면 미리보기" fetchpriority="high">
+    </header>
+
+    <section class="tool">
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="사진들 선택 또는 끌어놓기">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m21 16-5-5L5 21"/></svg>
+        <div><b>사진들</b>을 끌어놓거나 클릭해서 선택하세요</div>
+        <small>JPG · PNG · WebP · GIF · BMP — 붙여넣기(Ctrl+V)도 돼요</small>
+      </div>
+      <input type="file" id="fi" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple hidden>
+      <div class="flist" id="flist"></div>
+      <div class="tool-row">
+        <label class="opt">모양 <select id="mgMode"><option value="v" selected>세로로 이어 붙이기</option><option value="h">가로로 이어 붙이기</option><option value="g">바둑판 (칸 나누기)</option></select></label>
+        <span class="opt"><span id="mgSizeLab">가로 맞춤</span> <select id="mgSize" aria-label="크기 기준"><option value="min" selected>가장 작은 사진에 맞춤</option><option value="max">가장 큰 사진에 맞춤</option><option value="custom">직접 입력</option></select><input type="number" id="mgSizeIn" min="50" max="8000" value="800" inputmode="numeric" aria-label="화소" hidden></span>
+        <label class="opt" id="mgColsRow" hidden>한 줄에 <select id="mgCols"><option value="2" selected>2장</option><option value="3">3장</option><option value="4">4장</option></select></label>
+        <label class="opt" id="mgFitRow" hidden>칸 안에서 <select id="mgCellFit"><option value="cover" selected>꽉 채우기</option><option value="contain">전체 보이게</option></select></label>
+      </div>
+      <div class="tool-row">
+        <label class="opt">사진 사이 간격 <input type="number" id="mgGap" min="0" max="500" value="0" inputmode="numeric"> 화소</label>
+        <label class="opt">바깥 여백 <input type="number" id="mgPad" min="0" max="500" value="0" inputmode="numeric"> 화소</label>
+        <label class="opt">배경 <select id="mgBg"><option value="white" selected>흰색</option><option value="black">검정</option><option value="color">직접 고르기</option><option value="none">투명 (PNG)</option></select></label><input type="color" id="mgColor" value="#ffffff" aria-label="배경색" hidden>
+      </div>
+      <div class="pvwrap" id="mgPrevWrap" hidden><canvas id="mgPrev" aria-label="합친 모습 미리보기"></canvas><div class="cap" id="mgInfo" aria-live="polite"></div></div>
+      <div class="tool-row">
+        <label class="opt">저장 형식 <select id="mgFmt"><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+        <button class="btn btn-primary" id="mgSave" type="button" disabled>한 장으로 저장</button>
+        <button class="btn btn-ghost" id="mgCancel" type="button" hidden>멈추기</button>
+        <button class="btn btn-ghost btn-sm" id="mgClear" type="button" style="margin-left:auto" hidden>모두 비우기</button>
+      </div>
+      <div class="barwrap" id="mgBarWrap" hidden><div class="bar" id="mgBar"></div></div>
+      <div class="errbox" id="mgErr" role="alert" hidden></div>
+      <div class="status-line" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="st">사진을 두 장 이상 넣어주세요 — 순서대로 이어 붙여 드려요</span></div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <h2>이용 안내</h2>
+      </div>
+      <ul>
+        <li>사진은 서버로 전송되지 않고 이 브라우저 안에서만 처리합니다. 가입도 필요 없어요. 한 번에 30장, 파일당 60MB 까지 됩니다.</li>
+        <li>목록의 「위로·아래로」로 순서를 바꾸면 미리보기에 바로 반영돼요. 미리보기는 줄인 그림이고, 저장할 때 원본 화질로 다시 그립니다.</li>
+        <li>합친 그림이 너무 크면(한 변 16384화소, 전체 1억 화소 넘음) 브라우저가 못 만들어서 비율을 지키며 자동으로 줄여 저장해요. 줄였으면 미리보기 아래에 알려 드려요.</li>
+        <li>투명 배경은 PNG 로 저장할 때만 됩니다. JPG 는 투명이 없어서 흰색으로 채워요. 사진 속 촬영 위치 등 정보(EXIF)는 저장하면서 빠집니다.</li>
+        <li>그리기·저장은 브라우저에 들어 있는 기능만 쓰고 외부 오픈소스 부품은 쓰지 않습니다.</li>
+        <li>도구는 '있는 그대로' 제공됩니다. <a href="terms.html">이용약관</a></li>
+      </ul>
+    </section>
+
+    <a class="back" href="archive.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+      자료실로 돌아가기
+    </a>
+
+    <div class="banner-wrap">
+      <div class="rail-label">SPONSORED</div>
+      <div class="banner-box">
+        <span class="ad-tag">AD</span>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
+        <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
+    <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
+    <div class="foot-links">
+      <a class="foot-link" href="archive.html">자료실</a>
+      <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
+      <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
+      <span>·</span>
+      <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
+    </div>
+  </footer>
+<script>
+(function(){
+"use strict";
+/* 사진 합치기 — 여러 장을 세로·가로·바둑판으로 한 장에 붙인다. 미리보기는 줄인 그림으로, 저장할 때만 원본을 한 장씩 읽어 그린다. */
+var K=ImgKit,$=K.$;
+var drop=$('drop'),fi=$('fi'),list=$('flist'),modeSel=$('mgMode'),sizeSel=$('mgSize'),sizeIn=$('mgSizeIn'),colsSel=$('mgCols'),cellFit=$('mgCellFit'),gapIn=$('mgGap'),padIn=$('mgPad'),
+    bgSel=$('mgBg'),bgColor=$('mgColor'),fmtSel=$('mgFmt'),prev=$('mgPrev'),prevWrap=$('mgPrevWrap'),info=$('mgInfo'),saveBtn=$('mgSave'),cancelBtn=$('mgCancel'),clr=$('mgClear'),
+    errBox=$('mgErr'),bar=$('mgBar'),barWrap=$('mgBarWrap'),st=$('st'),dot=$('dot');
+var MAX_ITEMS=30,STOP={stop:true},items=[],seq=0,runId=0,busy=false,pv=0;
+function setSt(m,c){K.setStatus(st,dot,m,c);}
+function num(v,d,lo,hi){v=Math.round(Number(v));return isFinite(v)&&v>=lo&&v<=hi?v:d;}
+function cfg(){
+  var mode=modeSel.value,size=sizeSel.value==='custom'?num(sizeIn.value,0,50,8000):sizeSel.value;
+  return {mode:mode,size:size,cols:+colsSel.value,fit:cellFit.value,gap:num(gapIn.value,0,0,500),pad:num(padIn.value,0,0,500),bg:bgSel.value,color:bgColor.value};
+}
+function usable(){return items.filter(function(i){return !i.err;});}
+/* 칸 자리 계산 — 출력 화소 기준. 같은 계산을 미리보기와 저장이 함께 쓴다 */
+function layout(c,list){
+  var n=list.length,cells=[],W,H,i,x,y;
+  if(c.mode==='v'||c.mode==='h'){
+    var vert=c.mode==='v',dim=vert?'w':'h',t;
+    if(c.size==='min')t=Math.min.apply(null,list.map(function(s){return s[dim];}));
+    else if(c.size==='max')t=Math.max.apply(null,list.map(function(s){return s[dim];}));
+    else t=c.size||800;
+    var pos=c.pad;
+    list.forEach(function(s){
+      var k=t/s[dim],w=vert?t:Math.max(1,Math.round(s.w*k)),h=vert?Math.max(1,Math.round(s.h*k)):t;
+      cells.push(vert?{x:c.pad,y:pos,w:w,h:h}:{x:pos,y:c.pad,w:w,h:h});pos+=(vert?h:w)+c.gap;
+    });
+    var total=pos-c.gap+c.pad;
+    W=vert?t+2*c.pad:total;H=vert?total:t+2*c.pad;
+  }else{
+    var S=typeof c.size==='number'?c.size:600,cols=Math.min(c.cols,n),rows=Math.ceil(n/c.cols);
+    for(i=0;i<n;i++){x=c.pad+(i%c.cols)*(S+c.gap);y=c.pad+Math.floor(i/c.cols)*(S+c.gap);cells.push({x:x,y:y,w:S,h:S});}
+    W=cols*S+(cols-1)*c.gap+2*c.pad;H=rows*S+(rows-1)*c.gap+2*c.pad;
+  }
+  return {W:W,H:H,cells:cells};
+}
+function bgFill(c,type){return c.bg==='black'?'#000':c.bg==='color'?c.color:(c.bg==='none'&&type==='image/png')?null:'#fff';}
+/* src: 그릴 그림, s: 원래 가로·세로, cell: 칸 */
+function drawCell(x,src,s,cell,c,k){
+  var cx=cell.x*k,cy=cell.y*k,cw=cell.w*k,ch=cell.h*k;
+  if(c.mode==='g'){
+    var sc=c.fit==='cover'?Math.max(cw/s.w,ch/s.h):Math.min(cw/s.w,ch/s.h),dw=s.w*sc,dh=s.h*sc;
+    x.save();x.beginPath();x.rect(cx,cy,cw,ch);x.clip();x.drawImage(src,cx+(cw-dw)/2,cy+(ch-dh)/2,dw,dh);x.restore();
+  }else x.drawImage(src,cx,cy,cw,ch);
+}
+function renderPreview(){
+  var list_=usable(),c=cfg(),id=++pv;
+  prevWrap.hidden=list_.length<2;saveBtn.disabled=list_.length<2||busy;
+  if(list_.length<2){info.textContent='';return;}
+  var L=layout(c,list_),fit=K.fitSize(L.W,L.H),k=Math.min(1,720/L.W,720/L.H);
+  prev.width=Math.max(1,Math.round(L.W*k));prev.height=Math.max(1,Math.round(L.H*k));
+  var x=prev.getContext('2d'),f=bgFill(c,'image/jpeg');x.clearRect(0,0,prev.width,prev.height);
+  var fill=bgFill(c,fmtSel.value);if(fill){x.fillStyle=fill;x.fillRect(0,0,prev.width,prev.height);}
+  x.imageSmoothingQuality='high';
+  list_.forEach(function(it,i){if(it.thumb)drawCell(x,it.thumb,it,L.cells[i],c,k);});
+  info.textContent='합친 크기 '+Math.round(L.W*fit.k)+' × '+Math.round(L.H*fit.k)+' 화소'+(fit.k<1?' (너무 커서 '+Math.round(fit.k*100)+'%로 줄여 저장해요)':'');
+  void id;
+}
+function render(it,idx){
+  var el=it.el;el.textContent='';
+  var img=document.createElement('img');img.alt='';img.src=it.url;el.appendChild(img);
+  var nm=document.createElement('div');nm.className='nm';nm.textContent=(idx+1)+'. '+it.file.name;
+  var sub=document.createElement('div');sub.className='sub'+(it.err?' err':'');sub.textContent=it.err||(K.fmtBytes(it.file.size)+' · '+it.w+'×'+it.h+' 화소');nm.appendChild(sub);el.appendChild(nm);
+  var act=document.createElement('div');act.className='act';
+  function btn(label,aria,fn,dis,cls){var b=document.createElement('button');b.type='button';b.className='btn '+(cls||'btn-ghost')+' btn-sm';b.textContent=label;b.setAttribute('aria-label',aria);b.disabled=dis;b.addEventListener('click',fn);act.appendChild(b);}
+  btn('위로',it.file.name+' 위로 올리기',function(){move(it,-1);},busy||idx===0);
+  btn('아래로',it.file.name+' 아래로 내리기',function(){move(it,1);},busy||idx===items.length-1);
+  btn('빼기',it.file.name+' 빼기',function(){remove(it);},busy);
+  el.appendChild(act);
+}
+function redrawList(){list.textContent='';items.forEach(function(it,i){list.appendChild(it.el);render(it,i);});clr.hidden=!items.length;
+  if(items.length<2&&!busy)setSt(items.length?'한 장 더 넣어 주세요 — 두 장부터 합칠 수 있어요':'사진을 두 장 이상 넣어주세요 — 순서대로 이어 붙여 드려요');}
+function move(it,d){var i=items.indexOf(it),j=i+d;if(j<0||j>=items.length)return;items.splice(i,1);items.splice(j,0,it);redrawList();renderPreview();}
+function remove(it){URL.revokeObjectURL(it.url);items=items.filter(function(x){return x!==it;});redrawList();renderPreview();}
+async function addOne(f){
+  var it={id:++seq,file:f,url:URL.createObjectURL(f)};it.el=document.createElement('div');it.el.className='fitem';items.push(it);
+  try{
+    var bm=await K.decode(f);it.w=bm.width;it.h=bm.height;
+    var k=Math.min(1,900/Math.max(it.w,it.h)),t=K.newCanvas(Math.max(1,Math.round(it.w*k)),Math.max(1,Math.round(it.h*k)));
+    t.getContext('2d').drawImage(bm,0,0,t.width,t.height);if(bm.close)bm.close();it.thumb=t;
+  }catch(e){it.err=K.decodeMsg(e,f.name).why+' 다른 사진으로 바꿔 주세요.';it.w=it.h=0;}
+}
+var inGen=0;
+K.intake({drop:drop,input:fi,onFiles:function(files,skipped,why){
+  var g=inGen;K.hideErr(errBox);if(busy)stop();
+  var room=MAX_ITEMS-items.length;if(files.length>room){why=why.concat('한 번에 '+MAX_ITEMS+'장까지만 합칠 수 있어 '+(files.length-Math.max(room,0))+'장은 넣지 않았어요');files=files.slice(0,Math.max(room,0));}
+  if(why.length)K.showErr(errBox,'일부 파일을 넣지 못했어요',why.slice(0,3).join(' / ')+'.','JPG·PNG·WebP·GIF·BMP 사진을 60MB 이하로 넣어 주세요.');
+  if(!files.length){if(!items.length)setSt('넣을 수 있는 사진이 없어요','warn');return;}
+  setSt('사진을 읽는 중…');
+  files.reduce(function(p,f){return p.then(function(){if(g!==inGen)return;return addOne(f);});},Promise.resolve()).then(function(){if(g!==inGen)return;redrawList();renderPreview();if(usable().length>=2)setSt(usable().length+'장 준비됐어요 — 순서와 모양을 정하고 「한 장으로 저장」을 눌러주세요','ready');else if(!usable().length)setSt('읽을 수 있는 사진이 없어요 — 다른 사진을 넣어 주세요','warn');});
+}});
+function uiSync(){
+  var m=modeSel.value;$('mgColsRow').hidden=m!=='g';$('mgFitRow').hidden=m!=='g';
+  var lab=m==='v'?'가로 맞춤':m==='h'?'세로 맞춤':'칸 한 변';$('mgSizeLab').textContent=lab;
+  var g=m==='g';[].forEach.call(sizeSel.options,function(o){if(o.value==='min'||o.value==='max')o.hidden=g;});
+  if(g&&(sizeSel.value==='min'||sizeSel.value==='max'))sizeSel.value='custom';
+  sizeIn.hidden=sizeSel.value!=='custom';
+  bgColor.hidden=bgSel.value!=='color';
+}
+[modeSel,sizeSel,colsSel,cellFit,bgSel,fmtSel].forEach(function(e){e.addEventListener('change',function(){uiSync();renderPreview();});});
+[sizeIn,gapIn,padIn,bgColor].forEach(function(e){e.addEventListener('input',function(){clearTimeout(e._t);e._t=setTimeout(renderPreview,120);});});
+function setBar(p){barWrap.hidden=p<0;bar.style.width=(p<0?0:Math.round(p*100))+'%';}
+function stop(){
+  if(!busy)return;runId++;busy=false;cancelBtn.hidden=true;saveBtn.hidden=false;setBar(-1);redrawList();renderPreview();setSt('멈췄어요 — 「한 장으로 저장」을 누르면 처음부터 다시 합쳐요');
+}
+saveBtn.addEventListener('click',async function(){
+  var list_=usable();if(list_.length<2||busy)return;
+  K.hideErr(errBox);
+  var c=cfg(),type=fmtSel.value,L=layout(c,list_),fit=K.fitSize(L.W,L.H),token=++runId,cv=null;
+  busy=true;saveBtn.hidden=true;cancelBtn.hidden=false;redrawList();setBar(0);setSt('합치는 중… (0/'+list_.length+')');
+  try{
+    cv=K.newCanvas(fit.w,fit.h);var x=cv.getContext('2d'),fill=bgFill(c,type);
+    if(fill||type==='image/jpeg'){x.fillStyle=fill||'#fff';x.fillRect(0,0,fit.w,fit.h);}
+    x.imageSmoothingQuality='high';
+    for(var i=0;i<list_.length;i++){
+      if(token!==runId)throw STOP;
+      var bm=await K.decode(list_[i].file);
+      try{drawCell(x,bm,{w:bm.width,h:bm.height},L.cells[i],c,fit.k);}finally{if(bm.close)bm.close();}
+      if(token!==runId)throw STOP;
+      setBar((i+1)/list_.length);setSt('합치는 중… ('+(i+1)+'/'+list_.length+')');
+    }
+    if(token!==runId)throw STOP;
+    var blob=await K.toBlob(cv,type,0.92);
+    if(token!==runId)throw STOP;
+    K.save(blob,'합친사진.'+K.extOf(type));
+    busy=false;setBar(-1);cancelBtn.hidden=true;saveBtn.hidden=false;redrawList();renderPreview();
+    setSt('저장했어요 — '+fit.w+' × '+fit.h+' 화소 · '+K.fmtBytes(blob.size),'ready');
+  }catch(e){
+    if(e===STOP||token!==runId)return;
+    busy=false;setBar(-1);cancelBtn.hidden=true;saveBtn.hidden=false;redrawList();renderPreview();
+    var m=e&&(e.code==='BROKEN'||e.code==='TOO_BIG')?K.decodeMsg(e,'사진'):K.encodeMsg(e);K.showErr(errBox,m.what,m.why,m.next,e&&e.message);setSt('합치지 못했어요','warn');
+  }finally{K.freeCanvas(cv);}
+});
+cancelBtn.addEventListener('click',stop);
+clr.addEventListener('click',function(){
+  if(!confirm('목록을 모두 비울까요? 원본 파일은 그대로 있어요.'))return;
+  if(busy)stop();inGen++;items.forEach(function(i){URL.revokeObjectURL(i.url);K.freeCanvas(i.thumb);});items=[];list.textContent='';K.hideErr(errBox);redrawList();renderPreview();
+});
+window.addEventListener('pagehide',function(){items.forEach(function(i){URL.revokeObjectURL(i.url);});});
+uiSync();redrawList();renderPreview();
+})();
+</script>
+</body>
+</html>

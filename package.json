@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tools/test_report_api.js tools/test_report_store.js tools/test_read_reports.js tools/test_report_contract.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "overrides": {
+    "zod": "4.6.6"
+  }
+}

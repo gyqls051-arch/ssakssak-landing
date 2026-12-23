@@ -1,6 +1,14 @@
-# 내부 문서·개발 파일은 배포 제외
+# 내부 문서·개발 파일 및 미사용 구 목업 배포 제외
 HANDOFF.md
 README.md
 *.md
 .gitignore
+docs/
 tools/
+tools/thumbs.html
+report-dump*
+img/hero-capture.webp
+img/hero-domino.webp
+img/hero-downloader.webp
+img/hero-macro.webp
+img/hero-player.webp

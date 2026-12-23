@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산기 — 기본·공학용 온라인 계산기, 계산 기록 (싹싹김치)</title>
+<meta name="description" content="사칙연산·괄호·% 는 물론 제곱·루트·삼각함수·로그까지 되는 무료 온라인 계산기. 키보드로 바로 입력하고 계산 기록을 남겨요. 0.1+0.2 도 0.3 으로 보여줍니다.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://www.ssakkimchi.com/calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="싹싹김치">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="계산기 · 공학용 계산기 무료 — 싹싹김치">
+<meta property="og:description" content="괄호·제곱·루트·삼각함수·로그, 키보드 입력, 계산 기록. 설치 없이 브라우저에서.">
+<meta property="og:url" content="https://www.ssakkimchi.com/calculator.html">
+<meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 계산기","url":"https://www.ssakkimchi.com/calculator.html","image":"https://www.ssakkimchi.com/og-image.png","description":"사칙연산·괄호·% 는 물론 제곱·루트·삼각함수·로그까지 되는 무료 온라인 계산기. 키보드로 바로 입력하고 계산 기록을 남겨요. 0.1+0.2 도 0.3 으로 보여줍니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"생활 도구","item":"https://www.ssakkimchi.com/archive.html#cat-life"},{"@type":"ListItem","position":3,"name":"계산기"}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
+<script>
+  (function(){
+    var KEY='ssak-theme', root=document.documentElement;
+    try{
+      var saved=localStorage.getItem(KEY);
+      if(saved==='dark'||saved==='light'){ root.setAttribute('data-theme',saved); }
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ root.setAttribute('data-theme','dark'); }
+      else { root.setAttribute('data-theme','light'); }
+    }catch(e){ root.setAttribute('data-theme','light'); }
+    window.toggleTheme=function(){
+      var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem(KEY,next); }catch(e){}
+    };
+  })();
+</script>
+<script defer src="ssak.js?v=1fe11504"></script>
+
+<style>
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
+  .status-line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:16px;min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ready{background:var(--green)}
+  .dot.warn{background:var(--accent)}
+
+  .wt-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+  .wt-card h2,.wt-card h3{margin:0 0 12px;font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .wt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .wt-grid.three{grid-template-columns:repeat(3,1fr)}
+  .wt-f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);min-width:0}
+  .wt-f+.wt-f{margin-top:12px}
+  .wt-in{font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;outline:none;width:100%;box-sizing:border-box;min-width:0}
+  textarea.wt-in{line-height:1.6;resize:vertical;min-height:150px;font-weight:600}
+  .wt-in:focus{border-color:var(--accent)}
+  .wt-in:disabled{opacity:.5;cursor:not-allowed}
+  .wt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .wt-row>.wt-in{flex:1 1 110px}
+  .wt-hint{font-size:12.5px;font-weight:600;color:var(--muted);margin:8px 0 0;line-height:1.6}
+  .wt-err{margin-top:14px;border:1px solid var(--accent);background:var(--soft);border-radius:14px;padding:11px 15px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .wt-err[hidden],.wt-card[hidden],[hidden].wt-tools{display:none}
+  .wt-res .res-main{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+  .wt-res .res-main.err{font-size:14px;color:var(--accent);letter-spacing:0;font-weight:800}
+  .wt-res .res-sub{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+  .wt-res{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);min-height:56px}
+  .wt-formula{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 10px}
+  .wt-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .wt-small{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .wt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card);max-height:460px;overflow-y:auto}
+  .wt-table{border-collapse:collapse;width:100%;min-width:480px;font-size:13px}
+  .wt-table th,.wt-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wt-table thead th{position:sticky;top:0;background:var(--bg2);font-weight:900;font-size:12px;color:var(--muted)}
+  .wt-table tbody th{text-align:left;font-weight:800}
+  select.wt-in{padding-right:10px}
+  .wt-seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .wt-seg button{font-family:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;min-height:44px;border:0;background:none;color:var(--muted);cursor:pointer}
+  .wt-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .wt-check{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:44px;cursor:pointer}
+  .wt-check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+  @media (max-width:760px){.wt-grid,.wt-grid.three{grid-template-columns:1fr}}
+
+  .calc-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+  .calc{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+  .calc-disp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .calc-disp input{width:100%;box-sizing:border-box;border:0;outline:0;background:none;font-family:inherit;font-size:26px;font-weight:800;color:var(--ink);text-align:right;min-width:0;padding:4px 0}
+  .calc-disp:focus-within{border-color:var(--accent)}
+  .calc .prev{min-height:26px;text-align:right;font-size:18px;font-weight:700;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .calc .prev.err{color:var(--accent);font-size:13.5px;font-weight:800}
+  .calc-top{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px;align-items:center}
+  .calc-top .wt-seg button{padding:8px 14px;min-height:40px;font-size:13px}
+  .calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .calc-keys[hidden]{display:none}
+  .calc-keys.sci{margin-bottom:8px;grid-template-columns:repeat(4,1fr)}
+  .ck{font-family:inherit;font-size:18px;font-weight:800;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .12s ease,background .12s ease;padding:0 4px}
+  .ck:hover{border-color:var(--accent)}
+  .ck:active{background:var(--bg2)}
+  .ck.op{color:var(--accent)}
+  .ck.fn{font-size:15px;color:var(--muted)}
+  .ck.eq{background:var(--ink);color:var(--bg);border-color:var(--ink);grid-column:1/-1}
+  .ck.clr{color:var(--accent)}
+  .calc-hist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+  .calc-hist li.empty{font-size:13px;font-weight:600;color:var(--faint);padding:8px 0}
+  .hrow{width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink);text-align:right;min-height:44px}
+  .hrow:hover{border-color:var(--accent)}
+  .hrow .he{font-size:12.5px;font-weight:600;color:var(--muted);overflow-wrap:anywhere;max-width:100%}
+  .hrow .hr{font-size:16px;font-weight:800;overflow-wrap:anywhere;max-width:100%}
+  .hrow .hm{font-size:11.5px;font-weight:600;color:var(--faint);overflow-wrap:anywhere;max-width:100%}
+  @media (max-width:760px){.calc-wrap{grid-template-columns:1fr}.ck{min-height:50px}}
+
+  @media (max-width:620px){.tool{padding:22px 16px}}
+</style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <div class="nav-links">
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
+            <div class="dd-group">
+              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
+              <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
+              <a class="dd-item" href="video-gif.html"><b>영상→GIF</b><span>움짤 만들기</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서</div>
+              <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
+              <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
+              <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
+              <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
+              <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
+              <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
+              <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
+              <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
+              <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
+              <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
+              <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
+              <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
+              <a class="dd-item" href="saju.html"><b>무료 사주</b><span>생일로 뽑는 사주 캐릭터</span></a>
+              <a class="dd-item" href="mbti.html"><b>성격유형 테스트</b><span>24문항 유형 검사</span></a>
+              <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
+              <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
+              <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
+            </div>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
+          </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
+          <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
+          <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="archive.html">자료실</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <a href="archive.html#cat-life">생활 도구</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <span class="here">계산기</span>
+    </nav>
+
+    <header class="prod-hero">
+      <div class="prod-hero-main">
+        <div class="prod-chips">
+          <span class="cat-chip cat-life">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>
+            생활 도구
+          </span>
+          <span class="live-chip">설치 없이 바로 사용</span>
+        </div>
+        <h1>계산기</h1>
+        <span class="pen" style="color:var(--green-ink)">기본부터 공학용까지, 키보드로 바로.</span>
+        <p class="desc">사칙연산과 괄호, <b>제곱·루트·삼각함수·로그·퍼센트</b>까지 한 화면에서 계산합니다. 식을 키보드로 그대로 치고 Enter 를 누르면 되고, 계산 기록은 이 기기에 남습니다. 계산은 이 창 안에서만 이뤄집니다.</p>
+      </div>
+      <img class="prod-hero-img" src="img/hero-calculator.webp" width="1100" height="730" alt="계산기 화면 미리보기" fetchpriority="high">
+    </header>
+
+    <section class="tool">
+      <div class="calc-wrap">
+        <div class="calc" role="group" aria-label="계산기">
+          <div class="calc-disp">
+            <input id="cExpr" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="계산식 입력(Enter 로 계산)" placeholder="예: (12+8)×3 − 4²" maxlength="400">
+            <div class="prev" id="cPrev" aria-live="polite"></div>
+          </div>
+          <div class="calc-top">
+            <div class="wt-seg" role="group" aria-label="각도 단위">
+              <button type="button" id="cDeg" aria-pressed="true">도(°)</button>
+              <button type="button" id="cRad" aria-pressed="false">라디안</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="cSciBtn" aria-expanded="false" aria-controls="cSci">공학용 열기</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="cCopy">결과 복사</button>
+          </div>
+          <div class="calc-keys sci" id="cSci" hidden><button type="button" class="ck fn" data-k="sin(">sin</button><button type="button" class="ck fn" data-k="cos(">cos</button><button type="button" class="ck fn" data-k="tan(">tan</button><button type="button" class="ck fn" data-k="^">x<sup>y</sup></button><button type="button" class="ck fn" data-k="asin(">asin</button><button type="button" class="ck fn" data-k="acos(">acos</button><button type="button" class="ck fn" data-k="atan(">atan</button><button type="button" class="ck fn" data-k="sqrt(">√</button><button type="button" class="ck fn" data-k="log(">log</button><button type="button" class="ck fn" data-k="ln(">ln</button><button type="button" class="ck fn" data-k="π">π</button><button type="button" class="ck fn" data-k="e">e</button><button type="button" class="ck fn" data-k="(">(</button><button type="button" class="ck fn" data-k=")">)</button><button type="button" class="ck fn" data-k="!">n!</button><button type="button" class="ck fn" data-k="^2">x²</button></div>
+          <div class="calc-keys"><button type="button" class="ck clr" data-k="C">C</button><button type="button" class="ck op" data-k="B">⌫</button><button type="button" class="ck op" data-k="%">%</button><button type="button" class="ck op" data-k="÷">÷</button><button type="button" class="ck" data-k="7">7</button><button type="button" class="ck" data-k="8">8</button><button type="button" class="ck" data-k="9">9</button><button type="button" class="ck op" data-k="×">×</button><button type="button" class="ck" data-k="4">4</button><button type="button" class="ck" data-k="5">5</button><button type="button" class="ck" data-k="6">6</button><button type="button" class="ck op" data-k="−">−</button><button type="button" class="ck" data-k="1">1</button><button type="button" class="ck" data-k="2">2</button><button type="button" class="ck" data-k="3">3</button><button type="button" class="ck op" data-k="+">+</button><button type="button" class="ck" data-k="(">(</button><button type="button" class="ck" data-k=")">)</button><button type="button" class="ck" data-k="0">0</button><button type="button" class="ck" data-k=".">.</button><button type="button" class="ck eq" data-k="=">=</button></div>
+        </div>
+        <div class="wt-card calc-hist">
+          <h2>계산 기록</h2>
+          <ul id="cHist" aria-label="계산 기록"></ul>
+          <div class="wt-tools"><button type="button" class="btn btn-ghost btn-sm" id="cClearHist">기록 지우기</button></div>
+        </div>
+      </div>
+      <div class="status-line"><span class="dot ready" id="cDot"></span><span id="cSt" aria-live="polite">식을 치고 Enter 를 누르세요</span></div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <h2>이용 안내</h2>
+      </div>
+      <ul>
+        <li>키보드로 <b>숫자·+ − * / ( ) ^ %</b> 를 그대로 칠 수 있고, Enter 는 계산, Esc 는 지우기입니다.  곱하기는 * 또는 ×, 나누기는 / 또는 ÷ 를 쓰세요.</li>
+        <li><b>%</b> 는 단독이면 100으로 나눕니다(50% = 0.5). 덧셈·뺄셈 뒤에 붙으면 앞 숫자의 그 비율이에요(200+10% = 220).</li>
+        <li>삼각함수는 기본이 <b>도(°)</b> 입니다. 위의 단추로 라디안으로 바꿀 수 있어요. 함수 이름은 sin cos tan asin acos atan log(10 진 로그) ln(자연로그) sqrt exp 이고 π 와 e 도 쓸 수 있습니다.</li>
+        <li>더하기·빼기·곱하기·나누기·%·거듭제곱(정수 지수)·n!·딱 떨어지는 루트는 정확한 분수로 계산해서 오차가 없어요(0.1+0.2 = 0.3, 1÷3×3 = 1). 삼각함수·로그·루트 같은 함수는 유효숫자 30자리까지 계산해 둡니다. 정수 지수는 정확한 분수로 계산하고, 분수가 너무 길어지면(복리 (1+0.05/365)^3650 같은 식) 유효숫자 150자리까지 계산해요. n! 은 정확한 값이 정수일 때만 계산합니다.</li>
+        <li>공학용의 <b>x²</b> 를 이어서 누르면 앞의 거듭제곱을 괄호로 묶어요(3 x² x² = (3²)² = 81). 2^3^2 처럼 직접 쓴 거듭제곱은 수학 규칙대로 오른쪽부터 계산합니다.</li>
+        <li>화면에는 유효숫자 12자리까지 맞춰 보여줘요. 정수는 21자리까지 그대로, 그보다 큰 수나 아주 작은 수는 지수(1e+21)로 표시합니다. = 로 나온 결과에 이어서 계산하거나 계산 기록을 다시 불러오면, 화면에 보이는 반올림 값이 아니라 정확한 값으로 계산해요.</li>
+        <li>식은 이 창 안의 계산 프로그램이 직접 읽어서 계산합니다. 입력한 식과 기록은 서버로 보내지 않고, 이 기기(브라우저)에만 저장돼요.</li>
+        <li>도구는 '있는 그대로' 제공됩니다. <a href="terms.html">이용약관</a></li>
+      </ul>
+    </section>
+
+    <a class="back" href="archive.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+      자료실로 돌아가기
+    </a>
+
+    <div class="banner-wrap">
+      <div class="rail-label">SPONSORED</div>
+      <div class="banner-box">
+        <span class="ad-tag">AD</span>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
+        <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
+    <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
+    <div class="foot-links">
+      <a class="foot-link" href="archive.html">자료실</a>
+      <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
+      <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
+      <span>·</span>
+      <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
+    </div>
+  </footer>
+<script>
+/* 계산기 수식 해석기 — eval·Function 을 쓰지 않고 글자를 하나씩 읽어 계산한다.
+   문법: 덧셈·뺄셈 < 곱셈·나눗셈(생략 곱셈 2π, 2(3) 포함) < 앞의 +·- 부호 < 거듭제곱(^, 오른쪽부터) < 뒤의 %·! < 괄호·숫자·상수·함수
+   % : 단독이면 /100, 덧셈·뺄셈 오른쪽에 붙으면 왼쪽 값의 그 %(200+10% = 220).
+
+   계산 방식(2026-12-18 3차 재검토 이후): 부동소수점으로 계산한 뒤 결과를 고치지 않는다.
+   · 숫자는 전부 정확한 분수(BigInt 분자/분모)다. 사칙연산·%·!·정수 거듭제곱·제곱근(완전제곱일 때)은 오차가 0이다.
+     0.1+0.2 는 정확히 3/10, 1÷3×3 은 정확히 1, 1000000000000000-999999999999999.5 는 정확히 0.5.
+   · sin cos tan asin acos atan log ln exp 와 정수가 아닌 거듭제곱·제곱근·세제곱근은 BigInt 고정소수점(소수 110자리)으로 계산해
+     유효숫자 30자리로 반올림한다. 참값이 0.5 같은 짧은 소수면 반올림 뒤 정확히 그 값이 된다(sin30°=1/2). 따로 0 으로 깎는 보정은 없다.
+   · 화면에는 유효숫자 12자리로만 반올림해 보여준다(정수는 21자리까지 그대로). */
+var SsakCalc=(function(){
+'use strict';
+function CalcError(msg){this.message=msg;this.name='CalcError';}
+function group(s){
+  var m=/^(-?)(\d+)(\.\d+)?$/.exec(s);
+  if(!m)return s;
+  return m[1]+m[2].replace(/\B(?=(\d{3})+(?!\d))/g,',')+(m[3]||'');
+}
+if(typeof BigInt!=='function'){
+  return {unsupported:true,group:group,CalcError:CalcError,plain:function(){return '';},pack:function(){return '';},unpack:function(){return null;},
+    calc:function(){return {ok:false,error:'이 브라우저는 큰 수 계산을 지원하지 않아요. 최신 브라우저로 열어 주세요'};}};
+}
+var FUNCS={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,log:1,ln:1,sqrt:1,cbrt:1,abs:1,exp:1};
+var MAXLEN=400,MAXDEPTH=60;
+
+/* ───────── BigInt 도구 ───────── */
+var Z=BigInt(0),ONE=BigInt(1),TWO=BigInt(2),TEN=BigInt(10),FOUR=BigInt(4);
+var P10={};
+function pow10(n){return P10[n]||(P10[n]=BigInt('1'+new Array(n+1).join('0')));}
+function pow2(n){return ONE<<BigInt(n);}
+function babs(a){return a<Z?-a:a;}
+function gcd(a,b){a=babs(a);b=babs(b);while(b!==Z){var t=a%b;a=b;b=t;}return a;}
+function nd(a){return babs(a).toString().length;}              /* 10진 자릿수 */
+function bitlen(a){var h=babs(a).toString(16),f=parseInt(h.charAt(0),16);return (h.length-1)*4+(f>=8?4:f>=4?3:f>=2?2:1);}
+function fdiv(a,b){var r=a/b;if(a%b!==Z&&(a<Z)!==(b<Z))r-=ONE;return r;}   /* 내림 나눗셈 */
+function isqrt(n){
+  if(n<TWO)return n;
+  var x=pow10(Math.ceil(n.toString().length/2)+1);
+  for(;;){var y=(x+n/x)>>ONE;if(y>=x)return x;x=y;}
+}
+function icbrt(n){
+  if(n<TWO)return n;
+  var x=pow10(Math.ceil(n.toString().length/3)+1),three=BigInt(3);
+  for(;;){var y=(TWO*x+n/(x*x))/three;if(y>=x)return x;x=y;}
+}
+
+/* ───────── 분수 ───────── */
+function Q(n,d){
+  if(d<Z){n=-n;d=-d;}
+  if(d!==ONE){var g=gcd(n,d);if(g>ONE){n/=g;d/=g;}}
+  return {n:n,d:d};
+}
+function Qi(n){return {n:n,d:ONE};}
+var QZERO=Qi(Z),QONE=Qi(ONE);
+function qadd(a,b){return (a.d===ONE&&b.d===ONE)?Qi(a.n+b.n):Q(a.n*b.d+b.n*a.d,a.d*b.d);}
+function qsub(a,b){return (a.d===ONE&&b.d===ONE)?Qi(a.n-b.n):Q(a.n*b.d-b.n*a.d,a.d*b.d);}
+function qmul(a,b){return (a.d===ONE&&b.d===ONE)?Qi(a.n*b.n):Q(a.n*b.n,a.d*b.d);}
+function qdiv(a,b){return Q(a.n*b.d,a.d*b.n);}
+function qneg(a){return {n:-a.n,d:a.d};}
+function qabs(a){return a.n<Z?{n:-a.n,d:a.d}:a;}
+function qcmp(a,b){var x=a.n*b.d,y=b.n*a.d;return x<y?-1:x>y?1:0;}
+function qint(a){return a.d===ONE;}
+function qround(a){return fdiv(TWO*a.n+a.d,TWO*a.d);}          /* 가장 가까운 정수(.5 는 위로) */
+/* |q| 의 10 의 몇 제곱 자리인가: 10^e ≤ |q| < 10^(e+1) */
+function e10(q){
+  var an=babs(q.n),e=nd(an)-nd(q.d);
+  function ge(x){return x>=0?an>=pow10(x)*q.d:an*pow10(-x)>=q.d;}
+  while(!ge(e))e--;
+  while(ge(e+1))e++;
+  return e;
+}
+/* 유효숫자 p 자리로 반올림(절댓값 기준 .5 는 올림): 값 = ±m·10^(e-p+1) */
+function sig(q,p){
+  var e=e10(q),sh=p-1-e,num=babs(q.n),den=q.d;
+  if(sh>=0)num*=pow10(sh);else den*=pow10(-sh);
+  var m=(TWO*num+den)/(TWO*den);
+  if(m>=pow10(p)){m/=TEN;e++;}
+  return {neg:q.n<Z,m:m,e:e};
+}
+function fromSig(s,p){var sc=s.e-p+1,n=s.neg?-s.m:s.m;return sc>=0?Qi(n*pow10(sc)):Q(n,pow10(-sc));}
+function rnd(q,p){return q.n===Z?q:fromSig(sig(q,p),p);}
+function log10Approx(q){var s=sig(qabs(q),15);return s.e+Math.log(Number(s.m)/1e14)/Math.LN10;}
+
+var BIG=pow10(309),TINY=pow10(320);
+function pack(q){return q.n.toString()+'/'+q.d.toString();}
+function unpack(s){
+  if(typeof s!=='string'||!/^-?\d{1,12100}\/\d{1,12100}$/.test(s))return null;
+  var i=s.indexOf('/'),n=BigInt(s.slice(0,i)),d=BigInt(s.slice(i+1));
+  return d>Z?Q(n,d):null;
+}
+function toNumber(q){if(q.n===Z)return 0;var s=sig(q,17);return parseFloat((s.neg?'-':'')+s.m.toString()+'e'+(s.e-16));}
+
+/* ───────── 고정소수점 상수·함수 ───────── */
+var POWDIG=150,PD=110,SC=pow10(PD),POLETOL=Q(ONE,pow10(95));
+var PIQ,HALFPI,PIQ4,LN2Q,LN10Q=null,EQ=null;
+(function(){
+  var S=pow10(215),sum,term,j;
+  function atanInv(x){var X=BigInt(x),x2=X*X,t=S/X,s=t,j=3,neg=true,u;while(t!==Z){t/=x2;u=t/BigInt(j);s=neg?s-u:s+u;neg=!neg;j+=2;}return s;}
+  var pi=BigInt(4)*(BigInt(4)*atanInv(5)-atanInv(239));
+  PIQ=Q(pi,S);HALFPI=qdiv(PIQ,Qi(TWO));PIQ4=qdiv(PIQ,Qi(FOUR));
+  /* ln2 = 2·atanh(1/3) */
+  term=S/BigInt(3);sum=term;
+  for(j=3;term!==Z;j+=2){term/=BigInt(9);sum+=term/BigInt(j);}
+  LN2Q=Q(TWO*sum,S);
+})();
+function getE(){return EQ||(EQ=rnd(expQ(QONE),60));}
+function getLn10(){return LN10Q||(LN10Q=lnQ(Qi(TEN)));}
+
+/* sin r, cos r (|r| ≤ 0.8). sin 은 r·g 꼴로 구해서 r 이 아주 작아도 상대 정밀도를 잃지 않는다 */
+function sinCos(r){
+  var R2=fdiv(r.n*r.n*SC,r.d*r.d),p=SC,fc=ONE,fg=ONE,c=SC,g=SC,j,tc,tg;
+  for(j=1;j<300;j++){
+    p=p*R2/SC;if(p===Z)break;
+    fc*=BigInt((2*j-1)*(2*j));fg*=BigInt((2*j)*(2*j+1));
+    tc=p/fc;tg=p/fg;
+    if(j&1){c-=tc;g-=tg;}else{c+=tc;g+=tg;}
+    if(tc===Z&&tg===Z)break;
+  }
+  return {s:Q(r.n*g,r.d*SC),c:Q(c,SC)};
+}
+/* x(도 또는 라디안)의 sin·cos. 반환은 유효숫자 60자리. 도 모드는 90°의 배수를 분수로 정확히 알아낸다 */
+function trig(x,deg){
+  var k,rq,zero=false,r=null;
+  if(deg){
+    k=qround(qdiv(x,Qi(BigInt(90))));
+    var rd=qsub(x,Qi(k*BigInt(90)));
+    if(rd.n===Z)zero=true;else r=rnd(qdiv(qmul(rd,PIQ),Qi(BigInt(180))),120);
+  }else{
+    if(babs(x.n)>=pow10(60)*x.d)throw new CalcError('각도가 너무 커서 계산하지 않아요');
+    k=qround(qdiv(qmul(x,Qi(TWO)),PIQ));
+    rq=qsub(x,qmul(Qi(k),HALFPI));
+    /* π 는 이 엔진의 π(215자리) 그대로 쓰므로, π/2 의 정수배인 각도(π, π÷2, 4×atan(1), asin(1)·3 …)는 나머지 rq 가 0 이다.
+       asin·acos·atan 의 결과는 유효숫자 100자리라서, 그 합·배수(3×asin(0.5), atan(2)+atan(0.5) …)는 정확한 π/2 배수에서 1e-100 쯤 어긋난다.
+       그래서 작업 정밀도(100자리) 수준의 잔차는 0 으로 본다: |rq| < 1e-95 × max(1,|x|). 사례별 예외가 아니라 계산 정밀도에서 나온 허용치이고,
+       sin·cos 의 절대 정밀도(1e-110)보다 한참 위다. 입력한 값은 정확한 분수라서 이보다 가까운 극점 옆(1e-96 이내)만 구분하지 못한다 */
+    if(k!==Z&&qcmp(qabs(rq),qmul(POLETOL,qcmp(qabs(x),QONE)>0?qabs(x):QONE))<0)zero=true;
+    else r=k===Z?x:rnd(rq,120);
+  }
+  var sc=zero?{s:QZERO,c:QONE}:sinCos(r);
+  var qd=Number(((k%FOUR)+FOUR)%FOUR),s=sc.s,c=sc.c,ns=qneg(s),nc=qneg(c);
+  var S=[s,c,ns,nc][qd],C=[c,ns,nc,s][qd];
+  return {S:rnd(S,60),C:rnd(C,60)};
+}
+/* 유리수 제곱이면 정확한 제곱근, 아니면 null */
+function sqrtExact(q){
+  var a=isqrt(q.n),b=isqrt(q.d);
+  return (a*a===q.n&&b*b===q.d)?Q(a,b):null;
+}
+function sqrtQ(q){
+  if(q.n===Z)return QZERO;
+  var ex=sqrtExact(q);
+  if(ex)return ex;
+  var s=110-Math.floor(e10(q)/2),num=q.n,den=q.d;
+  if(s>=0)num*=pow10(2*s);else den*=pow10(-2*s);
+  var r=isqrt(num/den);
+  return rnd(s>=0?Q(r,pow10(s)):Qi(r*pow10(-s)),100);
+}
+function cbrtExact(q){
+  if(q.n===Z)return QZERO;
+  var an=babs(q.n),a=icbrt(an),b=icbrt(q.d);
+  return (a*a*a===an&&b*b*b===q.d)?Q(q.n<Z?-a:a,b):null;
+}
+function cbrtQ(q){
+  if(q.n===Z)return QZERO;
+  var neg=q.n<Z,an=babs(q.n),a=icbrt(an),b=icbrt(q.d),res;
+  if(a*a*a===an&&b*b*b===q.d)res=Q(a,b);
+  else{
+    var s=70-Math.floor(e10(q)/3),num=an,den=q.d;
+    if(s>=0)num*=pow10(3*s);else den*=pow10(-3*s);
+    var r=icbrt(num/den);
+    res=rnd(s>=0?Q(r,pow10(s)):Qi(r*pow10(-s)),60);
+  }
+  return neg?qneg(res):res;
+}
+function atanQ(x){
+  if(x.n===Z)return QZERO;
+  if(qcmp(qabs(x),QONE)===0)return x.n<Z?qneg(PIQ4):PIQ4;   /* atan(±1) = ±π/4 를 정확히 */
+  var neg=x.n<Z,a=qabs(x),inv=false,h=0,j,res;
+  if(qcmp(a,QONE)>0){a=qdiv(QONE,a);inv=true;}
+  if(qcmp(a,Q(ONE,TEN))>0){
+    var xf=fdiv(a.n*SC,a.d),lim=SC/TEN;
+    while(xf>lim){var sq=isqrt(SC*SC+xf*xf);xf=xf*SC/(SC+sq);h++;}
+    a=Q(xf,SC);
+  }
+  var A2=fdiv(a.n*a.n*SC,a.d*a.d),p=SC,sum=SC,t;
+  for(j=1;j<300;j++){p=p*A2/SC;if(p===Z)break;t=p/BigInt(2*j+1);sum=(j&1)?sum-t:sum+t;}
+  res=Q(a.n*sum,a.d*SC);
+  if(h)res=qmul(res,Qi(pow2(h)));
+  if(inv)res=qsub(HALFPI,res);
+  return rnd(neg?qneg(res):res,100);
+}
+function asinQ(x){
+  if(x.n===Z)return QZERO;
+  var one=qcmp(qabs(x),QONE);
+  if(one===0)return x.n<Z?qneg(HALFPI):HALFPI;
+  return atanQ(qdiv(x,sqrtQ(qsub(QONE,qmul(x,x)))));
+}
+function expQ(y){
+  if(y.n===Z)return QONE;
+  if(qcmp(qabs(y),Qi(BigInt(800)))>0)throw new CalcError(y.n>Z?'너무 큰 수예요':'너무 작은 수예요');
+  var k=qround(qdiv(y,LN2Q)),r=qsub(y,qmul(Qi(k),LN2Q)),rf=fdiv(r.n*SC,r.d),term=SC,sum=SC,j;
+  for(j=1;j<400;j++){term=term*rf/SC/BigInt(j);if(term===Z)break;sum+=term;}
+  var kn=Number(k),res=Q(sum,SC);
+  res=kn>=0?Q(res.n*pow2(kn),res.d):Q(res.n,res.d*pow2(-kn));
+  return rnd(res,60);
+}
+function lnQ(x){
+  if(qcmp(x,QONE)===0)return QZERO;
+  var k=bitlen(x.n)-bitlen(x.d),y=k>=0?Q(x.n,x.d*pow2(k)):Q(x.n*pow2(-k),x.d);
+  var z=qdiv(qsub(y,QONE),qadd(y,QONE)),Z2=fdiv(z.n*z.n*SC,z.d*z.d),p=SC,sum=SC,j;
+  for(j=1;j<600;j++){p=p*Z2/SC;if(p===Z)break;sum+=p/BigInt(2*j+1);}
+  var lny=qmul(Qi(TWO),Q(z.n*sum,z.d*SC));
+  return rnd(qadd(qmul(Qi(BigInt(k)),LN2Q),lny),60);
+}
+
+/* ───────── 글자 → 토큰 ───────── */
+function literal(m){
+  var ip=m[1],fp='',dot=ip.indexOf('.');
+  if(dot>=0){fp=ip.slice(dot+1);ip=ip.slice(0,dot);}
+  var ex=m[2]?parseInt(m[2].slice(1),10):0,digits=(ip+fp).replace(/^0+/,'');
+  if(!digits)return QZERO;
+  var top=digits.length+ex-fp.length; /* 값은 10^(top-1) 이상 10^top 미만 */
+  if(top>309)throw new CalcError('너무 큰 수예요');
+  if(top<-319)throw new CalcError('너무 작은 수예요');
+  var sc=ex-fp.length,n=BigInt(digits);
+  return sc>=0?Qi(n*pow10(sc)):Q(n,pow10(-sc));
+}
+/* 식 글자에서 계산에 쓰지 않는 글자(공백, 천 단위 쉼표 1,000)를 뺀 글자 s 와, s 의 각 글자가 원문 몇 번째 글자인지(map).
+   계산기 화면(calc.js)도 이 함수로 "숫자 한 덩어리·괄호 한 덩어리"를 찾는다 — 해석기와 같은 기준 하나만 쓴다 */
+function compact(src){
+  var drop={},s='',map=[],i;
+  src.replace(/(\d),(?=\d{3}(?!\d))/g,function(a,d,off){drop[off+1]=1;return a;});
+  for(i=0;i<src.length;i++){if(/\s/.test(src.charAt(i))||drop[i])continue;s+=src.charAt(i);map.push(i);}
+  return {s:s,map:map};
+}
+function tokenize(src,ans){
+  var m,i,cp=compact(src),s=cp.s,map=cp.map;
+  if(!s)return [];
+  if(s.length>MAXLEN)throw new CalcError('식이 너무 길어요(400자까지)');
+  /* 방금 나온 결과(ans)는 칸에 보이는 글자가 아니라 화면용 반올림 전의 정확한 값으로 쓴다.
+     결과 글자가 칸의 ans.at 자리에서 손대지 않은 채 남아 있고, 그 숫자가 글자 그대로 한 덩어리일 때만 */
+  var ansNeg=false,ansAbs='',ansStart=-1;
+  if(ans&&ans.v&&typeof ans.s==='string'&&typeof ans.at==='number'&&ans.s&&src.substr(ans.at,ans.s.length)===ans.s&&(ans.v.n<Z)===(ans.s.charAt(0)==='-')){
+    ansNeg=ans.s.charAt(0)==='-';ansAbs=ans.s.slice(ansNeg?1:0);ansStart=ans.at+(ansNeg?1:0);
+  }
+  var t=[];i=0;
+  while(i<s.length){
+    var c=s.charAt(i),rest=s.slice(i),o=map[i];
+    if((m=/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))){
+      if(/^\.?\d/.test(rest.slice(m[0].length)))throw new CalcError('숫자가 잘못 이어졌어요(점이 두 번 들어갔는지 확인해 주세요)');
+      var nv=literal(m),prevT=t.length?t[t.length-1]:null;
+      if(ansStart>=0&&o===ansStart&&m[0]===ansAbs&&(!ansNeg||(prevT&&prevT.k==='o'&&prevT.v==='-'&&prevT.o===ans.at))){nv=qabs(ans.v);t.usedAns=true;}
+      t.push({k:'n',v:nv,o:o});i+=m[0].length;continue;}
+    if((m=/^[a-z]+/.exec(rest))){
+      var w=m[0];
+      if(w==='pi'){t.push({k:'n',v:PIQ,o:o});i+=2;continue;}
+      if(w==='e'){t.push({k:'n',v:getE(),o:o});i+=1;continue;}
+      if(FUNCS[w]){t.push({k:'f',v:w,o:o});i+=w.length;continue;}
+      throw new CalcError('알 수 없는 글자예요: '+w);
+    }
+    if(c==='π'){t.push({k:'n',v:PIQ,o:o});i++;continue;}
+    if(c==='√'){t.push({k:'f',v:'sqrt',o:o});i++;continue;}
+    if(c==='∛'){t.push({k:'f',v:'cbrt',o:o});i++;continue;}
+    if(c==='×'||c==='*'||c==='·'){t.push({k:'o',v:'*',o:o});i++;continue;}
+    if(c==='÷'||c==='/'){t.push({k:'o',v:'/',o:o});i++;continue;}
+    if(c==='−'||c==='–'||c==='-'){t.push({k:'o',v:'-',o:o});i++;continue;}
+    if(c==='+'){t.push({k:'o',v:'+',o:o});i++;continue;}
+    if(c==='^'){t.push({k:'o',v:'^',o:o});i++;continue;}
+    if(c==='%'||c==='!'){t.push({k:'p',v:c,o:o});i++;continue;}
+    if(c==='('||c==='（'){t.push({k:'(',o:o});i++;continue;}
+    if(c===')'||c==='）'){t.push({k:')',o:o});i++;continue;}
+    throw new CalcError('쓸 수 없는 글자예요: '+c);
+  }
+  return t;
+}
+
+/* ───────── 계산 ───────── */
+/* n! — 정확한 값이 정수일 때만(표시되는 12자리가 아니라 값 자체로 판정) */
+function fact(q){
+  var n=q;
+  if(!qint(n))throw new CalcError('!는 0 이상의 정수에만 쓸 수 있어요(계산된 값이 정수가 아니에요)');
+  if(n.n<Z)throw new CalcError('!는 0 이상의 정수에만 쓸 수 있어요');
+  if(n.n>BigInt(170))throw new CalcError('너무 큰 수예요');
+  var r=ONE,i,m=Number(n.n);
+  for(i=2;i<=m;i++)r*=BigInt(i);
+  return Qi(r);
+}
+function power(b,e){
+  if(b.n===Z){
+    if(e.n<Z)throw new CalcError('0으로 나눌 수 없어요');
+    return e.n===Z?QONE:QZERO;
+  }
+  if(e.n===Z)return QONE;
+  var odd=false;
+  if(qint(e)){
+    odd=(babs(e.n)&ONE)===ONE;
+    if(qcmp(qabs(b),QONE)===0)return b.n<Z&&odd?b:QONE;
+    /* 정수 지수는 로그로 바꾸지 않는다: 정확한 결과가 이 계산기가 다루는 크기(분자·분모 각 40000비트) 안이면 정확한 분수로, 넘으면 고정밀 근삿값으로 계산한다.
+       범위 판정은 근삿값(lg)으로 너무 멀리 벗어난 것만 미리 걸러 내고, 경계(10^309·1e-320)는 결과를 만든 뒤 check 가 정확한 값으로 한다 */
+    var eb=babs(e.n),en=Number(eb);
+    var lg=log10Approx(b)*en*(e.n<Z?-1:1);
+    if(lg>=310)throw new CalcError('너무 큰 수예요');
+    if(lg<=-321)throw new CalcError('너무 작은 수예요');
+    var ab=Q(babs(b.n),b.d),res;
+    if(Math.max(bitlen(ab.n),bitlen(ab.d))*en<=40000){   /* 정확한 결과가 다룰 수 있는 크기면 정확한 분수 그대로 */
+      var pn=ab.n,pd=ab.d,k=eb,rn=ONE,rd=ONE;
+      while(k>Z){if(k&ONE){rn*=pn;rd*=pd;}k>>=ONE;if(k>Z){pn*=pn;pd*=pd;}}
+      res=Q(rn,rd);
+    }else{   /* 너무 길면 유효숫자 150자리로 반올림하면서 거듭제곱(곱할 때마다 반올림, 오차는 1e-140 쯤): (1+0.05/365)^3650 같은 복리 */
+      var bq=rnd(ab,POWDIG),kk=eb;res=QONE;
+      while(kk>Z){if(kk&ONE)res=rnd(qmul(res,bq),POWDIG);kk>>=ONE;if(kk>Z)bq=rnd(qmul(bq,bq),POWDIG);}
+    }
+    if(b.n<Z&&odd)res=qneg(res);
+    if(e.n<Z)res=qdiv(QONE,res);
+    return res;
+  }
+  if(b.n<Z)throw new CalcError('음수의 소수 거듭제곱은 계산하지 않아요');
+  return rnd(expQ(qmul(e,lnQ(b))),30);
+}
+function run(src,deg,ans){
+  var t=tokenize(src,ans),used=!!t.usedAns;
+  if(!t.length)throw new CalcError('식을 입력해 주세요');
+  var p=0,depth=0,HUNDRED=Qi(BigInt(100));
+  function peek(){return t[p];}
+  function check(q){
+    if(q.n===Z)return q;
+    if(babs(q.n)>=BIG*q.d)throw new CalcError('너무 큰 수예요');
+    if(babs(q.n)*TINY<q.d)throw new CalcError('너무 작은 수예요');
+    if(bitlen(q.n)>40000||bitlen(q.d)>40000)throw new CalcError('식이 너무 복잡해요');
+    return q;
+  }
+  /* 도 모드의 결과는 라디안 결과에 180/π 를 곱한다(π 가 약분되어 90° 같은 값이 정확히 나온다) */
+  function toDeg(r,exact){return deg?rnd(qmul(r,qdiv(Qi(BigInt(180)),PIQ)),30):(exact?r:rnd(r,100));}
+  function applyFn(name,x){
+    switch(name){
+      case 'sin':return rnd(trig(x,deg).S,30);
+      case 'cos':return rnd(trig(x,deg).C,30);
+      case 'tan':{
+        var tr=trig(x,deg);
+        if(tr.C.n===Z)throw new CalcError('tan 은 이 각도에서 정의되지 않아요');
+        return rnd(qdiv(tr.S,tr.C),30);}
+      /* π 의 정수배·분수배가 되는 값(asin(±1)=±π/2, acos(0)=π/2, atan(±1)=±π/4 …)은 엔진의 π 로 정확히 돌려줘서, 그 뒤 tan·cos 가 극점을 정확히 알아본다 */
+      case 'asin':{if(qcmp(qabs(x),QONE)>0)throw new CalcError('asin 은 -1~1 사이 값만 쓸 수 있어요');
+        var ex1=qcmp(qabs(x),QONE)===0;return toDeg(ex1?(x.n<Z?qneg(HALFPI):HALFPI):asinQ(x),ex1);}
+      case 'acos':{if(qcmp(qabs(x),QONE)>0)throw new CalcError('acos 는 -1~1 사이 값만 쓸 수 있어요');
+        var ex2=x.n===Z||qcmp(qabs(x),QONE)===0;
+        return toDeg(x.n===Z?HALFPI:qcmp(x,QONE)===0?QZERO:qcmp(x,qneg(QONE))===0?PIQ:qsub(HALFPI,asinQ(x)),ex2);}
+      case 'atan':return toDeg(atanQ(x),qcmp(qabs(x),QONE)===0);
+      case 'log':if(x.n<=Z)throw new CalcError('log 는 0보다 큰 수에만 쓸 수 있어요');return rnd(qdiv(lnQ(x),getLn10()),30);
+      case 'ln':if(x.n<=Z)throw new CalcError('ln 은 0보다 큰 수에만 쓸 수 있어요');return rnd(lnQ(x),30);
+      case 'sqrt':{if(x.n<Z)throw new CalcError('음수의 제곱근은 계산하지 않아요');var sx=x.n===Z?QZERO:sqrtExact(x);return sx||rnd(sqrtQ(x),30);}
+      case 'cbrt':return cbrtExact(x)||rnd(cbrtQ(x),30);
+      case 'abs':return qabs(x);
+      case 'exp':return rnd(expQ(x),30);
+    }
+    throw new CalcError('알 수 없는 함수예요');
+  }
+  function enter(){if(++depth>MAXDEPTH)throw new CalcError('괄호가 너무 깊어요');}
+  function leave(){depth--;}
+  function expr(){
+    var left=term().v;
+    while(peek()&&peek().k==='o'&&(peek().v==='+'||peek().v==='-')){
+      var op=t[p++].v,r=term();
+      var rv=r.pct?qmul(left,r.v):r.v;
+      left=check(op==='+'?qadd(left,rv):qsub(left,rv));
+    }
+    return left;
+  }
+  function startsOperand(x){return x&&(x.k==='n'||x.k==='f'||x.k==='(');}
+  function term(){
+    var f=unary(),v=f.v,pct=f.pct,n=1;
+    for(;;){
+      var x=peek();
+      if(x&&x.k==='o'&&(x.v==='*'||x.v==='/')){
+        p++;var r=unary();pct=false;
+        if(x.v==='*')v=check(qmul(v,r.v));
+        else{if(r.v.n===Z)throw new CalcError('0으로 나눌 수 없어요');v=check(qdiv(v,r.v));}
+        n++;
+      }else if(startsOperand(x)){ /* 2π, 2(3+4), (1)(2) */
+        var r2=unary();pct=false;v=check(qmul(v,r2.v));n++;
+      }else break;
+    }
+    return {v:v,pct:pct&&n===1};
+  }
+  function unary(){
+    var x=peek();
+    if(x&&x.k==='o'&&(x.v==='-'||x.v==='+')){
+      p++;enter();var r=unary();leave();
+      return {v:x.v==='-'?qneg(r.v):r.v,pct:r.pct};
+    }
+    return pow();
+  }
+  function pow(){
+    var b=postfix();
+    var x=peek();
+    if(x&&x.k==='o'&&x.v==='^'){
+      p++;enter();
+      var e=unary().v; /* 오른쪽부터, 지수 앞 부호 허용 */
+      leave();
+      return {v:check(power(b.v,e)),pct:false};
+    }
+    return b;
+  }
+  function postfix(){
+    var r=primary(),v=r.v,pct=false,x;
+    while((x=peek())&&x.k==='p'){
+      p++;
+      if(x.v==='!'){v=fact(v);pct=false;}
+      else{v=qdiv(v,HUNDRED);pct=true;}
+    }
+    return {v:check(v),pct:pct};
+  }
+  function primary(){
+    var x=t[p];
+    if(!x)throw new CalcError('식이 끝나지 않았어요');
+    if(x.k==='n'){p++;return {v:x.v};}
+    if(x.k==='('){
+      p++;enter();var v=expr();leave();
+      if(!peek()||peek().k!==')')throw new CalcError('괄호를 닫아 주세요');
+      p++;return {v:v,group:true};
+    }
+    if(x.k==='f'){
+      p++;
+      var arg;
+      if(peek()&&peek().k==='('){
+        p++;enter();arg=expr();leave();
+        if(!peek()||peek().k!==')')throw new CalcError('괄호를 닫아 주세요');
+        p++;
+      }else{ /* √9, sin30 처럼 괄호 없이 쓴 경우: 바로 뒤 수 하나 */
+        var nx=peek();
+        if(!nx||(nx.k!=='n'&&nx.k!=='f'))throw new CalcError(x.v+' 뒤에 숫자를 넣어 주세요');
+        enter();arg=pow().v;leave();
+      }
+      return {v:check(applyFn(x.v,arg)),group:true};
+    }
+    if(x.k==='o'&&(x.v==='-'||x.v==='+'))return {v:unary().v};
+    throw new CalcError('식을 확인해 주세요');
+  }
+  var out=expr();
+  if(p<t.length){
+    if(t[p].k===')')throw new CalcError('닫는 괄호가 더 많아요');
+    throw new CalcError('식을 확인해 주세요');
+  }
+  return {v:out,used:used};
+}
+
+/* ───────── 보여 주기: 유효숫자 12자리 ───────── */
+function plain(q){
+  if(q.n===Z)return '0';
+  var sg=q.n<Z?'-':'';
+  if(q.d===ONE){var ds=babs(q.n).toString();if(ds.length<=21)return sg+ds;} /* 정수는 21자리까지 그대로 */
+  var s=sig(q,12),e=s.e;
+  if(e>=15||e<-6){
+    var s10=sig(q,10),dg=s10.m.toString().replace(/0+$/,'');
+    return sg+dg.charAt(0)+(dg.length>1?'.'+dg.slice(1):'')+'e'+(s10.e<0?'-':'+')+Math.abs(s10.e);
+  }
+  var d12=s.m.toString(),out;
+  if(e>=11)out=d12+new Array(e-10).join('0');
+  else if(e>=0){var f=d12.slice(e+1).replace(/0+$/,'');out=d12.slice(0,e+1)+(f?'.'+f:'');}
+  else out='0.'+new Array(-e).join('0')+d12.replace(/0+$/,'');
+  return sg+out;
+}
+function calc(src,deg,ans){
+  try{
+    var R=run(src,deg,ans),v=R.v,pl=plain(v);
+    return {ok:true,value:v,plain:pl,text:group(pl),exact:pack(v),used:R.used};
+  }catch(e){
+    if(e instanceof CalcError)return {ok:false,error:e.message};
+    if(e instanceof RangeError)return {ok:false,error:'식이 너무 복잡해요'};
+    throw e;
+  }
+}
+return {calc:calc,compact:compact,plain:plain,group:group,pack:pack,unpack:unpack,toNumber:toNumber,CalcError:CalcError};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=SsakCalc;
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var expr=$('cExpr'),prev=$('cPrev'),hist=$('cHist'),degBtn=$('cDeg'),radBtn=$('cRad'),sci=$('cSci'),sciBtn=$('cSciBtn'),st=$('cSt');
+var KEY='ssak-calc',deg=true,sciOpen=false,items=[];
+/* 칸에 글자를 바꿔 넣거나 칸을 벗어나면(휴대폰에서 키패드를 누르면 칸의 포커스가 빠진다) 브라우저가 글자 위치를 맨 앞으로 되돌리는 일이 있다.
+   그래서 위치(cS,cE)를 우리가 따로 들고 있고, 칸에 포커스가 없을 땐 그 값을 쓴다. */
+var cS=0,cE=0;
+var TRIG=/sin|cos|tan/;
+/* 입력 상태는 여기 한 곳에서만 바꾼다.
+   fresh: 방금 = 로 나온 결과가 칸에 있어서 숫자·함수를 치면 새 식을 시작한다(연산자는 이어 쓴다).
+   ans  : 그 결과의 정확한 값 {s:칸에 보이는 글자, at:칸 안의 위치, v:분수}. 그 글자가 그 자리에 손대지 않은 채 남아 있을 때만 엔진이 쓴다. */
+var St={fresh:false,ans:null,
+  setAnswer:function(s,v){this.ans={s:s,at:0,v:v};this.fresh=true;},
+  reset:function(){this.ans=null;this.fresh=false;},
+  /* 칸의 [start,end) 가 바뀌려 할 때: 이어 쓰던 결과 글자에 닿으면 그 값을 버린다(끝에 덧붙이는 것만 허용) */
+  edit:function(start,end){
+    this.fresh=false;
+    if(this.ans&&start<this.ans.at+this.ans.s.length)this.ans=null;
+  }};
+function loadAns(a,e){
+  if(!a||typeof a.s!=='string'||typeof a.v!=='string'||typeof a.at!=='number'||a.s.length>60||!(a.at>=0&&a.at<=400&&a.at%1===0)||e.substr(a.at,a.s.length)!==a.s)return null;
+  var q=SsakCalc.unpack(a.v);
+  return q?{s:a.s,at:a.at,v:q}:null;
+}
+try{
+  var sv=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(sv){
+    deg=sv.deg!==false;sciOpen=!!sv.sci;
+    items=Array.isArray(sv.items)?sv.items.filter(function(x){return x&&typeof x.e==='string'&&typeof x.t==='string'&&typeof x.p==='string';}).slice(0,40).map(function(x){
+      var it={e:x.e,t:x.t,p:x.p};
+      if(x.g==='d'||x.g==='r')it.g=x.g;
+      if(x.a&&loadAns(x.a,x.e))it.a={s:x.a.s,at:x.a.at,v:x.a.v};
+      return it;}):[];
+  }
+}catch(e){}
+function sel(){
+  var L=expr.value.length;
+  if(document.activeElement===expr&&expr.selectionStart!=null)return [expr.selectionStart,expr.selectionEnd];
+  return [Math.min(cS,L),Math.min(cE,L)];
+}
+function setSel(a,b){cS=a;cE=b===undefined?a:b;try{expr.setSelectionRange(cS,cE);}catch(e){}}
+function setVal(v){expr.value=v;setSel(v.length);}
+function track(ev){if(((ev&&ev.type==='blur')||document.activeElement===expr)&&expr.selectionStart!=null){cS=expr.selectionStart;cE=expr.selectionEnd;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({deg:deg,sci:sciOpen,items:items}));}catch(e){}}
+function setSt(t,cls){st.textContent=t;$('cDot').className='dot '+(cls||'ready');}
+function modeUi(){
+  degBtn.setAttribute('aria-pressed',deg?'true':'false');radBtn.setAttribute('aria-pressed',deg?'false':'true');
+  sci.hidden=!sciOpen;sciBtn.setAttribute('aria-expanded',sciOpen?'true':'false');sciBtn.textContent=sciOpen?'공학용 접기':'공학용 열기';
+}
+/* 기록 한 줄 아래에 붙는 설명: 삼각함수가 든 식이면 그때의 각도 단위, 앞 결과를 이어 썼으면 그 표시 */
+function histMeta(it){
+  var m=[];
+  if(it.g&&TRIG.test(it.e))m.push(it.g==='d'?'도(°)로 계산':'라디안으로 계산');
+  if(it.a)m.push('앞 결과의 정확한 값 이어 씀');
+  return m.join(' · ');
+}
+function renderHist(){
+  hist.textContent='';
+  if(!items.length){var li=document.createElement('li');li.className='empty';li.textContent='= 을 누르면 여기에 쌓여요';hist.appendChild(li);return;}
+  items.forEach(function(it,i){
+    var li=document.createElement('li'),b=document.createElement('button'),meta=histMeta(it);
+    b.type='button';b.className='hrow';
+    var a=document.createElement('span');a.className='he';a.textContent=it.e.trim();
+    var r=document.createElement('span');r.className='hr';r.textContent='= '+it.t;
+    b.appendChild(a);b.appendChild(r);
+    if(meta){var hm=document.createElement('span');hm.className='hm';hm.textContent=meta;b.appendChild(hm);}
+    b.setAttribute('aria-label','식 '+it.e.trim()+' 결과 '+it.t+(meta?' ('+meta+')':'')+' 다시 불러오기');
+    b.addEventListener('click',function(){
+      /* 그때의 각도 단위와 앞 결과의 정확한 값을 되살려서, = 를 다시 눌러도 같은 값이 나오게 한다 */
+      if(it.g&&TRIG.test(it.e)&&deg!==(it.g==='d')){deg=it.g==='d';save();modeUi();}
+      setVal(it.e);St.reset();
+      if(it.a)St.ans=loadAns(it.a,it.e);
+      update();expr.focus({preventScroll:true});
+    });
+    li.appendChild(b);hist.appendChild(li);
+  });
+}
+function update(){
+  var v=expr.value;
+  if(!v.trim()){prev.textContent='';prev.className='prev';return;}
+  var r=SsakCalc.calc(v,deg,St.ans);
+  if(r.ok){prev.textContent='= '+r.text;prev.className='prev';}
+  else{prev.textContent='';prev.className='prev';}
+}
+function evaluate(){
+  var v=expr.value;
+  if(!v.trim()){setSt('식을 입력해 주세요','warn');return;}
+  var r=SsakCalc.calc(v,deg,St.ans);
+  if(!r.ok){prev.textContent=r.error;prev.className='prev err';setSt(r.error,'warn');return;}
+  var it={e:v,t:r.text,p:r.plain,g:deg?'d':'r'};
+  if(r.used&&St.ans)it.a={s:St.ans.s,at:St.ans.at,v:SsakCalc.pack(St.ans.v)};
+  items.unshift(it);items=items.slice(0,40);save();renderHist();
+  setVal(r.plain);St.setAnswer(r.plain,r.value);prev.textContent='';prev.className='prev';
+  setSt('계산했어요 · '+r.text,'ready');
+}
+/* 방금 나온 음수 결과 바로 뒤에 ^ · x² · ! 를 이으면 (-2)² 처럼 음수 전체에 적용한다.
+   그냥 -2^2 라고 쓴 식은 -(2²) 로 두는 것이 수학 규칙이라, 결과 글자만 괄호로 묶어 준다. */
+function wrapAns(k,s,e){
+  var a=St.ans;
+  if(!a||s!==e||!(k==='^'||k==='^2'||k==='!'))return false;
+  if(a.s.charAt(0)!=='-'||s!==a.at+a.s.length)return false;
+  var v=expr.value;
+  if(v.charAt(a.at-1)==='('&&v.charAt(s)===')')return false;
+  expr.value=v.slice(0,a.at)+'('+a.s+')'+k+v.slice(s);
+  a.at+=1;St.fresh=false;
+  setSel(a.at+a.s.length+1+k.length);
+  update();return true;
+}
+/* x² · n! 를 누를 때, 바로 앞이 이미 거듭제곱(3^2, (3^2)^2, sin(30)^2 …)이면 그 덩어리를 괄호로 묶어서 이어 쓴다.
+   그냥 이으면 3^2^2 가 3^(2^2) 로 읽혀서, 3 x² x² 가 81 이 아니라 43046721 이 되기 때문이다. */
+/* 항 단위로 읽기: 해석기와 같은 글자 규칙(compact 로 공백·쉼표를 뺀 글자, 수는 해석기와 같은 모양)으로 앞에서부터 나눈다.
+   k: 'n' 수·상수(π e pi), 'x' 점이 두 번 들어간 잘못된 수(1.2.3), 'f' 함수 이름, 그 밖엔 글자 그대로('(' ')' '^' '!' '%' '+' …) */
+function lex(v){
+  var t=[],i=0,m,rest,c;
+  while(i<v.length){
+    rest=v.slice(i);c=v.charAt(i);
+    if((m=/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))){
+      if(/^\.?\d/.test(rest.slice(m[0].length))){m=/^[\d.]+/.exec(rest);t.push({k:'x',i:i});}
+      else t.push({k:'n',i:i});
+      i+=m[0].length;continue;
+    }
+    if((m=/^(asin|acos|atan|sin|cos|tan|sqrt|cbrt|log|ln|exp|abs|[√∛])/.exec(rest))){t.push({k:'f',i:i});i+=m[0].length;continue;}
+    if(rest.slice(0,2)==='pi'){t.push({k:'n',i:i});i+=2;continue;}
+    t.push({k:(c==='π'||c==='e')?'n':c,i:i});i++;
+  }
+  return t;
+}
+/* 토큰 t[0..end) 의 마지막 항(수·상수·괄호·함수 호출, 뒤의 ! % 포함)이 시작하는 토큰 번호, 못 찾으면 -1 */
+function unitStart(t,end){
+  var j=end,d,q;
+  while(j>0&&(t[j-1].k==='!'||t[j-1].k==='%'))j--;
+  if(j<=0)return -1;
+  if(t[j-1].k==='n')return j-1;
+  if(t[j-1].k!==')')return -1;
+  d=0;
+  for(q=j-1;q>=0;q--){
+    if(t[q].k===')')d++;
+    else if(t[q].k==='('){d--;if(d===0)return (q>0&&t[q-1].k==='f')?q-1:q;}
+  }
+  return -1;
+}
+function powChainStart(src,caret){   /* 칸 글자 src 에서 caret 앞에서 끝나는 거듭제곱 덩어리의 시작 위치(원문 기준), 없으면 -1 */
+  /* 공백·천 단위 쉼표는 해석기와 같은 규칙(SsakCalc.compact)으로 뺀 글자에서 찾고, 찾은 위치만 원문으로 되돌린다 */
+  var cp=SsakCalc.compact(src),end=0,t,st,has=false,q,b;
+  while(end<cp.map.length&&cp.map[end]<caret)end++;
+  t=lex(cp.s.slice(0,end));
+  st=unitStart(t,t.length);
+  if(st<0)return -1;
+  for(;;){
+    q=st;
+    if(q>=2&&/^[-+−]$/.test(t[q-1].k)&&t[q-2].k==='^')q--;   /* 2^-3 */
+    if(q<1||t[q-1].k!=='^')break;
+    b=unitStart(t,q-1);if(b<0)break;
+    st=b;has=true;
+  }
+  return has?cp.map[t[st].i]:-1;
+}
+function wrapPow(k,s,e){
+  if(s!==e||!(k==='^2'||k==='!'))return false;
+  var v=expr.value,st=powChainStart(v,s),a=St.ans;
+  if(st<0)return false;
+  if(a&&s<a.at+a.s.length)St.ans=a=null;
+  expr.value=v.slice(0,st)+'('+v.slice(st,s)+')'+k+v.slice(s);
+  if(a&&st<=a.at)a.at+=1;
+  St.fresh=false;
+  setSel(s+2+k.length);
+  update();return true;
+}
+function prevChar(v,s){ /* 칸 글자 v 의 s 앞에 있는, 해석기가 보는 마지막 글자(공백·쉼표 제외), 없으면 '' */
+  var cp=SsakCalc.compact(v),n=0;
+  while(n<cp.map.length&&cp.map[n]<s)n++;
+  return n?cp.s.charAt(n-1):'';
+}
+function insert(k){
+  if(St.fresh&&/^[0-9.(πe]|^[a-z√]/.test(k)){setVal('');St.reset();}
+  var se=sel(),s=se[0],e=se[1];
+  if(wrapAns(k,s,e)||wrapPow(k,s,e))return;
+  St.edit(s,e);
+  /* 단추로 넣는 e·함수 이름은 앞 글자와 붙어 한 낱말·한 수로 읽히면 안 된다. 앞 글자는 해석기와 같은 기준(compact: 공백·쉼표 뺀 글자)으로 본다:
+     수 뒤의 e 는 지수(2e+3)가 되고, 상수 e 뒤의 e·sin( 은 ee·esin 이 되기 때문에 곱하기 기호를 명시해서 넣는다(직접 친 2e+3 은 그대로 지수) */
+  if(/^[a-z]/.test(k)){var pc=prevChar(expr.value,s);if((k==='e'&&/[0-9.]/.test(pc))||/[a-z]/.test(pc))k='×'+k;}
+  expr.value=expr.value.slice(0,s)+k+expr.value.slice(e);
+  setSel(s+k.length);
+  update();
+}
+function back(){
+  var se=sel(),s=se[0],e=se[1];
+  St.edit(s!==e?s:s-1,e);
+  if(s!==e){expr.value=expr.value.slice(0,s)+expr.value.slice(e);setSel(s);}
+  else if(s>0){expr.value=expr.value.slice(0,s-1)+expr.value.slice(s);setSel(s-1);}
+  update();
+}
+function clearAll(){setVal('');St.reset();update();setSt('지웠어요','ready');}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-k]');
+  if(!b||!b.closest('.calc'))return;
+  var k=b.getAttribute('data-k');
+  if(k==='=')evaluate();else if(k==='C')clearAll();else if(k==='B')back();else insert(k);
+  if(!window.matchMedia('(pointer:coarse)').matches)expr.focus({preventScroll:true});
+});
+/* 키보드·붙여넣기·끌어다 놓기 등 직접 편집: 바뀌기 직전 선택 범위로 판단한다(전체 선택 후 붙여넣기 = 처음부터 새 식) */
+expr.addEventListener('beforeinput',function(ev){
+  var s=expr.selectionStart,e=expr.selectionEnd;if(s==null){s=e=expr.value.length;}
+  if(s===e&&/^deleteContentBackward/.test(ev.inputType||''))s=Math.max(0,s-1);
+  St.edit(s,e);
+});
+['input','keyup','mouseup','touchend','select','focus','blur'].forEach(function(n){expr.addEventListener(n,track);});
+expr.addEventListener('input',function(){if(St.ans&&expr.value.substr(St.ans.at,St.ans.s.length)!==St.ans.s)St.ans=null;update();}); /* beforeinput 이 없는 입력 경로에 대한 안전망 */
+expr.addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'){ev.preventDefault();evaluate();return;}
+  if(ev.key==='Escape'){ev.preventDefault();clearAll();return;}
+  if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.isComposing)return;
+  if((ev.key==='^'||ev.key==='!')&&wrapAns(ev.key,expr.selectionStart,expr.selectionEnd)){ev.preventDefault();return;}
+  if(St.fresh&&ev.key.length===1&&/[0-9.a-zA-Zπ√(]/.test(ev.key))St.reset(),expr.value='';
+});
+degBtn.addEventListener('click',function(){deg=true;save();modeUi();update();});
+radBtn.addEventListener('click',function(){deg=false;save();modeUi();update();});
+sciBtn.addEventListener('click',function(){sciOpen=!sciOpen;save();modeUi();});
+$('cClearHist').addEventListener('click',function(){items=[];save();renderHist();setSt('기록을 지웠어요','ready');});
+$('cCopy').addEventListener('click',function(){
+  var t=prev.textContent.replace(/^=\s*/,'')||expr.value;
+  if(!t.trim()){setSt('복사할 결과가 없어요','warn');return;}
+  t=t.replace(/,/g,'');
+  var done=function(){setSt('복사했어요 · '+t,'ready');};
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(done,function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){setSt('복사하지 못했어요. 글자를 직접 선택해 주세요','warn');}ta.remove();});
+});
+modeUi();renderHist();update();
+if(SsakCalc.unsupported)setSt('이 브라우저는 큰 수 계산을 지원하지 않아요. 최신 브라우저로 열어 주세요','warn');
+})();
+</script>
+</body>
+</html>
