@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>음력 달력 — 양력·음력 변환, 손없는날, 공휴일 (싹싹김치)</title>
+<meta name="description" content="월 달력에 양력과 음력을 함께 보여주고, 양력↔음력(윤달 포함) 변환, 손 없는 날, 공휴일·대체공휴일을 표시하는 무료 음력 달력. 2026~2028년 공휴일 자료를 담았습니다.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://www.ssakkimchi.com/lunar-calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="싹싹김치">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="음력 달력 · 양력 음력 변환 무료 — 싹싹김치">
+<meta property="og:description" content="양력·음력 함께 보기, 윤달 변환, 손없는날, 2026~2028 공휴일·대체공휴일.">
+<meta property="og:url" content="https://www.ssakkimchi.com/lunar-calendar.html">
+<meta property="og:image" content="https://www.ssakkimchi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"싹싹김치 음력 달력","url":"https://www.ssakkimchi.com/lunar-calendar.html","image":"https://www.ssakkimchi.com/og-image.png","description":"월 달력에 양력과 음력을 함께 보여주고, 양력↔음력(윤달 포함) 변환, 손 없는 날, 공휴일·대체공휴일을 표시하는 무료 음력 달력. 2026~2028년 공휴일 자료를 담았습니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"싹싹김치","url":"https://www.ssakkimchi.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"생활 도구","item":"https://www.ssakkimchi.com/archive.html#cat-life"},{"@type":"ListItem","position":3,"name":"음력 달력"}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
+<script>
+  (function(){
+    var KEY='ssak-theme', root=document.documentElement;
+    try{
+      var saved=localStorage.getItem(KEY);
+      if(saved==='dark'||saved==='light'){ root.setAttribute('data-theme',saved); }
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ root.setAttribute('data-theme','dark'); }
+      else { root.setAttribute('data-theme','light'); }
+    }catch(e){ root.setAttribute('data-theme','light'); }
+    window.toggleTheme=function(){
+      var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem(KEY,next); }catch(e){}
+    };
+  })();
+</script>
+<script defer src="ssak.js?v=1fe11504"></script>
+
+<style>
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
+  .status-line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:16px;min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ready{background:var(--green)}
+  .dot.warn{background:var(--accent)}
+
+  .wt-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+  .wt-card h2,.wt-card h3{margin:0 0 12px;font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .wt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .wt-grid.three{grid-template-columns:repeat(3,1fr)}
+  .wt-f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);min-width:0}
+  .wt-f+.wt-f{margin-top:12px}
+  .wt-in{font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;outline:none;width:100%;box-sizing:border-box;min-width:0}
+  textarea.wt-in{line-height:1.6;resize:vertical;min-height:150px;font-weight:600}
+  .wt-in:focus{border-color:var(--accent)}
+  .wt-in:disabled{opacity:.5;cursor:not-allowed}
+  .wt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .wt-row>.wt-in{flex:1 1 110px}
+  .wt-hint{font-size:12.5px;font-weight:600;color:var(--muted);margin:8px 0 0;line-height:1.6}
+  .wt-err{margin-top:14px;border:1px solid var(--accent);background:var(--soft);border-radius:14px;padding:11px 15px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .wt-err[hidden],.wt-card[hidden],[hidden].wt-tools{display:none}
+  .wt-res .res-main{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+  .wt-res .res-main.err{font-size:14px;color:var(--accent);letter-spacing:0;font-weight:800}
+  .wt-res .res-sub{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+  .wt-res{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);min-height:56px}
+  .wt-formula{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 10px}
+  .wt-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .wt-small{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .wt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card);max-height:460px;overflow-y:auto}
+  .wt-table{border-collapse:collapse;width:100%;min-width:480px;font-size:13px}
+  .wt-table th,.wt-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wt-table thead th{position:sticky;top:0;background:var(--bg2);font-weight:900;font-size:12px;color:var(--muted)}
+  .wt-table tbody th{text-align:left;font-weight:800}
+  select.wt-in{padding-right:10px}
+  .wt-seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .wt-seg button{font-family:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;min-height:44px;border:0;background:none;color:var(--muted);cursor:pointer}
+  .wt-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .wt-check{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:44px;cursor:pointer}
+  .wt-check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+  @media (max-width:760px){.wt-grid,.wt-grid.three{grid-template-columns:1fr}}
+
+  .lc-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .lc-bar .wt-in{width:auto;flex:0 0 auto;min-height:44px;padding:8px 10px}
+  .lc-title{font-size:20px;font-weight:900;letter-spacing:-.02em;margin:0 auto 0 4px}
+  .lc-nav{font-family:inherit;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+  .lc-nav:hover{border-color:var(--accent)}
+  .lc-head,.lc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .lc-head span{text-align:center;font-size:12.5px;font-weight:900;color:var(--muted);padding:6px 0}
+  .lc-head span:first-child{color:var(--accent)}
+  .lc-head span:last-child{color:var(--purple-ink)}
+  .lc-day{font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:68px;padding:5px 2px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;position:relative;min-width:0;overflow:hidden}
+  .lc-day:hover{border-color:var(--accent)}
+  .lc-day b{font-size:16px;font-weight:900;line-height:1.2}
+  .lc-day i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2;white-space:nowrap}
+  .lc-day i.first{color:var(--green-ink);font-weight:900}
+  .lc-day em{font-style:normal;font-size:10px;font-weight:800;color:var(--accent);line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc-day u{position:absolute;top:3px;right:3px;font-size:9.5px;font-weight:900;text-decoration:none;color:var(--green-ink);background:var(--tint-g);border-radius:6px;padding:0 3px;line-height:1.4}
+  .lc-day.wd0 b,.lc-day.hol b{color:var(--accent)}
+  .lc-day.wd6 b{color:var(--purple-ink)}
+  .lc-day.hol{background:var(--tint-o)}
+  .lc-day.today{border:2px solid var(--ink)}
+  .lc-day.sel{outline:3px solid var(--focus);outline-offset:1px}
+  .lc-empty{display:block;min-height:68px}
+  .lc-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted);margin-top:12px}
+  .lc-legend u{text-decoration:none;font-size:10px;font-weight:900;color:var(--green-ink);background:var(--tint-g);border-radius:6px;padding:1px 5px;margin-right:4px}
+  .lc-side{display:flex;flex-direction:column;gap:18px}
+  .lc-detail div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .lc-detail div:last-child{border-bottom:0}
+  .lc-detail span{color:var(--muted);font-weight:700;flex:none}
+  .lc-detail b{font-weight:800;text-align:right;overflow-wrap:anywhere}
+  .lc-hol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700}
+  .lc-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+  .cv-out{margin-top:12px;font-size:16px;font-weight:900;min-height:24px;overflow-wrap:anywhere}
+  .cv-out.err{color:var(--accent);font-size:13.5px;font-weight:800}
+  .cv-grid{margin-top:24px}
+  @media (max-width:860px){.lc-main{grid-template-columns:1fr}}
+  @media (max-width:520px){.lc-day{min-height:62px}.lc-day b{font-size:15px}.lc-day i{font-size:9.5px}.lc-day em{font-size:9px}.lc-title{font-size:17px;flex:1 0 100%}}
+
+  @media (max-width:620px){.tool{padding:22px 16px}}
+</style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <div class="nav-links">
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
+            <div class="dd-group">
+              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
+              <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
+              <a class="dd-item" href="video-gif.html"><b>영상→GIF</b><span>움짤 만들기</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서</div>
+              <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
+              <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
+              <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
+              <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
+              <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
+              <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
+              <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
+              <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
+              <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
+              <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
+              <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
+              <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
+            </div>
+            <div class="dd-group">
+              <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
+              <a class="dd-item" href="saju.html"><b>무료 사주</b><span>생일로 뽑는 사주 캐릭터</span></a>
+              <a class="dd-item" href="mbti.html"><b>성격유형 테스트</b><span>24문항 유형 검사</span></a>
+              <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
+              <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
+              <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
+            </div>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
+          </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
+          <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
+          <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="archive.html">자료실</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <a href="archive.html#cat-life">생활 도구</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+      <span class="here">음력 달력</span>
+    </nav>
+
+    <header class="prod-hero">
+      <div class="prod-hero-main">
+        <div class="prod-chips">
+          <span class="cat-chip cat-life">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>
+            생활 도구
+          </span>
+          <span class="live-chip">설치 없이 바로 사용</span>
+        </div>
+        <h1>음력 달력</h1>
+        <span class="pen" style="color:var(--green-ink)">오늘 음력으로는 며칠?</span>
+        <p class="desc">한 달 달력에 <b>양력과 음력</b>을 함께 보여주고, <b>손 없는 날</b>과 공휴일·대체공휴일을 표시합니다. 아래에서 양력을 음력으로, 음력(윤달 포함)을 양력으로 바꿀 수도 있어요.</p>
+      </div>
+      <img class="prod-hero-img" src="img/hero-lunar-calendar.webp" width="1100" height="730" alt="음력 달력 화면 미리보기" fetchpriority="high">
+    </header>
+
+    <section class="tool">
+      <div class="lc-main">
+        <div>
+          <div class="lc-bar">
+            <h2 class="lc-title" id="lcTitle" aria-live="polite"></h2>
+            <button type="button" class="lc-nav" id="lcPrev" aria-label="이전 달">&lsaquo;</button>
+            <select class="wt-in" id="lcY" aria-label="연도"></select>
+            <select class="wt-in" id="lcM" aria-label="월"></select>
+            <button type="button" class="lc-nav" id="lcNext" aria-label="다음 달">&rsaquo;</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="lcToday">오늘</button>
+          </div>
+          <div class="lc-head" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="lc-grid" id="lcGrid" role="group" aria-label="월 달력(방향키로 날짜 이동)"></div>
+          <div class="lc-legend"><span><u>손</u>손 없는 날(음력 9·0으로 끝나는 날)</span><span>작은 숫자 = 음력(월.일)</span><span>음력 1일은 월을 표시(윤달은 '윤')</span></div>
+        </div>
+        <div class="lc-side">
+          <div class="wt-card"><h2>선택한 날</h2><div class="lc-detail" id="lcDetail" aria-live="polite"></div></div>
+          <div class="wt-card"><h2>이 달의 공휴일</h2><ul class="lc-hol" id="lcHolList"></ul><p class="wt-hint" id="lcNoHol" hidden>공휴일 자료는 2026~2028년만 담겨 있어요. 이 해의 공휴일은 표시하지 않습니다.</p></div>
+        </div>
+      </div>
+      <div class="wt-grid cv-grid">
+        <div class="wt-card">
+          <h2>양력 → 음력</h2>
+          <label class="wt-f">양력 날짜<input class="wt-in" type="date" id="cvS" min="1900-02-01" max="2100-12-31"></label>
+          <div class="wt-tools" style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm" id="cvTodayBtn">오늘 날짜 넣기</button></div>
+          <div class="cv-out" id="cvSOut" aria-live="polite"></div>
+        </div>
+        <div class="wt-card">
+          <h2>음력 → 양력 (윤달 포함)</h2>
+          <div class="wt-row">
+            <label class="wt-f" style="flex:1 1 90px">음력 연<input class="wt-in" id="cvY" inputmode="numeric" autocomplete="off" placeholder="2026" maxlength="4"></label>
+            <label class="wt-f" style="flex:1 1 80px">월<select class="wt-in" id="cvM"><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></label>
+            <label class="wt-f" style="flex:1 1 70px">일<input class="wt-in" id="cvD" inputmode="numeric" autocomplete="off" placeholder="15" maxlength="2"></label>
+          </div>
+          <label class="wt-check"><input type="checkbox" id="cvLeap">윤달</label>
+          <div class="cv-out" id="cvLOut" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="status-line"><span class="dot ready"></span><span>날짜를 누르면 양력·음력 자세한 정보가 옆에 나와요</span></div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <h2>이용 안내</h2>
+      </div>
+      <ul>
+        <li>음력은 <b>lunar-javascript</b>(MIT)로 계산하고, 2026~2028년은 한국천문연구원 달력자료(월력요항)의 음력 월 시작일로 맞춰 보정했습니다. 그 밖의 해는 계산값이라 드물게 하루 차이가 날 수 있어요.</li>
+        <li><b>손 없는 날</b>은 음력 날짜의 끝자리가 9 또는 0인 날(9·10·19·20·29·30일)입니다. 이사·결혼 날짜를 잡을 때 민간에서 쓰는 풍습이며, 과학적 근거는 없어요.</li>
+        <li>공휴일·대체공휴일은 <b>2026~2028년</b>만 담았습니다(출처: 관공서의 공휴일에 관한 규정, 우주항공청 월력요항, 한국천문연구원 달력자료). 2026년부터 노동절·제헌절이 공휴일이에요. 2028년은 월력요항 공식 발표 전 자료이고, 선거일 외의 임시공휴일은 정해지면 바뀔 수 있습니다.</li>
+        <li>윤달 변환은 "윤달" 칸을 체크하세요. 그 해에 해당 윤달이 없거나 그 달에 30일이 없으면 이유를 알려줍니다. 지원 범위는 1900~2100년이에요.</li>
+        <li>입력값은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다.</li>
+        <li>도구는 '있는 그대로' 제공됩니다. <a href="terms.html">이용약관</a></li>
+      </ul>
+    </section>
+
+    <a class="back" href="archive.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+      자료실로 돌아가기
+    </a>
+
+    <div class="banner-wrap">
+      <div class="rail-label">SPONSORED</div>
+      <div class="banner-box">
+        <span class="ad-tag">AD</span>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
+        <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
+    <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
+    <div class="foot-links">
+      <a class="foot-link" href="archive.html">자료실</a>
+      <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
+      <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
+      <span>·</span>
+      <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
+    </div>
+  </footer>
+<script src="js/vendor/lunar.js"></script>
+<script>
+/* 자료 출처(js/holidays-kr.json): 관공서의 공휴일에 관한 규정 (국가법령정보센터) — 2026년부터 노동절·제헌절 공휴일 반영 / 우주항공청 2027년 월력요항(2026-06-29 발표) / 한국천문연구원 천문우주정보 > 달력자료(월력요항) 2026·2027·2028 — 공휴일·음력 월 시작일, 2026-12-18 조회: https://astro.kasi.re.kr/kor/life/post/calendarData / 2028년 공휴일은 월력요항이 공식 발표되기 전의 한국천문연구원 자료와 규정에 따른 값이다. 임시공휴일은 포함하지 않는다. */
+window.SSAK_HOLIDAYS=[{"d":"2026-01-01","n":"신정","s":"신정","t":"h"},{"d":"2026-02-16","n":"설날 연휴","s":"설연휴","t":"h"},{"d":"2026-02-17","n":"설날","s":"설날","t":"h"},{"d":"2026-02-18","n":"설날 연휴","s":"설연휴","t":"h"},{"d":"2026-03-01","n":"삼일절","s":"삼일절","t":"h"},{"d":"2026-03-02","n":"대체공휴일(삼일절)","s":"대체","t":"sub"},{"d":"2026-05-01","n":"노동절","s":"노동절","t":"h"},{"d":"2026-05-05","n":"어린이날","s":"어린이날","t":"h"},{"d":"2026-05-24","n":"부처님오신날","s":"부처님","t":"h"},{"d":"2026-05-25","n":"대체공휴일(부처님오신날)","s":"대체","t":"sub"},{"d":"2026-06-03","n":"전국동시지방선거일","s":"선거일","t":"h"},{"d":"2026-06-06","n":"현충일","s":"현충일","t":"h"},{"d":"2026-07-17","n":"제헌절","s":"제헌절","t":"h"},{"d":"2026-08-15","n":"광복절","s":"광복절","t":"h"},{"d":"2026-08-17","n":"대체공휴일(광복절)","s":"대체","t":"sub"},{"d":"2026-09-24","n":"추석 연휴","s":"추석연휴","t":"h"},{"d":"2026-09-25","n":"추석","s":"추석","t":"h"},{"d":"2026-09-26","n":"추석 연휴","s":"추석연휴","t":"h"},{"d":"2026-10-03","n":"개천절","s":"개천절","t":"h"},{"d":"2026-10-05","n":"대체공휴일(개천절)","s":"대체","t":"sub"},{"d":"2026-10-09","n":"한글날","s":"한글날","t":"h"},{"d":"2026-12-25","n":"기독탄신일(성탄절)","s":"성탄절","t":"h"},{"d":"2027-01-01","n":"신정","s":"신정","t":"h"},{"d":"2027-02-06","n":"설날 연휴","s":"설연휴","t":"h"},{"d":"2027-02-07","n":"설날","s":"설날","t":"h"},{"d":"2027-02-08","n":"설날 연휴","s":"설연휴","t":"h"},{"d":"2027-02-09","n":"대체공휴일(설날)","s":"대체","t":"sub"},{"d":"2027-03-01","n":"삼일절","s":"삼일절","t":"h"},{"d":"2027-05-01","n":"노동절","s":"노동절","t":"h"},{"d":"2027-05-03","n":"대체공휴일(노동절)","s":"대체","t":"sub"},{"d":"2027-05-05","n":"어린이날","s":"어린이날","t":"h"},{"d":"2027-05-13","n":"부처님오신날","s":"부처님","t":"h"},{"d":"2027-06-06","n":"현충일","s":"현충일","t":"h"},{"d":"2027-07-17","n":"제헌절","s":"제헌절","t":"h"},{"d":"2027-07-19","n":"대체공휴일(제헌절)","s":"대체","t":"sub"},{"d":"2027-08-15","n":"광복절","s":"광복절","t":"h"},{"d":"2027-08-16","n":"대체공휴일(광복절)","s":"대체","t":"sub"},{"d":"2027-09-14","n":"추석 연휴","s":"추석연휴","t":"h"},{"d":"2027-09-15","n":"추석","s":"추석","t":"h"},{"d":"2027-09-16","n":"추석 연휴","s":"추석연휴","t":"h"},{"d":"2027-10-03","n":"개천절","s":"개천절","t":"h"},{"d":"2027-10-04","n":"대체공휴일(개천절)","s":"대체","t":"sub"},{"d":"2027-10-09","n":"한글날","s":"한글날","t":"h"},{"d":"2027-10-11","n":"대체공휴일(한글날)","s":"대체","t":"sub"},{"d":"2027-12-25","n":"기독탄신일(성탄절)","s":"성탄절","t":"h"},{"d":"2027-12-27","n":"대체공휴일(기독탄신일(성탄절))","s":"대체","t":"sub"},{"d":"2028-01-01","n":"신정","s":"신정","t":"h"},{"d":"2028-01-26","n":"설날 연휴","s":"설연휴","t":"h"},{"d":"2028-01-27","n":"설날","s":"설날","t":"h"},{"d":"2028-01-28","n":"설날 연휴","s":"설연휴","t":"h"},{"d":"2028-03-01","n":"삼일절","s":"삼일절","t":"h"},{"d":"2028-04-12","n":"국회의원선거일","s":"선거일","t":"h"},{"d":"2028-05-01","n":"노동절","s":"노동절","t":"h"},{"d":"2028-05-02","n":"부처님오신날","s":"부처님","t":"h"},{"d":"2028-05-05","n":"어린이날","s":"어린이날","t":"h"},{"d":"2028-06-06","n":"현충일","s":"현충일","t":"h"},{"d":"2028-07-17","n":"제헌절","s":"제헌절","t":"h"},{"d":"2028-08-15","n":"광복절","s":"광복절","t":"h"},{"d":"2028-10-02","n":"추석 연휴","s":"추석연휴","t":"h"},{"d":"2028-10-03","n":"추석·개천절","s":"추석","t":"h"},{"d":"2028-10-04","n":"추석 연휴","s":"추석연휴","t":"h"},{"d":"2028-10-05","n":"대체공휴일(개천절)","s":"대체","t":"sub"},{"d":"2028-10-09","n":"한글날","s":"한글날","t":"h"},{"d":"2028-12-25","n":"기독탄신일(성탄절)","s":"성탄절","t":"h"}];
+/* 음력 달력 계산 — lunar-javascript(js/vendor/lunar.js)의 Solar·Lunar 를 그대로 쓴다. 새 부품 없음.
+   음력 월은 윤달이면 음수로 넘긴다(lunar-javascript 규칙). */
+var SsakLunar=(function(L){
+'use strict';
+var MIN_Y=1900,MAX_Y=2100;
+/* 한국천문연구원 월 시작일 표(2026~2028, js/holidays-kr.json 의 lunarMonths).
+   lunar-javascript 는 중국 표준시(UTC+8) 기준이라 삭(새달) 시각이 자정 가까이면 한국(UTC+9)과 하루 어긋난다 —
+   2026 음력 9월 1일, 2027 음력 1월 1일, 2028 음력 1월 1일이 실제로 어긋나서, 표가 있는 구간은 표를 먼저 쓴다.
+   rows: [[음력연,음력월,윤달(0|1),'YYYY-MM-DD'],...] 마지막 줄은 구간 끝을 알리는 다음 달 1일이다. */
+var T=null;
+function dayNo(y,m,d){return Math.round(Date.UTC(y,m-1,d)/86400000);}
+function ymd(n){var t=new Date(n*86400000);return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};}
+function setTable(rows){
+  T=rows&&rows.length>1?rows.map(function(r){var p=r[3].split('-');return {y:r[0],m:r[1],leap:!!r[2],s:dayNo(+p[0],+p[1],+p[2])};}):null;
+}
+function toLunar(y,m,d){
+  if(T){
+    var n=dayNo(y,m,d);
+    if(n>=T[0].s&&n<T[T.length-1].s){
+      for(var i=T.length-2;i>=0;i--)if(n>=T[i].s)return {y:T[i].y,m:T[i].m,leap:T[i].leap,d:n-T[i].s+1};
+    }
+  }
+  var l=L.Solar.fromYmd(y,m,d).getLunar(),lm=l.getMonth();
+  return {y:l.getYear(),m:Math.abs(lm),leap:lm<0,d:l.getDay()};
+}
+/* 음력 → 양력. 없는 날(윤달이 없는 해, 29일뿐인 달의 30일)이면 null */
+function toSolar(ly,lm,leap,ld){
+  if(!(ly>=MIN_Y&&ly<=MAX_Y)||lm<1||lm>12||ld<1||ld>30)return null;
+  if(T){
+    for(var i=0;i<T.length-1;i++)if(T[i].y===ly&&T[i].m===lm&&T[i].leap===!!leap){
+      if(ld>T[i+1].s-T[i].s)return null;
+      return ymd(T[i].s+ld-1);
+    }
+  }
+  var l;
+  try{l=L.Lunar.fromYmd(ly,leap?-lm:lm,ld);}catch(e){return null;}
+  if(l.getYear()!==ly||l.getMonth()!==(leap?-lm:lm)||l.getDay()!==ld)return null;
+  var s=l.getSolar();
+  return {y:s.getYear(),m:s.getMonth(),d:s.getDay()};
+}
+/* 손 없는 날: 음력 날짜의 끝자리가 9 또는 0(9·10·19·20·29·30일) */
+function sonEopneun(ld){return ld%10===9||ld%10===0;}
+function dim(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+/* 한 달 칸 목록: [{d, wd, lunar:{y,m,leap,d}, son}] */
+function month(y,m){
+  var out=[],n=dim(y,m);
+  for(var d=1;d<=n;d++){
+    var lu=toLunar(y,m,d);
+    out.push({d:d,wd:new Date(Date.UTC(y,m-1,d)).getUTCDay(),lunar:lu,son:sonEopneun(lu.d)});
+  }
+  return out;
+}
+return {setTable:setTable,toLunar:toLunar,toSolar:toSolar,sonEopneun:sonEopneun,month:month,dim:dim,MIN_Y:MIN_Y,MAX_Y:MAX_Y};
+})(typeof Solar!=='undefined'?{Solar:Solar,Lunar:Lunar}:require('../../js/vendor/lunar.js'));
+if(typeof module!=='undefined'&&module.exports)module.exports=SsakLunar;
+SsakLunar.setTable([[2026,1,0,"2026-02-17"],[2026,2,0,"2026-03-19"],[2026,3,0,"2026-04-17"],[2026,4,0,"2026-05-17"],[2026,5,0,"2026-06-15"],[2026,6,0,"2026-07-14"],[2026,7,0,"2026-08-13"],[2026,8,0,"2026-09-11"],[2026,9,0,"2026-10-11"],[2026,10,0,"2026-11-09"],[2026,11,0,"2026-12-09"],[2026,12,0,"2027-01-08"],[2027,1,0,"2027-02-07"],[2027,2,0,"2027-03-08"],[2027,3,0,"2027-04-07"],[2027,4,0,"2027-05-06"],[2027,5,0,"2027-06-05"],[2027,6,0,"2027-07-04"],[2027,7,0,"2027-08-02"],[2027,8,0,"2027-09-01"],[2027,9,0,"2027-09-30"],[2027,10,0,"2027-10-29"],[2027,11,0,"2027-11-28"],[2027,12,0,"2027-12-28"],[2028,1,0,"2028-01-27"],[2028,2,0,"2028-02-25"],[2028,3,0,"2028-03-26"],[2028,4,0,"2028-04-25"],[2028,5,0,"2028-05-24"],[2028,5,1,"2028-06-23"],[2028,6,0,"2028-07-22"],[2028,7,0,"2028-08-20"],[2028,8,0,"2028-09-19"],[2028,9,0,"2028-10-18"],[2028,10,0,"2028-11-16"],[2028,11,0,"2028-12-16"],[2028,12,0,"2029-01-15"],[2029,1,0,"2029-02-13"]]);
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var L=SsakLunar,WD=['일','월','화','수','목','금','토'],KEY='ssak-lunar';
+var HOL={};(window.SSAK_HOLIDAYS||[]).forEach(function(h){HOL[h.d]=h;});
+var HOL_FROM=2026,HOL_TO=2028;
+var now=new Date(),T={y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()};
+function pad(n){return String(n).padStart(2,'0');}
+function key(y,m,d){return y+'-'+pad(m)+'-'+pad(d);}
+var cur={y:T.y,m:T.m},sel=key(T.y,T.m,T.d);
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+if(saved.y>=L.MIN_Y&&saved.y<=L.MAX_Y&&saved.m>=1&&saved.m<=12){cur.y=saved.y|0;cur.m=saved.m|0;sel=key(cur.y,cur.m,1);}
+function save(){
+  var o={y:cur.y,m:cur.m};
+  ['cvY','cvM','cvD'].forEach(function(id){o[id]=$(id).value;});o.cvLeap=$('cvLeap').checked;o.cvS=$('cvS').value;
+  try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+}
+if(typeof saved.cvY==='string'&&saved.cvY)$('cvY').value=saved.cvY;
+if(typeof saved.cvM==='string'&&saved.cvM)$('cvM').value=saved.cvM;
+if(typeof saved.cvD==='string'&&saved.cvD)$('cvD').value=saved.cvD;
+if(saved.cvLeap===true)$('cvLeap').checked=true;
+if(typeof saved.cvS==='string')$('cvS').value=saved.cvS;
+function lname(l){return (l.leap?'윤':'')+l.m+'월 '+l.d+'일';}
+function short(l){return (l.leap?'윤':'')+l.m+'.'+l.d;}
+/* 연·월 고르는 칸 */
+var ys=$('lcY'),ms=$('lcM');
+for(var y=L.MIN_Y;y<=L.MAX_Y;y++){var o=document.createElement('option');o.value=y;o.textContent=y+'년';ys.appendChild(o);}
+for(var m=1;m<=12;m++){var p=document.createElement('option');p.value=m;p.textContent=m+'월';ms.appendChild(p);}
+function holidayOf(k){return HOL[k]||null;}
+function render(){
+  ys.value=cur.y;ms.value=cur.m;
+  var days=L.month(cur.y,cur.m),first=days[0].wd,grid=$('lcGrid');
+  grid.textContent='';
+  for(var i=0;i<first;i++){var e=document.createElement('span');e.className='lc-empty';grid.appendChild(e);}
+  var hols=[];
+  days.forEach(function(c){
+    var k=key(cur.y,cur.m,c.d),h=holidayOf(k);
+    var b=document.createElement('button');b.type='button';b.setAttribute('data-d',k);
+    var cls='lc-day wd'+c.wd;
+    if(h){cls+=' hol';hols.push({c:c,h:h});}
+    if(k===key(T.y,T.m,T.d))cls+=' today';
+    if(k===sel)cls+=' sel';
+    b.className=cls;
+    b.setAttribute('aria-pressed',k===sel?'true':'false');
+    b.setAttribute('aria-label',cur.y+'년 '+cur.m+'월 '+c.d+'일 '+WD[c.wd]+'요일, 음력 '+lname(c.lunar)+(c.son?', 손 없는 날':'')+(h?', '+h.n:''));
+    var n=document.createElement('b');n.textContent=c.d;b.appendChild(n);
+    var lu=document.createElement('i');lu.textContent=c.lunar.d===1?(c.lunar.leap?'윤':'')+c.lunar.m+'월':short(c.lunar);if(c.lunar.d===1)lu.className='first';b.appendChild(lu);
+    if(h){var hh=document.createElement('em');hh.textContent=h.s;b.appendChild(hh);}
+    if(c.son){var s=document.createElement('u');s.textContent='손';s.setAttribute('aria-hidden','true');b.appendChild(s);}
+    grid.appendChild(b);
+  });
+  /* 공휴일 자료가 없는 해 안내 */
+  var inRange=cur.y>=HOL_FROM&&cur.y<=HOL_TO;
+  $('lcNoHol').hidden=inRange;
+  var ul=$('lcHolList');ul.textContent='';
+  if(inRange){
+    if(!hols.length){var li=document.createElement('li');li.textContent='이 달에는 공휴일이 없어요';ul.appendChild(li);}
+    hols.forEach(function(x){var li=document.createElement('li');li.textContent=cur.m+'월 '+x.c.d+'일 ('+WD[x.c.wd]+') '+x.h.n;ul.appendChild(li);});
+  }
+  $('lcTitle').textContent=cur.y+'년 '+cur.m+'월';
+  detail();
+  save();
+}
+function detail(){
+  var p=sel.split('-').map(Number),box=$('lcDetail');box.textContent='';
+  if(p[0]!==cur.y||p[1]!==cur.m){sel=key(cur.y,cur.m,1);p=sel.split('-').map(Number);}
+  var l=L.toLunar(p[0],p[1],p[2]),h=holidayOf(sel),wd=new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay();
+  var rows=[['양력',p[0]+'년 '+p[1]+'월 '+p[2]+'일 ('+WD[wd]+')'],['음력',l.y+'년 '+lname(l)+(l.leap?' (윤달)':'')],['손 없는 날',L.sonEopneun(l.d)?'예 — 음력 '+l.d+'일':'아니요']];
+  if(h)rows.push([h.t==='sub'?'대체공휴일':'공휴일',h.n]);
+  rows.forEach(function(r){var d=document.createElement('div');var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('b');b.textContent=r[1];d.appendChild(a);d.appendChild(b);box.appendChild(d);});
+}
+function go(dm){
+  var t=cur.y*12+cur.m-1+dm,y=Math.floor(t/12),m=t%12+1;
+  if(y<L.MIN_Y||y>L.MAX_Y)return;
+  cur.y=y;cur.m=m;sel=key(y,m,1);render();
+}
+$('lcPrev').addEventListener('click',function(){go(-1);});
+$('lcNext').addEventListener('click',function(){go(1);});
+$('lcToday').addEventListener('click',function(){cur.y=T.y;cur.m=T.m;sel=key(T.y,T.m,T.d);render();});
+ys.addEventListener('change',function(){cur.y=+ys.value;sel=key(cur.y,cur.m,1);render();});
+ms.addEventListener('change',function(){cur.m=+ms.value;sel=key(cur.y,cur.m,1);render();});
+$('lcGrid').addEventListener('click',function(ev){
+  var b=ev.target.closest('.lc-day');if(!b)return;
+  sel=b.getAttribute('data-d');
+  Array.prototype.forEach.call($('lcGrid').querySelectorAll('.lc-day'),function(x){var on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on?'true':'false');});
+  detail();
+});
+/* 방향키로 날짜 옮기기 */
+$('lcGrid').addEventListener('keydown',function(ev){
+  var d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[ev.key];
+  if(!d)return;
+  var b=ev.target.closest('.lc-day');if(!b)return;
+  var all=Array.prototype.slice.call($('lcGrid').querySelectorAll('.lc-day')),i=all.indexOf(b)+d;
+  if(i>=0&&i<all.length){ev.preventDefault();all[i].focus();}
+});
+
+/* ── 양력 → 음력 ── */
+function s2l(){
+  var out=$('cvSOut'),v=$('cvS').value,m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  out.className='cv-out';
+  if(!v){out.textContent='날짜를 고르면 음력이 나와요';save();return;}
+  if(!m){out.textContent='날짜를 확인해 주세요';out.className='cv-out err';save();return;}
+  var y=+m[1],mo=+m[2],d=+m[3];
+  if(y<L.MIN_Y||y>L.MAX_Y){out.textContent='1900년~2100년 사이만 바꿀 수 있어요';out.className='cv-out err';save();return;}
+  var l=L.toLunar(y,mo,d);
+  out.textContent='음력 '+l.y+'년 '+lname(l)+(l.leap?' (윤달)':'')+(L.sonEopneun(l.d)?' · 손 없는 날':'');
+  save();
+}
+/* ── 음력 → 양력 ── */
+function l2s(){
+  var out=$('cvLOut');out.className='cv-out';
+  var y=$('cvY').value.trim(),mo=$('cvM').value,d=$('cvD').value.trim();
+  if(!y||!d){out.textContent='음력 연·월·일을 넣으면 양력이 나와요';save();return;}
+  if(!/^\d+$/.test(y)||!/^\d+$/.test(d)){out.textContent='연과 일은 숫자만 넣어 주세요';out.className='cv-out err';save();return;}
+  y=+y;d=+d;
+  if(y<L.MIN_Y||y>L.MAX_Y){out.textContent='음력 1900년~2100년 사이만 바꿀 수 있어요';out.className='cv-out err';save();return;}
+  var leap=$('cvLeap').checked,s=L.toSolar(y,+mo,leap,d);
+  if(!s){
+    out.textContent=leap?'그 해에는 음력 '+mo+'월 윤달이 없거나, 그 달에 '+d+'일이 없어요':'음력 '+y+'년 '+mo+'월에는 '+d+'일이 없어요(29일까지인 달이에요)';
+    out.className='cv-out err';save();return;
+  }
+  var wd=new Date(Date.UTC(s.y,s.m-1,s.d)).getUTCDay();
+  out.textContent='양력 '+s.y+'년 '+s.m+'월 '+s.d+'일 ('+WD[wd]+')'+(L.sonEopneun(d)?' · 손 없는 날':'');
+  save();
+}
+$('cvS').addEventListener('input',s2l);$('cvS').addEventListener('change',s2l);
+['cvY','cvM','cvD','cvLeap'].forEach(function(id){$(id).addEventListener('input',l2s);$(id).addEventListener('change',l2s);});
+$('cvTodayBtn').addEventListener('click',function(){$('cvS').value=key(T.y,T.m,T.d);s2l();});
+render();s2l();l2s();
+})();
+</script>
+</body>
+</html>

@@ -2,9 +2,26 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- search:start -->
+<meta name="referrer" content="strict-origin">
+<script>
+(function(){
+  var url=new URL(location.href);
+  if(!url.searchParams.has('q')) return;
+  var q=url.searchParams.get('q').slice(0,100);
+  url.searchParams.delete('q');
+  history.replaceState(history.state,'',url.href);
+  var tag=document.createElement('meta');
+  tag.name='robots'; tag.content='noindex,follow'; document.head.append(tag);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.dispatchEvent(new CustomEvent('ssak-query',{detail:q}));
+  },{once:true});
+})();
+</script>
+<!-- search:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한글 PDF 변환 무료 — HWP HWPX 파일을 PDF로 바꾸기 (설치·업로드 없음)</title>
-<meta name="description" content="한글 hwp hwpx 파일을 PDF로 변환하는 무료 도구. 파일을 서버에 올리지 않고 브라우저 안에서 100% 변환. 설치·회원가입·광고 없는 싹싹김치 한글 PDF 변환기.">
+<meta name="description" content="한글 hwp hwpx 파일을 PDF로 변환하는 무료 도구. 파일을 서버에 올리지 않고 브라우저 안에서 100% 변환. 설치·회원가입 없는 싹싹김치 한글 PDF 변환기.">
 <meta name="theme-color" content="#faf7f1">
 <link rel="canonical" href="https://www.ssakkimchi.com/hwp-pdf.html">
 <meta property="og:type" content="website">
@@ -21,12 +38,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"자료실","item":"https://www.ssakkimchi.com/archive.html"},{"@type":"ListItem","position":2,"name":"문서 도구","item":"https://www.ssakkimchi.com/archive.html#cat-doc"},{"@type":"ListItem","position":3,"name":"한글→PDF 변환기"}]}
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="ssak.css?v=2d97cfe0">
+<link rel="icon" type="image/svg+xml" href="brand/app.svg">
+<link rel="apple-touch-icon" href="brand/app.png">
+<link rel="stylesheet" href="fonts/pretendard-1.3.9/pretendard.css">
+<link rel="stylesheet" href="fonts/nanum-pen-script-v25/nanum-pen-script.css">
+<link rel="stylesheet" href="ssak.css?v=938686fa">
 <script>
   (function(){
     var KEY='ssak-theme', root=document.documentElement;
@@ -44,8 +60,7 @@
     };
   })();
 </script>
-<script defer src="ssak.js?v=d3cfb39c"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="ssak.js?v=1fe11504"></script>
 <style>
   /* ─── 도구 전용 스타일 ─── */
   .tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;margin-top:26px;box-shadow:0 14px 40px var(--shadow)}
@@ -55,7 +70,7 @@
   .drop.over svg{color:var(--accent)}
   .drop-main{font-size:17px;font-weight:800;margin-top:14px}
   .drop-sub{font-size:13px;color:var(--muted);margin-top:6px}
-  .drop-picked{display:flex;align-items:center;gap:14px;text-align:left}
+  .drop-picked:not([hidden]){display:flex;align-items:center;gap:14px;text-align:left}
   .drop-picked .fic{flex:none;width:46px;height:46px;border-radius:13px;background:var(--chip-g);color:var(--green-ink);display:flex;align-items:center;justify-content:center}
   .drop-picked .fname{font-weight:800;font-size:15px;word-break:break-all}
   .drop-picked .fsize{font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -72,49 +87,102 @@
   .steps-mini li.is-active{color:var(--accent);background:var(--soft)}
   .steps-mini li.is-done{color:var(--green-ink);background:var(--chip-g)}
   .preview{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
-  .preview iframe{display:block;width:100%;height:640px;border:0}
+  .preview iframe:not([hidden]){display:block;width:100%;height:640px;border:0}
   .preview-empty{padding:60px 20px;text-align:center;color:var(--faint);font-size:13.5px}
+  .glyph-note{margin:24px 0 12px;padding:2px 0 2px 18px;border-left:5px solid #ffb347;line-height:1.65;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+  .glyph-note[hidden]{display:none}
+  .glyph-note b{display:block;font-size:19px;letter-spacing:-.035em}
+  .glyph-note ul{margin:12px 0;list-style:none;padding:0;font-size:17px;font-weight:650}
+  .glyph-note li{padding:7px 0;border-bottom:1px solid var(--line)}
+  .glyph-note span{color:var(--muted);font-size:15px}
   .err-box{margin-top:16px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:14px;padding:14px 18px;font-size:13.5px;display:none}
   html[data-theme="dark"] .err-box{background:#3a1a1a;border-color:#7f1d1d;color:#fca5a5}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;filter:none!important}
   @media (max-width:620px){.tool{padding:24px 18px}.preview iframe{height:460px}}
 </style>
+<!-- search:start -->
+<script defer src="js/catalog.js?v=e11771f5"></script>
+<script defer src="js/search.js?v=130b5870"></script>
+<link rel="stylesheet" href="search.css?v=8729b55e">
+<!-- search:end -->
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-in">
-      <a href="index.html" class="brand"><span class="brand-mark">🥬</span>싹싹김치<span class="brand-beta">BETA</span></a>
+      <a href="index.html" class="brand"><span class="brand-mark"><img src="brand/app.svg" width="32" height="32" alt=""></span>싹싹김치<span class="brand-beta">BETA</span></a>
       <div class="nav-links">
-        <div class="dd">
-          <button class="navlink dd-btn" aria-haspopup="true" aria-expanded="false">자료실
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dd-menu" aria-label="다운로드 소프트웨어">
-            <div class="dd-group">
-              <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상 도구</div>
-              <a class="dd-item" href="video-downloader.html"><b>비디오 다운로더</b><span>1800+ 사이트 영상 저장</span></a>
-              <a class="dd-item" href="player.html"><b>플레이어</b><span>가볍고 빠른 동영상 재생</span></a>
-              <a class="dd-item" href="compressor.html"><b>비디오 압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
-              <a class="dd-item" href="chord-analyzer.html"><b>음원 코드 냠냠</b><span>노래→코드·조성·BPM</span></a>
+        <button type="button" class="navlink nav-menu" aria-expanded="false" aria-controls="nav-cats">메뉴
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-cats" id="nav-cats">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-video">영상·음악
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-video">
+              <div class="dd-apps">
+                <a class="dd-item" href="video-downloader.html"><span class="menu-art cast-downloader"><img src="brand/cast/downloader.svg" width="46" height="46" alt=""></span><b>싹싹다운로더</b><span>유튜브 등 영상·음원 저장</span></a>
+                <a class="dd-item" href="player.html"><span class="menu-art cast-player"><img src="brand/cast/player.svg" width="46" height="46" alt=""></span><b>싹싹플레이어</b><span>자막까지 바로 재생</span></a>
+                <a class="dd-item" href="compressor.html"><span class="menu-art cast-compressor"><img src="brand/cast/compressor.svg" width="46" height="46" alt=""></span><b>싹싹압축기</b><span>카톡·디스코드 용량 맞춤</span></a>
+                <a class="dd-item" href="chord-analyzer.html"><span class="menu-art cast-chord"><img src="brand/cast/chord.svg" width="46" height="46" alt=""></span><b>싹싹곡분석</b><span>노래의 코드·빠르기 분석</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="thumbnail.html">썸네일 추출기</a>
+                <a href="video-gif.html">영상→GIF</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-video">영상·음악 프로그램 모두 보기 →</a>
             </div>
-            <div class="dd-group">
-              <div class="dd-label c-doc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5"/></svg>문서 도구</div>
-              <a class="dd-item" href="hangeul-viewer.html"><b>한글뷰어</b><span>HWP·PDF·오피스 한 창에서</span></a>
-            </div>
-            <div class="dd-group">
-              <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면 도구</div>
-              <a class="dd-item" href="capture.html"><b>캡처</b><span>캡처·녹화·GIF·OCR</span></a>
-              <a class="dd-item" href="macro.html"><b>마우스 매크로</b><span>예약·반복 자동 클릭</span></a>
-            </div>
-            <a class="dd-all" href="archive.html">자료실 한눈에 보기 →</a>
           </div>
-        </div>
-        <div class="dd">
-          <button class="navlink dd-btn" aria-haspopup="true" aria-expanded="false">웹 도구
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dd-menu dd-right" aria-label="설치 없이 바로 쓰는 웹 도구">
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-doc">문서
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-doc">
+              <div class="dd-apps">
+                <a class="dd-item" href="hangeul-viewer.html"><span class="menu-art cast-viewer"><img src="brand/cast/viewer.svg" width="46" height="46" alt=""></span><b>싹싹뷰어</b><span>HWP·HWPX·PDF·DOCX·XLSX·PPTX 열기</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="hwp-pdf.html">한글→PDF 변환</a>
+                <a href="pdf.html">PDF 도구</a>
+                <a href="text-tools.html">텍스트 도구</a>
+                <a href="ocr.html">이미지 글자 추출</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-doc">문서 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-screen">화면·자동화
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="menu-screen">
+              <div class="dd-apps">
+                <a class="dd-item" href="capture.html"><span class="menu-art cast-capture"><img src="brand/cast/capture.svg" width="46" height="46" alt=""></span><b>싹싹캡처</b><span>화면 캡처·녹화·글자 추출</span></a>
+                <a class="dd-item" href="window-split.html"><span class="menu-art cast-split"><img src="brand/cast/split.svg" width="46" height="46" alt=""></span><b>싹싹창분할</b><span>창 배치 저장·한 번에 전환</span></a>
+                <a class="dd-item" href="macro.html"><span class="menu-art cast-macro"><img src="brand/cast/macro.svg" width="46" height="46" alt=""></span><b>싹싹매크로</b><span>예약·반복 자동 클릭</span></a>
+              </div>
+              <div class="dd-web"><strong>설치 없이 쓰기</strong>
+                <a href="image-tools.html">이미지 도구</a>
+                <a href="img-size.html">이미지 용량 줄이기</a>
+                <a href="img-crop.html">사진 자르기·회전</a>
+                <a href="img-sns.html">SNS 사진 크기</a>
+                <a href="img-merge.html">사진 합치기</a>
+                <a href="img-mosaic.html">사진 모자이크</a>
+                <a href="img-watermark.html">워터마크 넣기</a>
+                <a href="bg-remove.html">사람 사진 배경 지우기</a>
+                <a href="heic.html">HEIC 변환</a>
+                <a href="exif.html">사진 정보 지우기</a>
+                <a href="pixel-test.html">불량화소 체크</a>
+                <a href="input-test.html">키보드·마우스 테스트</a>
+              </div>
+              <a class="dd-all" href="archive.html#apps-screen">화면·자동화 프로그램 모두 보기 →</a>
+            </div>
+          </div>
+          <div class="dd">
+            <button type="button" class="navlink dd-btn" aria-expanded="false" aria-controls="menu-web">웹 도구
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu dd-all-web" id="menu-web">
             <div class="dd-group">
               <div class="dd-label c-video"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>영상</div>
               <a class="dd-item" href="thumbnail.html"><b>썸네일 추출기</b><span>유튜브 썸네일 원본 화질</span></a>
@@ -125,21 +193,36 @@
               <a class="dd-item" href="hwp-pdf.html"><b>한글→PDF 변환</b><span>설치 없이 브라우저에서</span></a>
               <a class="dd-item" href="pdf.html"><b>PDF 도구</b><span>합치기·분할·압축·이미지</span></a>
               <a class="dd-item" href="text-tools.html"><b>텍스트 도구</b><span>글자수·정렬·중복 제거</span></a>
+              <a class="dd-item" href="ocr.html"><b>이미지 글자 추출</b><span>사진 속 글자를 텍스트로</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-screen"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>화면·이미지</div>
               <a class="dd-item" href="image-tools.html"><b>이미지 도구</b><span>변환·리사이즈·압축</span></a>
+              <a class="dd-item" href="img-size.html"><b>이미지 용량 줄이기</b><span>원하는 KB 에 맞춰</span></a>
+              <a class="dd-item" href="img-crop.html"><b>사진 자르기·회전</b><span>비율 자르기·뒤집기</span></a>
+              <a class="dd-item" href="img-sns.html"><b>SNS 사진 크기</b><span>인스타·유튜브 규격</span></a>
+              <a class="dd-item" href="img-merge.html"><b>사진 합치기</b><span>여러 장을 한 장으로</span></a>
+              <a class="dd-item" href="img-mosaic.html"><b>사진 모자이크</b><span>얼굴·글자 가리기</span></a>
+              <a class="dd-item" href="img-watermark.html"><b>워터마크 넣기</b><span>글자·로고 한 번에</span></a>
+              <a class="dd-item" href="bg-remove.html"><b>사람 사진 배경 지우기</b><span>사람 전용 누끼</span></a>
               <a class="dd-item" href="heic.html"><b>HEIC 변환</b><span>아이폰 사진 JPG로</span></a>
+              <a class="dd-item" href="exif.html"><b>사진 정보 지우기</b><span>위치·기기 정보 확인</span></a>
               <a class="dd-item" href="pixel-test.html"><b>불량화소 체크</b><span>모니터 점 검사</span></a>
               <a class="dd-item" href="input-test.html"><b>키보드·마우스 테스트</b><span>입력기기 점검</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-life"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.5 2.8 10.6C1.6 7.2 3.6 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.4 1.5-2.2 3.2-3.4 5.4-3.4 3 0 5 2.7 3.8 6.1C19.5 15.5 12 20.5 12 20.5Z"/></svg>생활</div>
               <a class="dd-item" href="qr.html"><b>QR 생성기</b><span>링크·와이파이 QR</span></a>
+              <a class="dd-item" href="qr-scan.html"><b>QR 읽기</b><span>이미지 속 QR 확인</span></a>
               <a class="dd-item" href="password.html"><b>비밀번호 생성기</b><span>강력한 랜덤 암호</span></a>
               <a class="dd-item" href="dday.html"><b>디데이 계산기</b><span>날짜·기념일 계산</span></a>
               <a class="dd-item" href="salary.html"><b>실수령액 계산기</b><span>월급에서 얼마나 빠지나</span></a>
               <a class="dd-item" href="severance.html"><b>퇴직금 계산기</b><span>예상 퇴직금·연차수당</span></a>
+              <a class="dd-item" href="calculator.html"><b>계산기</b><span>기본·공학용, 계산 기록</span></a>
+              <a class="dd-item" href="percent-calc.html"><b>퍼센트 계산기</b><span>비율·할인·증감률</span></a>
+              <a class="dd-item" href="loan-calc.html"><b>대출 이자 계산기</b><span>월 상환액·총 이자</span></a>
+              <a class="dd-item" href="age-calc.html"><b>나이 계산기</b><span>만 나이·띠·다음 생일</span></a>
+              <a class="dd-item" href="lunar-calendar.html"><b>음력 달력</b><span>양음력·손없는날·공휴일</span></a>
             </div>
             <div class="dd-group">
               <div class="dd-label c-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-6h.01M18 15h.01M17.3 5H6.7a4 4 0 0 0-4 4.6l.9 6.2a3.5 3.5 0 0 0 6.1 1.7L11 16h2l1.3 1.5a3.5 3.5 0 0 0 6.1-1.7l.9-6.2a4 4 0 0 0-4-4.6Z"/></svg>놀이터</div>
@@ -148,14 +231,14 @@
               <a class="dd-item" href="blood.html"><b>혈액형 성격</b><span>A·B·O·AB 성향·궁합</span></a>
               <a class="dd-item" href="worldcup.html"><b>이상형 월드컵</b><span>음식·여행지 토너먼트</span></a>
               <a class="dd-item" href="tarot.html"><b>타로 카드</b><span>오늘의 운세 카드 뽑기</span></a>
-              <a class="dd-item" href="domino/index.html"><b>도미노 아트</b><span>3D 도미노 시뮬레이션</span></a>
+              <a class="dd-item" href="ladder.html"><b>사다리타기</b><span>이름·결과 넣고 뽑기</span></a>
+              <a class="dd-item" href="roulette.html"><b>돌림판</b><span>항목 돌려서 하나 뽑기</span></a>
+              <a class="dd-item" href="domino/index.html"><b>도미노 시뮬레이션</b><span>3D 도미노 시뮬레이션</span></a>
             </div>
-            <a class="dd-all" href="archive.html">자료실에서 전부 보기 →</a>
+              <a class="dd-all" href="archive.html#web">웹 도구 모두 보기 →</a>
+            </div>
           </div>
         </div>
-
-        <a class="navlink nav-hide-m" href="archive.html#install">설치 방법</a>
-        <a class="navlink nav-hide-m" href="terms.html">이용약관</a>
         <button class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">
           <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
           <span class="theme-icon-moon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/></svg></span>
@@ -185,7 +268,7 @@
         </div>
         <h1>한글 → PDF 변환기</h1>
         <span class="pen" style="color:var(--green-ink)">파일이 컴퓨터 밖으로 나가지 않아요.</span>
-        <p class="desc">한글 <b>.hwp / .hwpx</b> 파일을 PDF로 바꿉니다. 변환은 전부 <b>브라우저 안에서</b> 일어나고, 파일은 어디에도 업로드되지 않습니다. 회원가입도 광고도 없습니다.</p>
+        <p class="desc">한글 <b>.hwp / .hwpx</b> 파일을 PDF로 바꿉니다. 변환은 전부 <b>브라우저 안에서</b> 일어나고, 파일은 어디에도 업로드되지 않습니다. 회원가입도 필요 없습니다.</p>
       </div>
       <img class="prod-hero-img" src="img/hero-hwp-pdf.webp" width="1100" height="730" alt="한글→PDF 변환 일러스트 — 문서가 변환되는 모습" fetchpriority="high">
     </header>
@@ -220,6 +303,7 @@
       </ul>
 
       <div class="err-box" id="errBox"></div>
+      <div class="glyph-note" id="glyphNote" role="status" hidden></div>
 
       <div class="tool-row">
         <button class="btn btn-primary" id="convertBtn" disabled>
@@ -243,9 +327,9 @@
       <h2>궁금한 점</h2>
       <div class="feat">
         <div><b>정말 안 올라가나요?</b>네. 변환 엔진(WebAssembly)이 브라우저 메모리 안에서만 일합니다. 개발자도구 네트워크 탭에서 직접 확인해 보세요.</div>
-        <div><b>글꼴은요?</b>문서가 쓴 글꼴이 내 PC에 있으면 그 글꼴로, 없으면 무료 한글 글꼴(나눔)로 대체합니다. Chrome/Edge에서 로컬 글꼴 권한을 허용하면 가장 정확해요.</div>
+        <div><b>글꼴은요?</b>문서가 쓴 글꼴이 내 PC에 있으면 그 글꼴로, 없으면 무료 한글 글꼴(나눔)로 대체합니다. 원문자·한자·단위 기호처럼 나눔에 없는 글자는 노토 글꼴로 채웁니다. Chrome/Edge에서 로컬 글꼴 권한을 허용하면 가장 정확해요.</div>
         <div><b>표·그림도 되나요?</b>대부분 지원합니다. 복잡한 수식·특수 개체 일부는 생략될 수 있어요. 결과물을 미리보기로 꼭 확인해 주세요.</div>
-        <div><b>대량 변환/완벽 보기</b>설치형으로 쓰고 싶다면 <a href="hangeul-viewer.html" style="color:var(--accent);font-weight:600">한글뷰어</a>를 받아보세요.</div>
+        <div><b>대량 변환/완벽 보기</b>설치형으로 쓰고 싶다면 <a href="hangeul-viewer.html" style="color:var(--accent);font-weight:600">싹싹뷰어</a>를 받아보세요.</div>
       </div>
     </section>
 
@@ -270,26 +354,31 @@
       <div class="rail-label">SPONSORED</div>
       <div class="banner-box">
         <span class="ad-tag">AD</span>
-        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener" aria-label="OFFCUT 광고"></a>
+        <a href="https://www.offcut.dev/?utm_source=ssakssak&utm_medium=tool_bottom" target="_blank" rel="noopener noreferrer sponsored" aria-label="OFFCUT 광고"></a>
         <img src="banner_bottom.png" alt="광고" onerror="this.closest('.banner-wrap').style.display='none'"/>
       </div>
     </div>
   </main>
 
   <footer>
-    <div class="foot-brand"><span class="foot-mark">🥬</span>싹싹김치</div>
+    <div class="foot-brand"><span class="foot-mark"><img src="brand/app.svg" width="24" height="24" alt=""></span>싹싹김치</div>
     <div class="foot-tag">무료 유틸리티를 만드는 브랜드</div>
-    <div class="foot-beta">🚧 지금은 <b>베타</b>예요 — 사이트도 프로그램도 계속 다듬는 중입니다. 오류나 아쉬운 점은 언제든 알려주세요.</div>
+    <div class="foot-beta"><b>베타</b> · 사용 중 불편한 점은 문의로 알려주세요.</div>
     <div class="foot-links">
       <a class="foot-link" href="archive.html">자료실</a>
       <span>·</span>
+      <a class="foot-link" href="archive.html#install">설치 방법</a>
+      <span>·</span>
       <a class="foot-link" href="terms.html">이용약관·면책</a>
+      <span>·</span>
+      <a class="foot-link" href="report.html">문제 보내기</a>
       <span>·</span>
       <a class="foot-link" href="https://github.com/gyqls051-arch/ssakssak-downloader/issues" target="_blank" rel="noopener">문의 (GitHub Issues)</a>
     </div>
   </footer>
 
 <script src="vendor/rhwp/rhwptopdf.umd.js"></script>
+<script src="js/hwp-glyphs.js"></script>
 <script>
 (function(){
 "use strict";
@@ -298,9 +387,11 @@ var fileInput=document.getElementById('fileInput'),fnameEl=document.getElementBy
 var clearBtn=document.getElementById('clearBtn'),convertBtn=document.getElementById('convertBtn'),downloadBtn=document.getElementById('downloadBtn');
 var statusText=document.getElementById('statusText'),dot=document.getElementById('dot'),stepper=document.getElementById('stepper');
 var errBox=document.getElementById('errBox'),metaInfo=document.getElementById('metaInfo');
+var glyphNote=document.getElementById('glyphNote');
 var previewEmpty=document.getElementById('previewEmpty'),previewFrame=document.getElementById('previewFrame');
 
 var engine=null,enginePromise=null,currentFile=null,activeUrl=null;
+var current=null,queue=Promise.resolve(),CANCELLED=new Error('cancelled');
 
 var STATIC_FONT_MAP={
   "HCR Batang":"vendor/fonts/NanumMyeongjo-Regular.ttf",
@@ -321,7 +412,22 @@ var KOREAN_FAMS=["Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto San
 
 function setStatus(text,kind){statusText.textContent=text;dot.className="dot";if(kind)dot.classList.add(kind);}
 function showErr(msg){errBox.textContent=msg;errBox.style.display="block";}
-function hideErr(){errBox.style.display="none";errBox.textContent="";}
+function hideErr(){errBox.style.display="none";errBox.textContent="";glyphNote.hidden=true;glyphNote.textContent="";}
+function showMissing(out){
+  var d=SsakGlyphs.describe(out.missing);
+  if(!d.count)return;
+  function add(tag,text,parent){var el=document.createElement(tag);el.textContent=text;(parent||glyphNote).appendChild(el);return el;}
+  add('b',"표시하지 못한 글자가 "+d.count+"가지 있어요. PDF에는 빈 네모(□)로 찍혔습니다.");
+  var ul=add('ul',"");d.lines.forEach(function(t){add('li',t,ul);});
+  add('span',out.offline
+    ?"대체 글꼴을 받지 못했어요. 인터넷 연결을 확인하고 다시 변환해 보세요."
+    :systemFontsCache&&systemFontsCache.length
+    ?"이 문서를 만든 글꼴이 이 PC에 없어요. 그 글꼴이 설치된 PC에서 변환하면 해결될 수 있어요."
+    :getFontQuery()
+    ?"이 문서를 만든 글꼴이 PC에 있으면 해결될 수 있어요. 주소창 왼쪽의 사이트 설정에서 '글꼴'을 허용한 뒤 다시 변환해 보세요."
+    :"이 브라우저는 PC 글꼴을 쓸 수 없어요. PC의 Chrome이나 Edge에서 열고 글꼴 사용을 허용한 뒤 다시 변환해 보세요.");
+  glyphNote.hidden=false;
+}
 function setStep(name){
   var order=["analyze","fonts","convert","done"],idx=name?order.indexOf(name):-1;
   stepper.querySelectorAll('li').forEach(function(li,i){
@@ -332,7 +438,7 @@ function setStep(name){
 function fmtBytes(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";}
 
 function setFile(f){
-  currentFile=f;hideErr();setStep(null);metaInfo.textContent="";
+  currentFile=f;current=null;hideErr();setStep(null);metaInfo.textContent="";
   if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl=null;}
   previewEmpty.hidden=false;previewFrame.hidden=true;previewFrame.removeAttribute('src');
   downloadBtn.setAttribute('aria-disabled','true');downloadBtn.style.pointerEvents='none';downloadBtn.style.opacity=.45;downloadBtn.removeAttribute('href');
@@ -377,7 +483,7 @@ function isKoreanCapable(family){return HANGUL.test(family)||KOREAN_FAMS.indexOf
 function loadFonts(fontsRequired){
   return getSystemFonts().then(function(sysFonts){
     if(typeof engine.clearPdfFonts==="function")engine.clearPdfFonts();
-    var registered=0,koreanDone=false,done={};
+    var used=[],koreanDone=false,done={};
     var chain=Promise.resolve();
     (fontsRequired||[]).forEach(function(family){
       var sysMatch=null;
@@ -385,59 +491,71 @@ function loadFonts(fontsRequired){
       if(sysMatch){
         chain=chain.then(function(){
           return sysMatch.blob().then(function(b){return b.arrayBuffer();}).then(function(buf){
-            try{engine.registerPdfFont(new Uint8Array(buf));registered++;if(isKoreanCapable(family))koreanDone=true;}catch(e){}
+            var bytes=new Uint8Array(buf);
+            try{engine.registerPdfFont(bytes);used.push(bytes);if(isKoreanCapable(family))koreanDone=true;}catch(e){}
           }).catch(function(){});
         });
       }else if(STATIC_FONT_MAP[family]&&!done[STATIC_FONT_MAP[family]]){
         var url=STATIC_FONT_MAP[family];done[url]=true;
         chain=chain.then(function(){
           return fetchFont(url).then(function(bytes){
-            try{engine.registerPdfFont(bytes);registered++;if(isKoreanCapable(family))koreanDone=true;}catch(e){}
+            try{engine.registerPdfFont(bytes);used.push(bytes);if(isKoreanCapable(family))koreanDone=true;}catch(e){}
           }).catch(function(){});
         });
       }
     });
     return chain.then(function(){
       var needsKorean=(fontsRequired||[]).some(function(f){return HANGUL.test(f);});
-      if(registered===0||(needsKorean&&!koreanDone)){
+      if(!used.length||(needsKorean&&!koreanDone)){
         return fetchFont(STATIC_FALLBACK).then(function(bytes){
-          engine.registerPdfFont(bytes);registered++;koreanDone=true;
+          engine.registerPdfFont(bytes);used.push(bytes);koreanDone=true;
         });
       }
     }).then(function(){
-      if(registered===0)throw new Error("글꼴을 준비하지 못했습니다. Chrome/Edge에서 로컬 글꼴 권한을 허용해 보세요.");
+      if(!used.length)throw new Error("글꼴을 준비하지 못했습니다. Chrome/Edge에서 로컬 글꼴 권한을 허용해 보세요.");
+      return used;
     });
   });
 }
 
+/* 변환은 시작할 때의 파일(job.file)만 쓴다. 다른 파일을 고르면 current 가 바뀌어 앞 변환은 멈추고 결과를 버린다.
+   엔진의 글꼴 목록은 하나뿐이라, 새 변환은 앞 변환이 완전히 멈춘 뒤에 시작한다(queue). */
 function convert(){
   if(!currentFile)return;
-  hideErr();convertBtn.disabled=true;
-  getEngine().then(function(){
+  var job=current={file:currentFile};
+  hideErr();convertBtn.disabled=true;setStatus("변환 준비 중…","busy");
+  queue=queue.then(function(){return runJob(job);});
+}
+function runJob(job){
+  function stop(){if(job!==current)throw CANCELLED;}
+  return Promise.resolve().then(function(){stop();return getEngine();}).then(function(){
+    stop();
     setStatus("문서 분석 중…","busy");setStep("analyze");
-    return currentFile.arrayBuffer().then(function(buf){
-      var bytes=new Uint8Array(buf);
-      var info=engine.analyzeHwp(bytes);
-      metaInfo.textContent="총 "+info.pageCount+" 페이지";
-      return {bytes:bytes,info:info};
-    });
-  }).then(function(ctx){
+    return job.file.arrayBuffer();
+  }).then(function(buf){
+    stop();
+    job.bytes=new Uint8Array(buf);
+    var info=engine.analyzeHwp(job.bytes);
+    metaInfo.textContent="총 "+info.pageCount+" 페이지";
     setStatus("글꼴 준비 중…","busy");setStep("fonts");
-    return loadFonts(ctx.info.fontsRequired).then(function(){return ctx;});
-  }).then(function(ctx){
+    return loadFonts(info.fontsRequired);
+  }).then(function(fonts){
+    stop();
     setStatus("PDF 생성 중…","busy");setStep("convert");
-    return new Promise(function(res){setTimeout(function(){res(engine.hwpToPdf(ctx.bytes));},30);});
-  }).then(function(pdfBytes){
-    var blob=new Blob([pdfBytes],{type:"application/pdf"});
+    return SsakGlyphs.convert(engine,job.bytes,fonts,fetchFont,function(){stop();setStatus("특수문자 글꼴 준비 중…","busy");},stop);
+  }).then(function(out){
+    stop();
+    showMissing(out);
+    var blob=new Blob([out.pdf],{type:"application/pdf"});
     if(activeUrl)URL.revokeObjectURL(activeUrl);
     activeUrl=URL.createObjectURL(blob);
     previewEmpty.hidden=true;previewFrame.hidden=false;previewFrame.src=activeUrl;
-    var base=currentFile.name.replace(/\.(hwp|hwpx)$/i,"");
-    downloadBtn.href=activeUrl;downloadBtn.download=base+".pdf";
+    downloadBtn.href=activeUrl;downloadBtn.download=job.file.name.replace(/\.(hwp|hwpx)$/i,"")+".pdf";
     downloadBtn.removeAttribute('aria-disabled');downloadBtn.style.pointerEvents='auto';downloadBtn.style.opacity=1;
     setStatus("변환 완료 — 미리보기를 확인하세요","ready");setStep("done");
     convertBtn.disabled=false;
   }).catch(function(e){
+    if(job!==current)return; /* 취소된 변환은 새 파일의 화면을 건드리지 않는다 */
     setStatus("변환 실패","error");setStep(null);convertBtn.disabled=false;
     showErr(e&&e.message?e.message:String(e));
   });

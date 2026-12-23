@@ -1,0 +1,4 @@
+앱 버전	확인한 설치 파일	크기(바이트)	설치 파일 SHA-256	app.asar에서 꺼낸 LiberationSans TTF 4개	결과
+v0.2.2	ssgkimchi-hangeul-viewer-0.2.2-setup.exe	98440005	af64e69d1042230feabbba5d0ef6195b34e512e941d0cb0721381f9ca53b2b0b	Bold 361c61b8… / BoldItalic a224075a… / Italic 832b4406… / Regular f8ace1f8… (TTF-SHA256SUMS.txt와 4개 전부 일치)	일치
+v0.2.4	ssgkimchi-hangeul-viewer-0.2.4-setup.exe	109918639	32577ea82b41e77b7f38d765a89a53eba2fad3b29f4f0782a0ae3e5b0ff05023	Bold 361c61b8… / BoldItalic a224075a… / Italic 832b4406… / Regular f8ace1f8… (TTF-SHA256SUMS.txt와 4개 전부 일치)	일치
+v0.2.0, v0.2.1, v0.2.3, v0.2.5, v0.2.6	로컬 설치 파일 없음	-	-	-	간접 근거: package-lock의 pdfjs-dist 버전·integrity 일치, copy-pdfjs-assets.mjs가 standard_fonts 복사, 두 pdfjs 버전의 TTF 해시 동일

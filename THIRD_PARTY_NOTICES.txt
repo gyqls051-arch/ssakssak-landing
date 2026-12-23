@@ -1,0 +1,188 @@
+================================================================================
+싹싹김치 공홈 (ssakssak-landing) — THIRD-PARTY SOFTWARE & FONT NOTICES
+최종 갱신: 2026-12-18
+================================================================================
+
+본 웹사이트(https://www.ssakkimchi.com)에 번들·재배포되거나 실행 시 함께 사용하는
+제3자 오픈소스 라이브러리 및 폰트 목록입니다.
+각 구성요소의 권리는 원 저작권자에게 있으며, 해당 라이선스 조건이 우선 적용됩니다.
+원문 라이선스 전문은 저장소 및 배포 경로의 LICENSES/ 디렉터리 등에 포함되어 있습니다.
+
+--------------------------------------------------------------------------------
+1. 저장소에 직접 포함된 JavaScript / WASM 라이브러리
+--------------------------------------------------------------------------------
+
+[1] rhwptopdf (vendor/rhwp/rhwptopdf.umd.js, vendor/rhwp/rhwptopdf.umd_bg.wasm)
+- 용도: 브라우저 내 HWP/HWPX → PDF 변환 (hwp-pdf.html)
+- 라이선스: MIT License (전체 크레이트) + Apache License 2.0 (rhwp 유래 파서/렌더러 모듈)
+- 저작권:
+  * rhwptopdf: Copyright (c) 2026 sanguneo (MIT)
+  * rhwp 파생 모듈: Copyright (c) Edward Kim and the rhwp contributors (Apache-2.0)
+- 상세 원문:
+  * vendor/rhwp/LICENSE.rhwptopdf
+  * vendor/rhwp/NOTICE.rhwptopdf
+
+[2] PDF.js (vendor/pdf.min.js, vendor/pdf.worker.min.js)
+- 용도: 브라우저 내 PDF 렌더링 및 분할/이미지 변환 (pdf.html)
+- 라이선스: Apache License, Version 2.0
+- 저작권: Copyright 2023 Mozilla Foundation (파일 상단 헤더 확인됨)
+- 출처: https://mozilla.github.io/pdf.js/
+
+[3] pdf-lib 1.17.1 (vendor/pdf-lib.min.js)
+- 용도: 브라우저 내 PDF 합치기·분할·이미지→PDF 생성 (pdf.html)
+- 라이선스: MIT License
+- 저작권: Copyright (c) 2019 Andrew Dillon
+- 출처: https://github.com/Hopding/pdf-lib (v1.17.1)
+- 상세 원문: LICENSES/pdf-lib-MIT.txt
+
+[4] gif.js 0.2.0 (js/vendor/gif.js, js/vendor/gif.worker.js)
+- 용도: 브라우저 내 영상→GIF 인코딩 (video-gif.html)
+- 라이선스: MIT License
+- 저작권: Copyright (c) 2013 Johan Nordberg
+- 출처: https://github.com/jnordberg/gif.js (0.2.0)
+- 상세 원문: LICENSES/gif.js-MIT.txt
+
+[5] qrcode-generator 1.4.4 (js/vendor/qrcode.min.js)
+- 용도: 브라우저 내 QR 코드 생성 (qr.html, index.html)
+- 라이선스: MIT License
+- 저작권: Copyright (c) 2009 Kazuhiko Arase
+- 출처: https://github.com/kazuhikoarase/qrcode-generator (1.4.4)
+- 상세 원문: LICENSES/qrcode-MIT.txt
+
+[6] libheif 1.23.7 및 libde265 1.1.3 (js/vendor/libheif-1.23.7/libheif.js, libheif.wasm)
+- 용도: 브라우저 내 HEIC/HEIF → JPG/PNG/WebP 변환 (heic.html, js/heic-worker.js)
+- 라이선스: GNU Lesser General Public License v3.0 or later (libheif, libde265 모두)
+- 저작권: Copyright (c) Dirk Farin and struktur AG
+- 고친 점: 없음. 공식 소스를 emscripten 4.0.23 으로 빌드했습니다(스크립트: js/vendor/libheif-1.23.7/build.sh).
+- 소스:
+  * 한 번에 받기(두 소스 묶음과 빌드 스크립트): https://www.ssakkimchi.com/js/vendor/libheif-1.23.7-sources.zip
+  * https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz
+    sha256 f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475
+  * https://github.com/strukturag/libde265/releases/download/v1.1.3/libde265-1.1.3.tar.gz
+    sha256 554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+- 바꿔 끼우기: 코덱은 페이지 코드와 나뉜 파일이며, 같은 이름의 파일로 바꾸면 그대로 쓰입니다.
+  빌드와 교체 방법은 js/vendor/libheif-1.23.7/README.txt 에 있습니다.
+- 상세 원문:
+  * libheif (LGPL-3.0, GPL-3.0 전문 포함): LICENSES/libheif-LGPL-3.0.txt
+  * libde265 (LGPL-3.0, GPL-3.0 전문 포함): LICENSES/libde265-LGPL-3.0.txt
+  * 실행 코드에 함께 들어간 emscripten, musl, libc++, compiler-rt: LICENSES/emscripten-runtime.txt
+
+[7] lunar-javascript 1.7.7 (js/vendor/lunar.js)
+- 용도: 양력/음력 변환 및 만세력 계산 (saju.html)
+- 라이선스: MIT License
+- 저작권: Copyright (c) 2018 6tail
+- 출처: https://github.com/6tail/lunar-javascript (1.7.7)
+- 상세 원문: LICENSES/lunar-javascript-MIT.txt
+
+[8] 도미노 시뮬레이션 번들 (domino/)
+- 구성요소: Three.js 0.169.0 (MIT License), Rapier3D / @dimforge/rapier3d-compat 0.14.0 (Apache License 2.0)
+- 상세 원문:
+  * domino/THIRD_PARTY_LICENSES.txt
+  * domino/LICENSES/THREE-LICENSE.txt
+  * domino/LICENSES/RAPIER-LICENSE.txt
+
+[8-1] Tesseract.js 7.0.0 및 tesseract.js-core 7.0.0 (js/vendor/tesseract-7.0.0/tesseract.min.js, worker.min.js, core/*.wasm.js)
+- 용도: 브라우저 내 이미지 글자 인식(OCR) (ocr.html). 필요할 때만 불러옵니다.
+- 라이선스: Apache License 2.0
+- 출처: https://github.com/naptha/tesseract.js
+- 학습 데이터: kor.traineddata.gz, eng.traineddata.gz (js/vendor/tesseract-7.0.0/lang/). 원본은 tesseract-ocr/tessdata_best(Apache-2.0)이며, 이를 정수화한 naptha/tessdata 의 4.0.0_best_int 판을 npm 패키지 @tesseract.js-data/kor·eng 1.0.0(포장 메타데이터 MIT)에서 받아 그대로 둡니다.
+- Tesseract.js 번들에 함께 들어 있는 부품: regenerator-runtime·buffer·base64-js·bmp-js·is-url·zlibjs (MIT), ieee754 (BSD-3-Clause), idb-keyval·wasm-feature-detect (Apache-2.0) — 원문: LICENSES/tesseract.js-bundled-deps.txt
+- core WASM 안에 정적으로 들어 있는 부품: Tesseract OCR(Apache-2.0), Leptonica(BSD 계열), libjpeg(IJG), libpng, libtiff, libwebp(BSD-3), giflib(MIT), zlib, OpenLibm — 원문과 저작권: LICENSES/tesseract.js-core-components.txt
+- 상세 원문: LICENSES/tesseract.js-Apache-2.0.txt, LICENSES/tesseract.js-core-Apache-2.0.txt, LICENSES/tesseract.js-bundled-deps.txt, LICENSES/tesseract.js-core-components.txt
+
+[8-2] jsQR 1.4.0 (js/vendor/jsQR.js)
+- 용도: 이미지 속 QR 코드 읽기 (qr-scan.html)
+- 라이선스: Apache License 2.0
+- 출처: https://github.com/cozmo/jsQR
+- 상세 원문: LICENSES/jsQR-Apache-2.0.txt
+
+[8-3] exifr 7.1.3 (js/vendor/exifr.full.umd.js)
+- 용도: 사진 EXIF·GPS 정보 읽기 (exif.html)
+- 라이선스: MIT License
+- 저작권: Copyright (c) 2020 Mike Kovařík, Mutiny.cz
+- 출처: https://github.com/MikeKovarik/exifr
+- 상세 원문: LICENSES/exifr-MIT.txt
+
+[8-4] fflate 0.8.4 (js/vendor/fflate.min.js)
+- 용도: 여러 파일을 ZIP 으로 묶기 (exif.html, heic.html, img-size.html, img-sns.html, img-watermark.html, bg-remove.html)
+- 라이선스: MIT License
+- 저작권: Copyright (c) 2026 Arjun Barrett
+- 출처: https://github.com/101arrowz/fflate
+- 상세 원문: LICENSES/fflate-MIT.txt
+
+[8-5] TensorFlow.js 4.22.0 (js/vendor/tfjs-4.22.0/tf-core.min.js, tf-converter.min.js, tf-backend-cpu.min.js, tf-backend-webgl.min.js)
+- 용도: 사람 사진 배경 지우기(bg-remove.html)에서 분할 모델을 브라우저 안에서 실행. 「배경 지우기」를 처음 누를 때만 불러옵니다.
+- 라이선스: Apache License 2.0
+- 저작권: Copyright 2024 Google LLC. All Rights Reserved. (각 파일 머리말에 같은 문구)
+- 출처: https://github.com/tensorflow/tfjs (@tensorflow/tfjs-core, tfjs-converter, tfjs-backend-cpu, tfjs-backend-webgl 4.22.0 의 dist/*.min.js 를 그대로 둠)
+- 파일에 함께 들어 있는 부품: seedrandom 3.0.5 (MIT, Copyright 2019 David Bau; 난수 생성기 alea 등은 Johannes Baagøe 등 — 원문 LICENSES/seedrandom-MIT.txt), long 4.0.0 (Apache License 2.0 — LICENSES/long-Apache-2.0.txt), tslib 2.4.0 (0BSD, Copyright Microsoft Corporation — LICENSES/tslib-0BSD.txt)
+- 상세 원문: LICENSES/tfjs-Apache-2.0.txt, LICENSES/seedrandom-MIT.txt, LICENSES/long-Apache-2.0.txt, LICENSES/tslib-0BSD.txt
+
+[8-6] MediaPipe 셀피 분할(Selfie Segmentation) 모델, TensorFlow.js 형식 general 판 (js/vendor/selfie-segmentation-general-1/model.json, group1-shard1of1.bin)
+- 용도: 사진에서 사람 부분을 찾는 학습 모델(사람 전용). 배경 지우기(bg-remove.html)
+- 라이선스: Apache License 2.0 (Google MediaPipe 모델 카드가 밝힌 라이선스)
+- 저작권: Google LLC
+- 출처: https://tfhub.dev/mediapipe/tfjs-model/selfie_segmentation/general/1 (현재 Kaggle mediapipe/selfie-segmentation). 2026-12-18 에 받아 내용을 바꾸지 않고 둠. 사용 방법은 Apache-2.0 @tensorflow-models/body-segmentation 1.0.2 의 구현을 따름.
+- 참고: MediaPipe Tasks 의 공식 wasm 런타임은 쓰지 않습니다(안에 Eigen 3.4.0 MPL-2.0 가 들어 있어 허용 목록 밖, 1.4.0 판은 구글로 사용 기록을 보내는 코드가 있음).
+- 상세 원문: LICENSES/mediapipe-selfie-segmentation-model-Apache-2.0.txt
+
+--------------------------------------------------------------------------------
+2. 저장소에 포함된 폰트 및 아이콘
+--------------------------------------------------------------------------------
+
+[9] Lucide Icons 기반 SVG 아이콘 (brand/, 사이트 내 인라인 SVG)
+- 라이선스: ISC License
+- 저작권: Copyright (c) 2026 Lucide Icons and Contributors
+- 상세 원문: brand/LUCIDE-LICENSE.txt
+
+[10] 나눔고딕 / 나눔명조 TTF (vendor/fonts/NanumGothic-Regular.ttf, vendor/fonts/NanumMyeongjo-Regular.ttf)
+- 용도: 브라우저 내 HWP→PDF 변환 시 한글 글꼴 임베딩 (hwp-pdf.html)
+- 라이선스: SIL Open Font License (OFL) 1.1
+- 저작권: Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),
+  with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic,
+  NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen.
+- 출처: https://github.com/google/fonts/tree/main/ofl/nanumgothic
+- 상세 원문: LICENSES/Nanum-OFL-1.1.txt
+
+[10-1] 대체 글꼴 Ssak Symbols · Marks · Operators · Letters · Math · Shapes · Hanja · Hanja Rare · Old Hangul
+  (vendor/fonts/fallback/Ssak*.ttf)
+- 용도: HWP→PDF 변환 때 나눔 글꼴에 없는 글자(원문자·단위·그리스 문자·한자·옛한글 등) 표시 (hwp-pdf.html)
+- 원본: Noto Sans KR, Noto Sans SC, Noto Sans, Noto Sans Math, Noto Sans Symbols 2
+- 고친 점: 필요한 글자만 골라 나누고 이름을 바꿨으며, 일부 글자의 너비를 변환 엔진의 칸에 맞췄습니다.
+- 라이선스: SIL Open Font License (OFL) 1.1
+- 저작권:
+  * Noto Sans KR, Noto Sans SC: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+  * Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  * Noto Sans Math: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/math)
+  * Noto Sans Symbols 2: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)
+- 출처: https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl
+  (파일별 주소와 sha256 은 저장소의 tools/build_fallback_fonts.py)
+- 상세 원문: LICENSES/Noto-OFL-1.1.txt
+
+--------------------------------------------------------------------------------
+3. 서버리스 문제 신고 API 의 npm 패키지
+--------------------------------------------------------------------------------
+
+[10-2] @vercel/blob 2.9.0
+- 용도: 문제 신고 API가 비공개 Vercel Blob 저장소에 신고 JSON을 읽고 쓰는 서버리스 의존성 (api/report.js, api/_lib/report-store.js)
+- 라이선스: Apache License, Version 2.0
+- 저작권: Vercel, Inc. 및 vercel/storage 저장소 기여자
+- 출처: https://github.com/vercel/storage/tree/main/packages/blob
+- 상세 원문: LICENSES/vercel-blob-Apache-2.0.txt
+- 비고: npm install 시 함께 설치되는 의존 패키지는 package-lock.json 에 고정되어 있으며 각 패키지의 라이선스를 따릅니다.
+
+--------------------------------------------------------------------------------
+4. 런타임 CDN 폰트 (저장소에 바이너리 미포함, 브라우저에서 외부 로드)
+--------------------------------------------------------------------------------
+
+[11] Pretendard 1.3.9 (fonts/pretendard-1.3.9/, https://github.com/orioncactus/pretendard)
+- 라이선스: SIL Open Font License 1.1 (LICENSES/Pretendard-OFL-1.1.txt)
+
+[12] Nanum Pen Script (fonts/nanum-pen-script-v25/, Google Fonts v25)
+- 라이선스: SIL Open Font License 1.1
+
+[13] Black Han Sans (brand/BlackHanSans-heading.ttf)
+- Copyright 2015 The Black Han Sans Project Authors (https://github.com/zesstype/Black-Han-Sans)
+- 원본: https://github.com/google/fonts/tree/main/ofl/blackhansans
+- 변경: 사이트 제목에 쓰는 글자만 포함한 부분 글꼴입니다.
+- 라이선스: SIL Open Font License 1.1 (LICENSES/BlackHanSans-OFL.txt)
