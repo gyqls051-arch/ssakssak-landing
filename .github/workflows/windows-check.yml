@@ -1,0 +1,80 @@
+name: Windows check
+
+on:
+  push:
+    branches:
+      - 'check/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_VERSION: 1.63.0
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+jobs:
+  tests:
+    name: Test suite on Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run tests
+        run: npm test
+
+  features:
+    name: ${{ matrix.site }} ${{ matrix.groups }} ${{ matrix.channel }}
+    runs-on: windows-latest
+    timeout-minutes: 25
+    continue-on-error: ${{ matrix.site == 'published' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [fixed, published]
+        channel: [chrome]
+        groups: ['calc,media', 'pdf,image', 'hwp,smart', 'pages']
+        include:
+          - { site: fixed, channel: msedge, groups: 'calc,pdf' }
+          - { site: published, channel: chrome, groups: live }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: matrix.site == 'published'
+        with:
+          persist-credentials: false
+          ref: ea197b0eb6090d38a660b7283a1890fbf9512e97
+          path: published
+      - name: Sample HWP documents
+        if: contains(matrix.groups, 'hwp')
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: gyqls051-arch/ssgkimchi-hangeul-viewer
+          ref: 4611778fb4601ae76f3c6ff43946161db55e1a87
+          sparse-checkout: tests/fixtures
+          path: samples
+      - name: Sample portrait
+        if: contains(matrix.groups, 'smart')
+        shell: bash
+        # a public-domain test photo that ships inside the scikit-image wheel; nothing is installed
+        run: |
+          python -m pip download --no-deps --only-binary=:all: --python-version 3.12 -d "$RUNNER_TEMP/wheel" scikit-image==0.25.2
+          python -I -c "import zipfile,sys,glob; z=zipfile.ZipFile(glob.glob(sys.argv[1]+'/*.whl')[0]); open(sys.argv[2],'wb').write(z.read('skimage/data/astronaut.png'))" "$RUNNER_TEMP/wheel" "$RUNNER_TEMP/person.png"
+      - name: Install Playwright outside the repository
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null
+          npm install --ignore-scripts --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+      - name: Use the tools
+        shell: bash
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          node tests/windows/features.js --root "${{ matrix.site == 'published' && 'published' || '.' }}" --label "${{ matrix.site }}" --channel "${{ matrix.channel }}" --groups "${{ matrix.groups }}" --hwp samples/tests/fixtures --person "$RUNNER_TEMP/person.png"
