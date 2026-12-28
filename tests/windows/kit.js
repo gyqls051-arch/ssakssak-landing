@@ -77,6 +77,7 @@ async function start({ root, label, channel }) {
       await page.goto(site.base + '/' + file, { waitUntil: 'load' });
       await page.evaluate(() => localStorage.clear());
       await page.reload({ waitUntil: 'load' });
+      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); // 밀리는 동안 누르면 단추를 빗나간다
       return page;
     },
     text: (page, sel) => page.locator(sel).innerText(),
