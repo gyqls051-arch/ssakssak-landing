@@ -378,7 +378,7 @@ function fail(title,cause,next){
 function wifiParse(s){
   if(!/^WIFI:/i.test(s))return null;
   var o={},body=s.slice(5),k=body.match(/(?:\\.|[^;])+/g)||[];
-  k.forEach(function(p){var i=p.indexOf(':');if(i>0)o[p.slice(0,i).toUpperCase()]=p.slice(i+1).replace(/\\([\;,":])/g,'$1');});
+  k.forEach(function(p){var i=p.indexOf(':');if(i>0)o[p.slice(0,i).toUpperCase()]=p.slice(i+1).replace(/\\([\\;,":])/g,'$1');});
   return o.S?o:null;
 }
 function decode(img){
