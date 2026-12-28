@@ -426,11 +426,18 @@ function clampBox(){
   B.w=Math.max(Math.min(20,dispW),Math.min(B.w,dispW));B.h=Math.max(Math.min(20,dispH),Math.min(B.h,dispH));
   B.x=Math.max(0,Math.min(B.x,dispW-B.w));B.y=Math.max(0,Math.min(B.y,dispH-B.h));
 }
+/* 상자를 원본 화소로 옮긴 자리와 크기. 화면 크기로 줄였다 되돌리는 반올림에 비율이 1화소 어긋나지 않게 맞춘다 */
+function cutArea(){
+  var fx=rw/dispW,fy=rh/dispH,x=Math.min(rw-1,Math.round(B.x*fx)),y=Math.min(rh-1,Math.round(B.y*fy));
+  var w=Math.max(1,Math.min(rw-x,Math.round(B.w*fx))),h=Math.max(1,Math.min(rh-y,Math.round(B.h*fy)));
+  if(ratio){var rq=Math.max(1,Math.round(h*ratio));if(rq<=rw-x)w=rq;else h=Math.max(1,Math.min(rh-y,Math.round(w/ratio)));}
+  return {x:x,y:y,w:w,h:h};
+}
 function applyBox(){
   clampBox();
   box.style.left=B.x+'px';box.style.top=B.y+'px';box.style.width=B.w+'px';box.style.height=B.h+'px';
-  var fx=rw/dispW,fy=rh/dispH,w=Math.max(1,Math.round(B.w*fx)),h=Math.max(1,Math.round(B.h*fy));
-  sizeOut.textContent='잘라낸 크기 '+w+' × '+h+' 화소';
+  var a=cutArea();
+  sizeOut.textContent='잘라낸 크기 '+a.w+' × '+a.h+' 화소';
 }
 function fullBox(){
   /* 선택한 비율로 사진 안에서 가장 크게, 가운데에 */
@@ -512,12 +519,10 @@ saveBtn.addEventListener('click',async function(){
   saving=true;saveBtn.disabled=true;K.hideErr(errBox);setSt('저장하는 중…');
   var cv=null;
   try{
-    var fx=rw/dispW,fy=rh/dispH,cx=Math.min(rw-1,Math.round(B.x*fx)),cy=Math.min(rh-1,Math.round(B.y*fy));
-    var cw=Math.max(1,Math.min(rw-cx,Math.round(B.w*fx))),ch=Math.max(1,Math.min(rh-cy,Math.round(B.h*fy)));
-    var fit=K.fitSize(cw,ch),type=outType();
+    var a=cutArea(),fit=K.fitSize(a.w,a.h),type=outType();
     cv=K.newCanvas(fit.w,fit.h);var x=cv.getContext('2d');
     if(type==='image/jpeg')K.paintBg(x,fit.w,fit.h,'#fff');
-    x.scale(fit.k,fit.k);paint(x,rw,rh,cx,cy);
+    x.scale(fit.k,fit.k);paint(x,rw,rh,a.x,a.y);
     var blob=await K.toBlob(cv,type,Number(qSel.value));
     K.save(blob,K.baseName(file.name)+'_자름.'+K.extOf(type));
     setSt('저장했어요 — '+fit.w+' × '+fit.h+' 화소 · '+K.fmtBytes(blob.size)+(fit.k<1?' (너무 커서 줄여 저장)':''),'ready');
