@@ -80,6 +80,41 @@ async function pdf(k) {
     assert.match(await k.text(p, '#errToimg'), /글자가 빠져요/);
     return '글자가 빠지는 문서는 저장하지 않고 까닭을 알려 줌';
   });
+  await k.check('PDF: 예전 한글 문서는 줄이기에서도 막음', async (open) => {
+    const p = await open('pdf.html'); await tab(p, 'compress');
+    await p.locator('#inComp').setInputFiles(k.fixture('old-font.pdf', '오래된 문서.pdf'));
+    let saved = null; p.on('download', (d) => { saved = d.suggestedFilename(); });
+    await p.locator('#btnComp').click(); await k.until(p, '#stComp', /완료|실패|저장하지/);
+    await p.waitForTimeout(500); p.problems.length = 0;
+    assert.equal(saved, null); assert.match(await k.text(p, '#errComp'), /글자가 빠져요/);
+    return '저장하지 않고 까닭을 알려 줌';
+  });
+  // 그림은 위 3/4, 글자는 그 아래 흰 자리에 있다. 글자가 보이는 문서만 아래에 검은 점이 있어야 한다
+  for (const [file, name, letters] of [['scan-hidden-text.pdf', '스캔 문서', false], ['own-glyphs.pdf', '글꼴 넣은 문서', true]]) {
+    await k.check('PDF: 문자표가 없어도 보이는 것이 다 그려지는 ' + name, async (open) => {
+      const quads = [[0.1, 0.1], [0.9, 0.1], [0.1, 0.65], [0.9, 0.65]];
+      const below = Array.from({ length: 1000 }, (_, i) => [0.1 + 0.3 * (i % 50) / 50, 0.78 + 0.2 * Math.floor(i / 50) / 20]);
+      const look = (px, where) => {
+        colours({ px }, QUADS);
+        const dark = px.slice(4).filter((x) => x[0] < 128).length;
+        assert.ok(letters ? dark > 40 : dark === 0, `${where}: 글자 자리의 검은 점 ${dark}`);
+        return dark;
+      };
+      const p = await open('pdf.html'), input = k.fixture(file, name + '.pdf'); await tab(p, 'toimg');
+      const run = async (btn, st, errBox) => {
+        const got = p.waitForEvent('download', { timeout: 20000 }).catch(() => null);
+        await p.locator(btn).click(); await k.until(p, st, /완료|실패|저장하지/);
+        assert.match(await k.text(p, st), /완료/, await k.text(p, errBox));
+        const d = await got; assert.ok(d, '받은 파일이 없음');
+        return fs.readFileSync(await d.path());
+      };
+      await p.locator('#inToimg').setInputFiles(input); await p.locator('input[name=tiFmt][value=jpg]').check();
+      const image = await k.image(await run('#btnToimg', '#stToimg', '#errToimg'), JPG, [...quads, ...below]), one = look(image.px, '이미지');
+      await tab(p, 'compress'); await p.locator('#inComp').setInputFiles(input);
+      const [page] = await k.pdf(await run('#btnComp', '#stComp', '#errComp'), [...quads, ...below]), two = look(page.px, '줄인 PDF');
+      return `이미지와 줄인 PDF 모두 저장됨, 그림 색 맞음, 글자 점 ${one}·${two}/1000`;
+    });
+  }
   await k.check('이미지 → PDF', async (open) => {
     const png = await k.paint(300, 200, drawQuads), p = await open('pdf.html'); await tab(p, 'imgpdf');
     await p.locator('#inImg').setInputFiles([k.put('그림.png', png), k.put('사각.jpg', await k.paint(400, 300, drawQuads, JPG))]);
