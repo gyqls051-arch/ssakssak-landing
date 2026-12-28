@@ -89,3 +89,34 @@ test('끌어 놓은 파일을 브라우저가 대신 열지 않게 막는다', (
     assert.ok(event.prevented, name);
   }
 });
+
+test('QR: UTF-8 이 아닌 한글도 읽고, 글자가 아니면 못 읽었다고 알린다', () => {
+  const jsQR = require('../js/vendor/jsQR.js');
+  const qrcode = require('../js/vendor/qrcode.min.js');
+  // 바이트를 그대로 담은 QR 을 그려 실제 jsQR 로 읽은 결과를 페이지에 넘긴다
+  function scan(bytes) {
+    qrcode.stringToBytes = () => bytes;
+    const qr = qrcode(0, 'M');
+    qr.addData('x');
+    qr.make();
+    const count = qr.getModuleCount(), side = (count + 8) * 5, px = new Uint8ClampedArray(side * side * 4).fill(255);
+    for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) {
+      const r = Math.floor(y / 5) - 4, c = Math.floor(x / 5) - 4;
+      if (r >= 0 && c >= 0 && r < count && c < count && qr.isDark(r, c)) px.fill(0, (y * side + x) * 4, (y * side + x) * 4 + 3);
+    }
+    const code = jsQR(px, side, side);
+    assert.ok(code);
+    let image;
+    const page = open('qr-scan.html', { jsQR: () => code, Image: function () { image = this; this.width = this.height = 200; } });
+    page.el('fi').files = [{ name: 'qr.png', type: 'image/png' }];
+    page.el('fi').fire('change');
+    image.onload();
+    return page;
+  }
+  const korean = [0xb1, 0xe8, 0xc4, 0xa1, 0x20, 0x31]; // EUC-KR '김치 1'
+  assert.equal(scan(korean).el('qrTxt').value, '김치 1');
+  assert.equal(scan([...Buffer.from('김치 2')]).el('qrTxt').value, '김치 2');
+  const binary = scan([0xff, 0xff, 0x80, 0x01]);
+  assert.equal(binary.el('qrRes').hidden, true);
+  assert.match(binary.el('qrErr').textContent, /글자로 바꾸지 못했어요/);
+});
