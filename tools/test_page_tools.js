@@ -36,6 +36,8 @@ class El {
   }
 }
 
+class PageURL extends URL { static createObjectURL() { return 'blob:x'; } static revokeObjectURL() {} }
+
 // 페이지의 마지막 본문 스크립트를 돌린다. extra 는 부품과 브라우저 기능의 대역이다.
 function open(page, extra = {}) {
   const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
@@ -53,7 +55,7 @@ function open(page, extra = {}) {
   const window = Object.assign(new El('window'), extra);
   vm.runInNewContext(scripts[scripts.length - 1][1], {
     document, window, console, Blob, TextDecoder, TextEncoder, crypto: globalThis.crypto, navigator: {},
-    URL: { createObjectURL: () => 'blob:x', revokeObjectURL() {} },
+    URL: PageURL, location: { href: 'http://localhost/' },
     localStorage: { getItem: () => null, setItem() {} }, confirm: () => true,
     MutationObserver: class { observe() {} }, setTimeout: (fn) => timers.push(fn), clearTimeout() {}, ...extra,
   });
@@ -79,4 +81,11 @@ test('사다리: 그리는 중에 새로 만들거나 비워도 앞 결과를 �
   page.el('ldReset').fire('click');
   page.runTimers();
   assert.equal(page.el('ldList').children.length, 0);
+});
+
+test('끌어 놓은 파일을 브라우저가 대신 열지 않게 막는다', () => {
+  for (const name of ['heic.html', 'video-gif.html', 'exif.html', 'ocr.html', 'qr-scan.html', 'image-tools.html']) {
+    const event = open(name).el('drop').fire('drop', { dataTransfer: { files: [] } });
+    assert.ok(event.prevented, name);
+  }
 });

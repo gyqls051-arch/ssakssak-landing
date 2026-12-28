@@ -392,7 +392,7 @@ drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.p
 fi.addEventListener('change',function(){load(fi.files[0]);fi.value='';});
 ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){drop.classList.remove('over');});});
-drop.addEventListener('drop',function(e){load(e.dataTransfer.files[0]);});
+drop.addEventListener('drop',function(e){e.preventDefault();load(e.dataTransfer.files[0]);});
 function seek(t,myJob){
   abortPendingSeek();
   return new Promise(function(res,rej){

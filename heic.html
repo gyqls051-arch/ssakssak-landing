@@ -488,7 +488,7 @@ drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.p
 fi.addEventListener('change',function(){addFiles(fi.files);fi.value='';});
 ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){drop.classList.remove('over');});});
-drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files);});
+drop.addEventListener('drop',function(e){e.preventDefault();addFiles(e.dataTransfer.files);});
 window.addEventListener('pagehide',function(e){if(e.persisted)return;revokeAll();});
 })();
 </script>
