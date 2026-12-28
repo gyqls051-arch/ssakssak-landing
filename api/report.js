@@ -13,7 +13,7 @@ const { maskSensitiveText, normalizePlainText, normalizeSingleLine, textLength }
 const {
   createDefaultStore,
   hasUsableStorageConfig,
-  reportPathnameForTime,
+  reportAppSlot,
   reportReceiptId,
   utcHourParts,
 } = require('./_lib/report-store');
@@ -253,26 +253,45 @@ function isSlotTakenError(error) {
   return /already exists|precondition failed/i.test(String(error.message || ''));
 }
 
-function storagePrefix(storage, env) {
-  return (storage && storage.prefix) || env.REPORT_BLOB_PREFIX || 'reports/';
-}
-
-async function saveReportInHourlySlot(storage, record, now, env) {
-  const slot = reportPathnameForTime(storagePrefix(storage, env), now);
+// 그날 저장된 이름만 세어 앱별 시간·하루 상한과 전체 하루 상한을 지킨다.
+// 자리 이름은 덮어쓸 수 없으므로 동시에 와도 앱별 시간당 상한은 넘지 않는다.
+async function saveReportInFreeSlot(storage, record, now) {
+  const prefix = storage.prefix || 'reports/';
+  const day = utcHourParts(now).day;
   try {
-    await storage.putReport(record, slot.pathname);
-  } catch (error) {
-    if (isSlotTakenError(error)) return 'full';
+    const names = (await storage.listReports(day)).map((item) => item.pathname);
+    const ofApp = names.filter((name) => {
+      const match = name.match(/\/\d{2}-([a-z0-9-]+)-\d+\.json$/);
+      return match && match[1] === record.app;
+    });
+    if (names.length >= LIMITS.dailyReports || ofApp.length >= LIMITS.appDailyReports) return 'daily_full';
+
+    for (let n = 1; n <= LIMITS.appHourlyReports; n++) {
+      const slot = reportAppSlot(prefix, now, record.app, n);
+      if (names.includes(slot.pathname)) continue;
+      try {
+        record.id = slot.id;
+        await storage.putReport(record, slot.pathname);
+        return 'stored';
+      } catch (error) {
+        if (!isSlotTakenError(error)) throw error;
+      }
+    }
+  } catch (_e) {
     throw new HttpError(502, 'storage_unavailable', '신고를 저장하지 못했습니다.');
   }
-
-  return 'stored';
+  return 'hourly_full';
 }
 
 function secondsUntilNextHour(now) {
   const hourMs = 60 * 60 * 1000;
   const next = (Math.floor(now.getTime() / hourMs) + 1) * hourMs;
   return Math.max(1, Math.ceil((next - now.getTime()) / 1000));
+}
+
+function secondsUntilNextDay(now) {
+  const dayMs = 24 * 60 * 60 * 1000;
+  return Math.max(1, Math.ceil(((Math.floor(now.getTime() / dayMs) + 1) * dayMs - now.getTime()) / 1000));
 }
 
 function getDefaultStorage(env = process.env) {
@@ -311,10 +330,11 @@ async function handleReport(req, res, deps = {}) {
     const body = await readJsonBody(req, BODY_LIMIT);
     const record = validatePayload(body, now);
     const storage = deps.storage || getDefaultStorage(env);
-    const result = await saveReportInHourlySlot(storage, record, now, env);
+    const result = await saveReportInFreeSlot(storage, record, now);
 
-    if (result === 'full') {
-      sendJson(res, 429, { ok: false, error: 'hourly_full' }, { 'retry-after': String(secondsUntilNextHour(now)) });
+    if (result !== 'stored') {
+      const wait = result === 'daily_full' ? secondsUntilNextDay(now) : secondsUntilNextHour(now);
+      sendJson(res, 429, { ok: false, error: result }, { 'retry-after': String(wait) });
       return;
     }
     sendJson(res, 201, { ok: true, id: record.id });
@@ -346,7 +366,7 @@ module.exports._test = {
   readJsonBody,
   reportRuntimeReady,
   resetForTests,
-  saveReportInHourlySlot,
+  saveReportInFreeSlot,
   secondsUntilNextHour,
   tooManyRequests,
   validatePayload,
