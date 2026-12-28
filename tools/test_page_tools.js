@@ -127,6 +127,14 @@ const JPEG = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKE
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAAAAACWpiEsAAAAEElEQVR4nGM8wQABTAw4GQAcDADQ5bJf7gAAAABJRU5ErkJggg==', 'base64'); // 8×4
 const fileOf = (name, bytes) => ({ name, size: bytes.length, arrayBuffer: async () => new Uint8Array(bytes).buffer });
 
+// EXIF 회전 값을 넣은 JPEG
+function turned(value, little) {
+  const n16 = (n) => (little ? [n, 0] : [0, n]), n32 = (n) => (little ? [n, 0, 0, 0] : [0, 0, 0, n]);
+  const tiff = [...Buffer.from(little ? 'II' : 'MM'), ...n16(42), ...n32(8), ...n16(1), ...[little ? 0x12 : 1, little ? 1 : 0x12], ...n16(3), ...n32(1), ...n16(value), 0, 0, ...n32(0)];
+  const body = [...Buffer.from('Exif\0\0'), ...tiff];
+  return Buffer.concat([JPEG.subarray(0, 2), Buffer.from([0xff, 0xe1, 0, body.length + 2, ...body]), JPEG.subarray(2)]);
+}
+
 // pdf.html 에서 파일을 넣고 단추를 누른 뒤 저장된 파일과 오류 글을 돌려준다
 async function runPdf(tab, files, extra = {}) {
   const saved = [];
@@ -139,6 +147,27 @@ async function runPdf(tab, files, extra = {}) {
   for (let i = 0; i < 2000 && !/완료|실패|저장하지/.test(page.el('st' + tab).textContent); i++) await new Promise((r) => setImmediate(r));
   return { saved: await Promise.all(saved.map((b) => b.arrayBuffer())), error: page.el('err' + tab).textContent, status: page.el('st' + tab).textContent };
 }
+
+test('이미지→PDF: 휴대폰 사진의 회전 값대로 바로 세운다', async () => {
+  const { PDFDocument, decodePDFRawStream } = require('../vendor/pdf-lib.min.js');
+  // 저장된 그림의 왼쪽 위·오른쪽 위 모서리가 보여야 할 자리 (T 위, B 아래, L 왼쪽, R 오른쪽)
+  const corners = { 1: 'TL TR', 2: 'TR TL', 3: 'BR BL', 4: 'BL BR', 5: 'TL BL', 6: 'TR BR', 7: 'BR TR', 8: 'BL TL' };
+  for (const [value, want] of Object.entries(corners)) {
+    const { saved, error } = await runPdf('Img', [fileOf('a.jpg', turned(+value, value % 2 === 0))]);
+    assert.equal(error, '');
+    const page = (await PDFDocument.load(saved[0])).getPages()[0], { width, height } = page.getSize();
+    assert.deepEqual([width, height], value > 4 ? [4, 8] : [8, 4], 'EXIF ' + value);
+    const stream = page.node.Contents(), part = stream.asArray ? page.node.context.lookup(stream.asArray().at(-1)) : stream;
+    const ops = Buffer.from(decodePDFRawStream(part).decode()).toString();
+    let m = [1, 0, 0, 1, 0, 0];
+    for (const [, nums] of ops.matchAll(/((?:-?[\d.e-]+ ){6})cm/g)) {
+      const [a, b, c, d, e, f] = nums.trim().split(' ').map(Number), [A, B, C, D, E, F] = m;
+      m = [a * A + b * C, a * B + b * D, c * A + d * C, c * B + d * D, e * A + f * C + E, e * B + f * D + F];
+    }
+    const at = (x, y) => (Math.round(x * m[1] + y * m[3] + m[5]) === height ? 'T' : 'B') + (Math.round(x * m[0] + y * m[2] + m[4]) === width ? 'R' : 'L');
+    assert.equal(at(0, 1) + ' ' + at(1, 1), want, 'EXIF ' + value);
+  }
+});
 
 test('이미지→PDF: 확장자가 바뀐 사진도 넣고, 못 읽는 파일은 이름을 알린다', async () => {
   const ok = await runPdf('Img', [fileOf('a.jpg', PNG), fileOf('b.png', JPEG)]);
