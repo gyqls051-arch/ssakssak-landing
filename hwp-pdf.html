@@ -451,7 +451,8 @@ function setFile(f){
 function getEngine(){
   if(enginePromise)return enginePromise;
   setStatus("변환 엔진 로드 중… (최초 한 번, 약 6MB)","busy");
-  enginePromise=RhwpToPdf({module_or_path:"vendor/rhwp/rhwptopdf.umd_bg.wasm"}).then(function(){engine=window.RhwpToPdf;setStatus("엔진 준비 완료","ready");return engine;});
+  enginePromise=RhwpToPdf({module_or_path:"vendor/rhwp/rhwptopdf.umd_bg.wasm"}).then(function(){engine=window.RhwpToPdf;setStatus("엔진 준비 완료","ready");return engine;})
+    .catch(function(e){enginePromise=null;throw e;}); /* 실패를 기억하지 않아야 다음 변환 때 다시 불러온다 */
   return enginePromise;
 }
 

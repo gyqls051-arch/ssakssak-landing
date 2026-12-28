@@ -45,6 +45,9 @@ const LIMITS = Object.freeze({
   elapsedMaxMs: 2 * 60 * 60 * 1000,
   retentionDays: 175,
   hourlySlots: 24,
+  appHourlyReports: 3,
+  appDailyReports: 20,
+  dailyReports: 100,
   rateSecretMinLength: 32,
 });
 

@@ -575,6 +575,43 @@ function openPdf(buf,name){
     return doc;
   },function(){throw isLocked(buf)?lockedPdf(name):brokenPdf(name);});
 }
+/* PDF.js 로 연다. 글꼴이 미리 정해진 문자표(KSCms-UHC-H 같은 CMap)를 쓰는 예전 한글 PDF 는 문자표 자료가 없어
+   글자가 말없이 빠진 채 그려진다. 문자표를 찾은 적이 있으면 그린 쪽을 살펴 그런 결과는 저장하지 않는다 */
+function readPdf(data,name){
+  var asked=false;
+  function NoMaps(){}
+  NoMaps.prototype.fetch=function(q){asked=true;return Promise.reject(new Error('no CMap '+q.name));};
+  return pdfjsLib.getDocument({isEvalSupported:false,data:data,useWorkerFetch:false,CMapReaderFactory:NoMaps}).promise.then(function(pdf){
+    pdf.checkText=function(page){
+      return asked?lostMap(page).then(function(lost){if(lost)throw pdfErr("'"+name+"'의 글꼴을 여기서는 그리지 못해 글자가 빠져요(문자표 "+lost+"). 그래서 저장하지 않았어요. 크롬 같은 프로그램에서 파일을 연 뒤, 인쇄 메뉴에서 'PDF로 저장'을 골라 만든 사본을 넣어 주세요.");}):Promise.resolve();
+    };
+    return pdf;
+  });
+}
+/* 보이는 글자가 문자표가 없어 열지 못한 글꼴을 쓰면 그 문자표 이름을, 아니면 '' 을 준다.
+   스캔 문서에 숨겨 둔 글자(그리기 방식 3·7)는 원래 안 보이고, 문자표 없이도 열린 글꼴은 제대로 그려진다 */
+function lostMap(page){
+  return page.getOperatorList().then(function(list){
+    var O=pdfjsLib.OPS,now={mode:0,lost:''},stack=[];
+    function setFont(id){
+      var f=page.commonObjs.has(id)&&page.commonObjs.get(id),m=typeof f==='string'&&/no CMap (\S+)/.exec(f); /* 못 연 글꼴 자리에는 까닭 글이 들어 있다 */
+      now.lost=m?m[1]:'';
+    }
+    for(var i=0;i<list.fnArray.length;i++){
+      var a=list.argsArray[i];
+      switch(list.fnArray[i]){
+        case O.save:case O.paintFormXObjectBegin:case O.beginGroup:stack.push({mode:now.mode,lost:now.lost});break;
+        case O.restore:case O.paintFormXObjectEnd:case O.endGroup:now=stack.pop()||now;break;
+        case O.beginAnnotation:now={mode:0,lost:''};stack=[];break;
+        case O.setFont:setFont(a[0]);break;
+        case O.setGState:a[0].forEach(function(g){if(g[0]==='Font')setFont(g[1][0]);});break;
+        case O.setTextRenderingMode:now.mode=a[0];break;
+        case O.showText:if(now.lost&&now.mode!==3&&now.mode!==7)return now.lost;
+      }
+    }
+    return '';
+  });
+}
 function wireDrop(dropId,inputId,onFiles){
   var tab=inputId.slice(2);
   var d=document.getElementById(dropId),inp=document.getElementById(inputId);
@@ -800,7 +837,7 @@ document.getElementById('btnComp').addEventListener('click',function(){
   var srcBytes,out,i=0,total=0;
   file.arrayBuffer().then(function(b){
     srcBytes=b;
-    return pdfjsLib.getDocument({isEvalSupported:false,data:b.slice(0)}).promise;
+    return readPdf(b.slice(0),file.name);
   }).then(function(pdf){
     total=pdf.numPages;
     st('dotComp','stComp','0/'+total+' 페이지 처리 중…','busy');
@@ -814,7 +851,7 @@ document.getElementById('btnComp').addEventListener('click',function(){
         /* 강도는 그림 해상도만 바꾼다. 종이 크기는 원본 쪽(배율 1, 단위 pt) 그대로다 */
         var vp=page.getViewport({scale:scale}),paper=page.getViewport({scale:1});
         var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
-        return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){
+        return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){return pdf.checkText(page);}).then(function(){
           return new Promise(function(res){cv.toBlob(res,'image/jpeg',q);});
         }).then(function(blob){return blob.arrayBuffer();}).then(function(buf){
           return out.embedJpg(buf).then(function(img){
@@ -841,6 +878,36 @@ document.getElementById('btnComp').addEventListener('click',function(){
 });
 
 /* ═══ 4) 이미지→PDF ═══ */
+/* 형식은 이름이 아니라 내용으로 가린다. 확장자만 바꾼 사진이 흔하다 */
+function imageKind(b){return b[0]===0xFF&&b[1]===0xD8?'jpg':b[0]===0x89&&b[1]===0x50&&b[2]===0x4E&&b[3]===0x47?'png':'';}
+/* JPEG 의 EXIF 회전 값(1~8). pdf-lib 은 이 값을 보지 않아서 휴대폰 사진이 눕는다 */
+function jpegOrient(b){
+  var v=new DataView(b.buffer,b.byteOffset,b.byteLength),i=2;
+  try{
+    while(v.getUint8(i)===0xFF){
+      var m=v.getUint8(i+1),len=v.getUint16(i+2);
+      if(m===0xDA||m===0xD9)break;
+      if(m===0xE1&&v.getUint32(i+4)===0x45786966){
+        var t=i+10,le=v.getUint16(t)===0x4949,d=t+v.getUint32(t+4,le),n=v.getUint16(d,le);
+        for(var k=0;k<n;k++)if(v.getUint16(d+2+k*12,le)===0x0112){var o=v.getUint16(d+10+k*12,le);return o>=1&&o<=8?o:1;}
+      }
+      i+=2+len;
+    }
+  }catch(e){}
+  return 1;
+}
+/* 회전 값대로 바로 세워 그릴 쪽 크기와 그림 자리 */
+function uprightBox(w,h,o){
+  var a={x:0,y:0,width:w,height:h,rotate:PL.degrees(0)},W=o>4?h:w,H=o>4?w:h;
+  if(o===2){a.x=w;a.width=-w;}
+  else if(o===3){a.x=w;a.y=h;a.rotate=PL.degrees(180);}
+  else if(o===4){a.y=h;a.height=-h;}
+  else if(o===5){a.x=W;a.y=H;a.height=-h;a.rotate=PL.degrees(-90);}
+  else if(o===6){a.y=H;a.rotate=PL.degrees(-90);}
+  else if(o===7){a.height=-h;a.rotate=PL.degrees(90);}
+  else if(o===8){a.x=W;a.rotate=PL.degrees(90);}
+  return {page:[W,H],draw:a};
+}
 var imgFiles=[];
 function renderImg(){
   var ul=document.getElementById('imgList');ul.innerHTML='';
@@ -868,11 +935,14 @@ document.getElementById('btnImg').addEventListener('click',function(){
     var chain=Promise.resolve();
     imgFiles.forEach(function(f){
       chain=chain.then(function(){return f.arrayBuffer();}).then(function(buf){
-        var isPng=/\.png$/i.test(f.name);
-        return (isPng?doc.embedPng(buf):doc.embedJpg(buf)).then(function(img){
-          var page=doc.addPage([img.width,img.height]);
-          page.drawImage(img,{x:0,y:0,width:img.width,height:img.height});
-        });
+        var b=new Uint8Array(buf),kind=imageKind(b);
+        return Promise.resolve().then(function(){
+          if(!kind)throw new Error('not jpg or png');
+          return kind==='png'?doc.embedPng(buf):doc.embedJpg(buf);
+        }).then(function(img){
+          var box=uprightBox(img.width,img.height,kind==='jpg'?jpegOrient(b):1);
+          doc.addPage(box.page).drawImage(img,box.draw);
+        },function(){throw pdfErr("'"+f.name+"'을(를) 읽지 못했어요. JPG·PNG 가 아니거나 손상된 파일이에요. 목록에서 빼거나 JPG 로 다시 저장해 넣어 주세요.");});
       });
     });
     return chain.then(function(){return doc.save();});
@@ -906,7 +976,7 @@ document.getElementById('btnToimg').addEventListener('click',function(){
   var pdfDoc,list,done=0,files=[];
   var bytesSum=0;
   function finish(){wrap.style.display='none';btn.disabled=busy.Toimg=false;cancel.hidden=true;if(pdfDoc&&pdfDoc.destroy){try{pdfDoc.destroy();}catch(e){}}pdfDoc=null;}
-  file.arrayBuffer().then(function(b){return pdfjsLib.getDocument({isEvalSupported:false,data:b}).promise;}).then(function(pdf){
+  file.arrayBuffer().then(function(b){return readPdf(b,file.name);}).then(function(pdf){
     pdfDoc=pdf;var rng=document.getElementById('tiRange').value.trim();
     if(rng){try{parseRanges(rng,pdf.numPages);}catch(re){re._pdfMsg=true;throw re;}}
     list=rng?parseRanges(rng,pdf.numPages).sort(function(a,b){return a-b;}):Array.from({length:pdf.numPages},function(_,i){return i;});
@@ -919,7 +989,7 @@ document.getElementById('btnToimg').addEventListener('click',function(){
         if(m>8000){s=s*8000/m;vp=page.getViewport({scale:s});}  /* 브라우저가 못 그리는 크기는 줄인다 */
         var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
         var c=cv.getContext('2d');if(mime==='image/jpeg'){c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);}
-        return page.render({canvasContext:c,viewport:vp}).promise.then(function(){
+        return page.render({canvasContext:c,viewport:vp}).promise.then(function(){return pdf.checkText(page);}).then(function(){
           return new Promise(function(res,rej){cv.toBlob(function(bl){cv.width=cv.height=0;bl?res(bl):rej(new Error('이미지를 만들지 못했어요(메모리 부족일 수 있어요)'));},mime,0.9);});
         });
       }).then(function(bl){

@@ -1,6 +1,6 @@
 // 문제 신고 저장소 경계. api/report.js 는 저장 방법을 몰라도 되게
 // 메모리 저장소(로컬 시험)와 Vercel Blob 비공개 저장소(실제)를 같은 모양으로 둔다.
-const { LIMITS } = require('./report-config');
+const { LIMITS, isValidApp } = require('./report-config');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -44,12 +44,25 @@ function reportPathnameForTime(prefix, date) {
   };
 }
 
+// 앱마다 한 시간에 몇 자리씩 둔다: 날짜/시-앱-번호.json
+function reportAppSlot(prefix, date, app, slot) {
+  if (!isValidApp(app)) throw new Error('bad report app');
+  if (!Number.isInteger(slot) || slot < 1 || slot > LIMITS.appHourlyReports) throw new Error('bad report slot');
+  const parts = utcHourParts(date);
+  const tail = '-' + app + '-' + slot;
+  return {
+    id: reportReceiptId(parts.day, parts.hour) + tail,
+    pathname: normalizePrefix(prefix) + parts.day + '/' + pad2(parts.hour) + tail + '.json',
+  };
+}
+
+// 예전 이름(날짜/시.json)도 읽는다.
 function receiptIdFromPathname(pathname) {
-  const match = String(pathname || '').match(/(?:^|\/)(\d{4}-\d{2}-\d{2})\/(\d{2})\.json$/);
+  const match = String(pathname || '').match(/(?:^|\/)(\d{4}-\d{2}-\d{2})\/(\d{2})(?:-([a-z0-9-]+)-(\d+))?\.json$/);
   if (!match) return '';
   const hour = Number(match[2]);
   if (!Number.isInteger(hour) || hour < 0 || hour >= LIMITS.hourlySlots) return '';
-  return reportReceiptId(match[1], hour);
+  return reportReceiptId(match[1], hour) + (match[3] ? '-' + match[3] + '-' + match[4] : '');
 }
 
 function clone(value) {
@@ -98,9 +111,11 @@ class MemoryReportStore {
     return { pathname: safe };
   }
 
-  async listReports() {
+  // day('YYYY-MM-DD')를 주면 그날 것만 돌려준다.
+  async listReports(day = '') {
     await this._maybeFail();
-    return Array.from(this.records.values()).map((item) => ({
+    const from = this.prefix + (day ? day + '/' : '');
+    return Array.from(this.records.values()).filter((item) => item.pathname.startsWith(from)).map((item) => ({
       pathname: item.pathname,
       uploadedAt: new Date(item.uploadedAt),
     }));
@@ -185,14 +200,14 @@ class VercelBlobReportStore {
     return { pathname: safe };
   }
 
-  async listReports() {
+  async listReports(day = '') {
     const { list } = await this._blob();
     const out = [];
     let cursor;
     let hasMore = true;
     do {
       const page = await list({
-        prefix: this.prefix,
+        prefix: this.prefix + (day ? day + '/' : ''),
         limit: 1000,
         ...(cursor ? { cursor } : {}),
         ...this._credentials(),
@@ -263,6 +278,7 @@ module.exports = {
   hasUsableStorageConfig,
   normalizePrefix,
   receiptIdFromPathname,
+  reportAppSlot,
   reportPathnameForTime,
   reportReceiptId,
   reportSlotPathname,
