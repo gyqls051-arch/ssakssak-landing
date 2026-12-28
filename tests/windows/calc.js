@@ -77,9 +77,13 @@ module.exports = async (k) => {
     for (const s of ['36세', '37세', '말띠', '36년 7개월 11일', '140일 남음']) assert.ok(a.includes(s), s + ' 없음: ' + a);
     await set(p, { agBirth: '1990-01-10' });
     assert.ok((await k.text(p, '#agOut')).includes('뱀띠'), '설날 전 출생의 띠');
-    await set(p, { agBirth: '1997-02-07' });
-    assert.ok((await k.text(p, '#agOut')).includes('쥐띠'), '1997-02-07 은 한국 설날(2월 8일) 전이라 쥐띠');
     return '만 36·세는 37세, 말띠, 생일까지 140일, 설날 전 출생 띠 맞음';
+  });
+  await k.check('나이 계산: 한국 설날이 중국보다 하루 늦은 해의 띠', async (open) => {
+    const p = await open('age-calc.html');
+    await set(p, { agBirth: '1997-02-07' });
+    const t = await k.text(p, '#agOut'); assert.ok(t.includes('쥐띠'), '1997-02-07 은 한국 설날(2월 8일) 전이라 쥐띠: ' + (/..띠|.띠/.exec(t) || [''])[0]);
+    return '1997-02-07 출생 = 쥐띠';
   });
   await k.check('디데이', async (open) => {
     const p = await open('dday.html');

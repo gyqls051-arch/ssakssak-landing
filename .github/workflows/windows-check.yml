@@ -38,7 +38,7 @@ jobs:
       matrix:
         site: [fixed, published]
         channel: [chrome]
-        groups: ['calc,media', 'pdf,image', 'hwp,smart', 'pages']
+        groups: ['calc,media,more', 'pdf,image', 'hwp,smart', 'pages']
         include:
           - { site: fixed, channel: msedge, groups: 'calc,pdf' }
           - { site: published, channel: chrome, groups: live }

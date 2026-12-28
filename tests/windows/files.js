@@ -313,6 +313,13 @@ async function media(k) {
     const p = await open('qr-scan.html'), got = await scan(p, k.put('예전 한글.png', await qr({ bytes: [0xC7, 0xD1, 0xB1, 0xDB, 0x20, 0x51, 0x52] })));
     assert.equal(got, '한글 QR'); return got;
   });
+  const frames = (data) => k.lab.evaluate(async (b64) => {
+    const d = new ImageDecoder({ data: Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), type: 'image/gif' }); await d.tracks.ready; await d.completed;
+    const n = d.tracks.selectedTrack.frameCount, px = [], ms = [];
+    for (let i = 0; i < n; i += 1) { const { image } = await d.decode({ frameIndex: i }); const cv = new OffscreenCanvas(image.displayWidth, image.displayHeight), c = cv.getContext('2d'); c.drawImage(image, 0, 0); px.push([...c.getImageData(cv.width / 2, cv.height / 2, 1, 1).data]); ms.push(image.duration / 1000); if (!i) px.size = [cv.width, cv.height]; image.close(); }
+    return { n, px, ms, size: px.size };
+  }, data.toString('base64'));
+  const tone = (c) => (c[0] > 180 && c[1] > 180 ? 'Y' : c[0] > 180 ? 'R' : c[1] > 180 ? 'G' : c[2] > 180 ? 'B' : '?');
   await k.check('영상 → GIF', async (open) => {
     const p = await open('video-gif.html');
     await p.locator('#fi').setInputFiles(k.fixture('film.mp4', '짧은 영상.mp4')); await k.until(p, '#st', /준비 완료/);
@@ -320,21 +327,18 @@ async function media(k) {
     await p.locator('#gStart').fill('0.5'); await p.locator('#gLen').fill('3'); await p.locator('#gW').selectOption('480'); await p.locator('#gF').selectOption('10');
     await p.locator('#gGo').click(); await k.until(p, '#st', /완성|실패/, 120000);
     const out = await k.save(p, () => p.locator('#gvOut a').click());
-    const g = await k.lab.evaluate(async (b64) => {
-      const d = new ImageDecoder({ data: Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), type: 'image/gif' }); await d.tracks.ready; await d.completed;
-      const n = d.tracks.selectedTrack.frameCount, px = [], ms = [];
-      for (let i = 0; i < n; i += 1) { const { image } = await d.decode({ frameIndex: i }); const cv = new OffscreenCanvas(image.displayWidth, image.displayHeight), c = cv.getContext('2d'); c.drawImage(image, 0, 0); px.push([...c.getImageData(cv.width / 2, cv.height / 2, 1, 1).data]); ms.push(image.duration / 1000); if (!i) px.size = [cv.width, cv.height]; image.close(); }
-      return { n, px, ms, size: px.size };
-    }, out.data.toString('base64'));
+    const g = await frames(out.data);
     assert.deepEqual(g.size, [480, 270]); assert.equal(g.n, 30); assert.ok(g.ms.every((m) => m === 100), '장 간격 ' + g.ms.join());
-    const name = (c) => (c[0] > 180 && c[1] > 180 ? 'Y' : c[0] > 180 ? 'R' : c[1] > 180 ? 'G' : c[2] > 180 ? 'B' : '?');
-    assert.equal(g.px.map(name).join(''), 'R'.repeat(5) + 'G'.repeat(10) + 'B'.repeat(10) + 'Y'.repeat(5));
+    assert.equal(g.px.map(tone).join(''), 'R'.repeat(5) + 'G'.repeat(10) + 'B'.repeat(10) + 'Y'.repeat(5));
     return `480×270, 30장, 100ms 간격(3초), 색 순서 맞음, ${out.data.length}바이트`;
   });
   await k.check('영상 → GIF: 길이가 적히지 않은 WebM', async (open) => {
     const p = await open('video-gif.html');
     await p.locator('#fi').setInputFiles(k.fixture('film-no-length.webm', '녹화 영상.webm')); await k.until(p, '#st', /준비 완료|없/);
-    const t = await k.text(p, '#st'); assert.match(t, /준비 완료/, t); return t;
+    const t = await k.text(p, '#st'); assert.match(t, /640×360, 4\.0초/, t);
+    await p.locator('#gStart').fill('1'); await p.locator('#gLen').fill('2'); await p.locator('#gF').selectOption('10'); await p.locator('#gGo').click(); await k.until(p, '#st', /완성|실패/, 120000);
+    const g = await frames((await k.save(p, () => p.locator('#gvOut a').click())).data);
+    assert.equal(g.px.map(tone).join(''), 'G'.repeat(10) + 'B'.repeat(10)); return t.split(' — ')[0] + ', 20장 색 순서 맞음';
   });
   await k.check('유튜브 썸네일', async (open) => {
     const p = await open('thumbnail.html'), notes = [];
@@ -347,9 +351,10 @@ async function media(k) {
   for (const [file, src, name] of [['heic.html', 'phone.heic', '끌어온 사진.heic'], ['video-gif.html', 'film.mp4', '끌어온 영상.mp4']]) {
     await k.check('끌어놓기로 넣기: ' + file, async (open) => {
       const p = await open(file), r = await p.locator('#drop').boundingBox(), cdp = await k.context.newCDPSession(p), at = { x: r.x + r.width / 2, y: r.y + r.height / 2, data: { items: [], files: [k.fixture(src, name)], dragOperationsMask: 1 } };
+      const opened = []; k.context.on('page', (x) => opened.push(x));
       for (const type of ['dragEnter', 'dragOver', 'drop']) await cdp.send('Input.dispatchDragEvent', { type, ...at });
       await p.waitForTimeout(2500);
-      assert.ok(p.url().endsWith(file), '브라우저가 파일을 대신 엶: ' + p.url()); assert.equal(k.context.pages().filter((x) => x.url().startsWith('file:')).length, 0, '새 탭에 파일이 열림');
+      assert.ok(p.url().endsWith(file), '브라우저가 파일을 대신 엶: ' + p.url()); for (const x of opened) await x.close().catch(() => {}); assert.equal(opened.length, 0, '브라우저가 새 탭에 파일을 따로 엶');
       await k.until(p, '#st', /완료/); return await k.text(p, '#st');
     });
   }

@@ -11,7 +11,7 @@ const arg = (name, or) => { const i = process.argv.indexOf('--' + name); return 
   const label = arg('label', 'fixed'), channel = arg('channel', 'chrome'), files = require('./files.js'), pages = require('./pages.js');
   const k = await start({ root: path.resolve(arg('root', path.join(__dirname, '..', '..'))), label, channel });
   console.log(`${label} · ${channel} ${k.browser.version()} · ${process.platform}`);
-  const groups = { calc: require('./calc.js'), pdf: files.pdf, hwp: (x) => files.hwp(x, arg('hwp')), image: files.image, smart: (x) => files.smart(x, arg('person')), media: files.media, pages: pages.pages, live: pages.live };
+  const groups = { calc: require('./calc.js'), pdf: files.pdf, hwp: (x) => files.hwp(x, arg('hwp')), image: files.image, smart: (x) => files.smart(x, arg('person')), media: files.media, more: require('./more.js'), pages: pages.pages, live: pages.live };
   try { for (const g of arg('groups', 'calc').split(',')) await groups[g](k); } finally { await k.stop(); }
   const bad = k.results.filter((r) => !r.ok);
   console.log(`\n${label} ${channel}: ${k.results.length - bad.length}/${k.results.length} 통과`);
