@@ -219,3 +219,20 @@ test('PDF 압축·이미지 저장: 글자가 빠질 PDF 는 완료라고 하지
     assert.equal((await runPdf(tab, [fileOf('a.pdf', koreanPdf(''))], { pdfjsLib, picked })).error, '', tab);
   }
 });
+
+test('영상 → GIF: 길이가 적히지 않은 녹화 WebM 도 길이를 알아내 연다', () => {
+  const pick = (found) => {
+    const page = open('video-gif.html');
+    const vid = Object.assign(page.el('vid'), { load() {}, getAttribute: () => 'blob:x', duration: Infinity, videoWidth: 640, videoHeight: 360, currentTime: 0 });
+    page.el('fi').files = [{ name: '녹화.webm', type: 'video/webm' }];
+    page.el('fi').fire('change');
+    vid.fire('loadedmetadata');
+    if (vid.currentTime > 0) { vid.duration = found; vid.fire('seeked'); vid.fire('seeked'); }
+    return { vid, status: page.el('st').textContent, off: page.el('gGo').disabled };
+  };
+  const good = pick(4);
+  assert.match(good.status, /준비 완료 \(640×360, 4\.0초\)/);
+  assert.equal(good.vid.currentTime, 0); // 미리보기는 처음 장면에서 시작한다
+  assert.equal(good.off, false);
+  assert.match(pick(Infinity).status, /재생할 수 없는 영상/);
+});

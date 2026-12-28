@@ -340,7 +340,7 @@
 var drop=document.getElementById('drop'),fi=document.getElementById('fi'),vid=document.getElementById('vid'),
     grid=document.getElementById('gvGrid'),go=document.getElementById('gGo'),cancelBtn=document.getElementById('gCancel'),
     bar=document.getElementById('bar'),out=document.getElementById('gvOut'),st=document.getElementById('st'),dot=document.getElementById('dot');
-var url=null,outUrl=null,busy=false,mediaReady=false,jobSeq=0,activeJobId=0,currentGif=null,cancelSeek=null;
+var url=null,outUrl=null,busy=false,mediaReady=false,jobSeq=0,activeJobId=0,currentGif=null,cancelSeek=null,measuring=false;
 function setSt(msg,cls){st.textContent=msg;dot.className='dot'+(cls?' '+cls:'');}
 function clearOut(){if(outUrl){URL.revokeObjectURL(outUrl);outUrl=null;}out.textContent='';}
 function abortPendingSeek(){
@@ -353,14 +353,24 @@ function resetBusy(forJobId){
 function load(file){
   if(!file||file.type.indexOf('video/')!==0){setSt('영상 파일을 넣어주세요','warn');return;}
   if(busy){cancelWork(true);}
-  mediaReady=false;go.disabled=true;
+  mediaReady=measuring=false;go.disabled=true;
   if(url)URL.revokeObjectURL(url);
   url=URL.createObjectURL(file);vid.src=url;vid.load();
   grid.style.display='';clearOut();bar.style.width='0';
   setSt('영상 정보를 불러오는 중…');
 }
+/* 브라우저로 녹화한 WebM 은 길이가 적혀 있지 않아 Infinity 로 나온다. 끝으로 한 번 옮기면 길이가 나온다 */
 vid.addEventListener('loadedmetadata',function(){
   if(!vid.getAttribute('src'))return;
+  if(vid.duration===Infinity&&vid.videoWidth){measuring=true;vid.currentTime=1e9;return;}
+  checkMedia();
+});
+vid.addEventListener('seeked',function(){
+  if(!measuring)return;
+  if(vid.currentTime>0&&isFinite(vid.duration)){vid.currentTime=0;return;}
+  measuring=false;checkMedia();
+});
+function checkMedia(){
   if(!isFinite(vid.duration)||vid.duration<=0||!vid.videoWidth||!vid.videoHeight){
     mediaReady=false;go.disabled=true;
     setSt('재생할 수 없는 영상입니다 — 브라우저가 지원하는 MP4(H.264)·WebM 파일을 다시 선택해 주세요','warn');
@@ -369,7 +379,7 @@ vid.addEventListener('loadedmetadata',function(){
   mediaReady=true;
   if(!busy)go.disabled=false;
   setSt('준비 완료 ('+vid.videoWidth+'×'+vid.videoHeight+', '+vid.duration.toFixed(1)+'초) — 구간을 고르고 변환을 눌러주세요','ready');
-});
+}
 vid.addEventListener('error',function(){
   if(!vid.getAttribute('src'))return;
   if(busy)cancelWork(true);
