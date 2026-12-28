@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { Readable } = require('node:stream');
-const { handleReport } = require('../api/report.js');
+const { handleReport, _test } = require('../api/report.js');
 const { MemoryReportStore, receiptIdFromPathname } = require('../api/_lib/report-store.js');
 
 const env = { REPORT_ENABLED: '1', REPORT_RATE_SECRET: 'x'.repeat(32) };
@@ -50,4 +50,13 @@ test('앱별 하루 상한과 전체 하루 상한', async () => {
 
 test('예전 이름의 접수 번호도 읽는다', () => {
   assert.equal(receiptIdFromPathname('reports/2026-12-28/05.json'), '2026-12-28-05');
+});
+
+test('짧은 시간 제한은 첫 신고 한 시간 뒤에도 풀리지 않는다', () => {
+  const { tooManyRequests, resetForTests } = _test;
+  resetForTests();
+  const allowed = [0, 58, 58, 58, 58, 58, 61, 61, 61].filter((minute) => !tooManyRequests('k', new Date(Date.UTC(2026, 11, 28, 5, minute))));
+  assert.deepEqual(allowed, [0, 58, 58, 58, 58, 58]);
+  assert.equal(tooManyRequests('k', new Date(Date.UTC(2026, 11, 28, 6, 9))), false);
+  resetForTests();
 });

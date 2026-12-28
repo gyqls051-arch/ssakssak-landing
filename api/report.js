@@ -242,6 +242,7 @@ function tooManyRequests(key, now) {
   const inWindow = bucket.hits.filter((t) => at - t < RATE_WINDOW_MS).length;
   if (inWindow >= RATE_WINDOW_COUNT || bucket.hits.length >= RATE_HOUR_COUNT) return true;
   bucket.hits.push(at);
+  bucket.expiresAt = at + RATE_MEMORY_MS;
   state.set(key, bucket);
   return false;
 }
