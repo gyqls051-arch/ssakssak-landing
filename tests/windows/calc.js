@@ -61,6 +61,7 @@ module.exports = async (k) => {
       assert.ok(text.includes(want.sum.toLocaleString() + '원'), `${type} 총 이자 ${want.sum} 없음: ${text}`);
       if (type === 'equal-pmt') assert.ok(text.includes(want.pay.toLocaleString() + '원'));
       if (!(await p.locator('#lnTblWrap').evaluate((e) => e.open))) await p.locator('#lnTblWrap summary').click();
+      await p.waitForFunction(() => document.querySelectorAll('#lnTbody tr').length > 0);
       const rows = await p.locator('#lnTbody tr').evaluateAll((t) => t.map((r) => [...r.cells].map((c) => Number(c.textContent.replace(/[^\d]/g, '')))));
       assert.equal(rows.length, 360);
       assert.equal(rows.reduce((a, r) => a + r[1], 0), 1e8);

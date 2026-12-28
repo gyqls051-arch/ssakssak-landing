@@ -16,7 +16,7 @@ module.exports = async (k) => {
   await k.check('사주', async (open) => {
     const p = await open('saju.html');
     await p.locator('#sj-date').fill('1990-05-17'); await p.locator('#sj-go').click();
-    const t = await k.text(p, '#sj-pillars'); // 1990년은 경오년, 5월 6일부터 신사월, 율리우스일로 센 일주는 임오
+    await p.locator('.sj-detail summary').click(); const t = await k.text(p, '#sj-pillars'); // 1990년은 경오년, 5월 6일부터 신사월, 율리우스일로 센 일주는 임오
     for (const g of ['庚午', '辛巳', '壬午']) assert.ok(t.replace(/\s/g, '').includes(g), g + ' 없음: ' + t);
     return '1990-05-17 = 경오년 신사월 임오일';
   });
@@ -36,7 +36,7 @@ module.exports = async (k) => {
     assert.equal(n, 15); return '16강 15경기 → ' + await p.locator('.wc-winner').innerText();
   });
   await k.check('키보드·마우스 테스트', async (open) => {
-    const p = await open('input-test.html'); await p.locator('#kbd').focus(); await p.keyboard.press('a');
+    const p = await open('input-test.html'); await p.locator('#kbd').focus(); await p.keyboard.press('a'); await p.waitForTimeout(500);
     assert.equal(await k.text(p, '#kCode'), 'KeyA'); await p.locator('#mz').scrollIntoViewIfNeeded(); await p.locator('#mzInfo').dblclick(); await p.locator('#mzInfo').click({ button: 'right' }); await p.mouse.wheel(0, 100); await p.waitForTimeout(300);
     assert.deepEqual(await Promise.all(['cL', 'cR', 'cD'].map((i) => k.text(p, '#' + i))), ['2', '1', '1']); assert.notEqual(await k.text(p, '#cW'), '0'); return 'A 키, 좌 2·우 1·더블 1·휠 확인';
   });
