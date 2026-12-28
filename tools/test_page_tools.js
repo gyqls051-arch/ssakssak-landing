@@ -236,3 +236,31 @@ test('영상 → GIF: 길이가 적히지 않은 녹화 WebM 도 길이를 알�
   assert.equal(good.off, false);
   assert.match(pick(Infinity).status, /재생할 수 없는 영상/);
 });
+
+test('사진 자르기: 고른 비율이 저장한 사진에서도 정확하다', async () => {
+  const flush = () => new Promise((done) => setTimeout(done, 5));
+  const pen = { save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage() {} };
+  for (const [w, h] of [[1200, 800], [4032, 3024], [1000, 1777], [641, 480]]) {
+    let saved, give;
+    const els = {};
+    const $ = (id) => els[id] || (els[id] = Object.assign(new El(), { getContext: () => pen, parentNode: { clientWidth: 760 } }));
+    const ImgKit = {
+      $, setStatus() {}, hideErr() {}, paintBg() {}, freeCanvas() {}, fmtBytes: String, baseName: String, extOf: () => 'png', encodeMsg: (e) => { throw e; },
+      intake: (o) => { give = (f) => o.onFiles([f], 0, []); }, decode: async () => ({ width: w, height: h }), fitSize: (a, b) => ({ w: a, h: b, k: 1 }),
+      newCanvas: (a, b) => ({ width: a, height: b, getContext: () => pen }), toBlob: async (cv) => ({ size: 1, cv }), save: (blob) => { saved = [blob.cv.width, blob.cv.height]; },
+    };
+    open('img-crop.html', { ImgKit, innerHeight: 900, document: Object.assign(new El(), { getElementById: $, querySelectorAll: () => [] }) });
+    $('cFmt').value = 'keep';
+    give({ name: 'a.png', type: 'image/png' });
+    await flush();
+    for (const ratio of ['1:1', '4:5', '16:9']) {
+      $('cRatio').value = ratio;
+      $('cRatio').fire('change');
+      $('cSave').fire('click');
+      await flush();
+      const [a, b] = ratio.split(':').map(Number);
+      assert.ok(Math.min(Math.abs(saved[0] - saved[1] * a / b), Math.abs(saved[1] - saved[0] * b / a)) <= 0.5, `${w}x${h} ${ratio}: ${saved}`);
+      assert.match($('cSize').textContent, new RegExp(`${saved[0]} × ${saved[1]} 화소`));
+    }
+  }
+});
