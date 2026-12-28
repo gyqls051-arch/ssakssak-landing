@@ -4,7 +4,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/test_salary.js tools/test_lunar.js tools/test_report_limits.js"
+    "test": "node --test tools/test_salary.js tools/test_lunar.js tools/test_report_limits.js tools/test_page_tools.js"
   },
   "dependencies": {
     "@vercel/blob": "2.9.0"

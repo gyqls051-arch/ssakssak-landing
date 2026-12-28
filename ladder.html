@@ -501,8 +501,10 @@ function draw(){
   stage.appendChild(box);state.svg=s;state.lay=lay;state.H=H;
   state.shown=[];
 }
+/* own: 이 줄을 그리기 시작한 사다리. 그리는 동안 사다리를 새로 만들거나 비우면 앞 결과를 새 판에 적지 않는다 */
 function reveal(p,focus){
   if(!state||state.shown[p])return;
+  var own=state;
   state.shown[p]=true;state.busy++;
   var lay=state.lay,tr=SsakLadder.trace(state.lad.rows,p);
   function X(i){return lay.colW*i+lay.colW/2;}
@@ -520,6 +522,7 @@ function reveal(p,focus){
   path.style.strokeDashoffset=0;
   state.btns[p].classList.add('on');
   setTimeout(function(){
+    if(state!==own)return;
     var out=state.outs[tr.end];out.textContent=state.results[tr.end];out.classList.add('on');out.style.borderColor=COLORS[p%COLORS.length];
     var li=el('li',null,'');var a=el('b',null,state.names[p]);li.appendChild(a);li.appendChild(document.createTextNode(' → '+state.results[tr.end]));
     list.appendChild(li);
@@ -531,10 +534,10 @@ function reveal(p,focus){
 $('ldStart').addEventListener('click',start);
 $('ldAll').addEventListener('click',function(){
   if(!state)return;
-  var i=0;
+  var i=0,own=state;
   for(var p=0;p<state.n;p++){
     if(state.shown[p])continue;
-    (function(p,d){setTimeout(function(){reveal(p,false);},reduce?0:d);})(p,i*(reduce?0:260));i++;
+    (function(p,d){setTimeout(function(){if(state===own)reveal(p,false);},reduce?0:d);})(p,i*(reduce?0:260));i++;
   }
 });
 $('ldCopy').addEventListener('click',function(){
