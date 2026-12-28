@@ -343,6 +343,8 @@ var din=document.getElementById('svIn'),dout=document.getElementById('svOut'),
     net=document.getElementById('svNet'),rows=document.getElementById('svRows'),
     alPay=document.getElementById('alPay'),alDays=document.getElementById('alDays'),alRows=document.getElementById('alRows');
 function won(n){return Math.round(n).toLocaleString('ko-KR');}
+/* 1일 임금은 만원 단위로 반올림하면 계산식이 결과와 어긋나 보여서 원 단위까지 적는다 */
+function won2(n){return n.toLocaleString('ko-KR',{maximumFractionDigits:4});}
 function subtractMonthsClamped(date,months){
   var totalMonths=date.getFullYear()*12+date.getMonth()-months;
   var targetYear=Math.floor(totalMonths/12);
@@ -382,8 +384,8 @@ function calc(){
   var r='';
   r+='<div class="sl-row sv-row"><span>재직일수</span><b>'+days.toLocaleString()+'일 (약 '+(days/365).toFixed(1)+'년)</b></div>';
   r+='<div class="sv-row"><span>3개월 임금총액</span><b>'+won(total3)+'만</b></div>';
-  r+='<div class="sv-row"><span>1일 평균임금</span><b>'+won(avg)+'만</b></div>';
-  r+='<div class="sv-row"><span>계산식</span><b>'+won(avg)+'×30×'+days+'/365</b></div>';
+  r+='<div class="sv-row"><span>1일 평균임금</span><b>'+won2(avg)+'만</b></div>';
+  r+='<div class="sv-row"><span>계산식</span><b>'+won2(avg)+'만 × 30일 × '+days.toLocaleString()+'/365</b></div>';
   rows.innerHTML=r;
 }
 function alCalc(){
