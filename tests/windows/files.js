@@ -187,13 +187,17 @@ async function image(k) {
     await p.locator('[data-tf=l]').click(); await p.locator('[data-tf=h]').click(); await p.locator('#cRatio').selectOption('1:1');
     const sq = await k.save(p, () => p.locator('#cSave').click()), s = await k.image(sq.data, PNG, CORNERS);
     assert.equal(sq.name, '여행 사진_자름.png'); assert.deepEqual([s.w, s.h], [800, 800]); colours(s, [QUADS[1], QUADS[0], QUADS[3], QUADS[2]]);
-    await p.locator('#cRatio').selectOption('free');
+    return '회전 800×1200, 좌우 뒤집고 1:1 800×800, 네 귀퉁이 색 맞음';
+  });
+  await k.check('사진 자르기: 모서리를 끌어 자르기', async (open) => {
+    const p = await open('img-crop.html');
+    await p.locator('#fi').setInputFiles(q); await k.until(p, '#st', /드래그해서/);
     await p.locator('#cbox').scrollIntoViewIfNeeded(); await p.waitForTimeout(900); // 부드럽게 밀리는 화면이 멈출 때까지
     const box = await p.locator('#cbox').boundingBox(), grip = await p.locator('#cbox [data-h=se]').boundingBox();
     await p.mouse.move(grip.x + 5, grip.y + 5); await p.mouse.down(); // 손잡이는 사진 안쪽 절반만 보인다 await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.mouse.up();
     const cut = await k.image((await k.save(p, () => p.locator('#cSave').click())).data, PNG, [[0.5, 0.5]]);
-    assert.ok(Math.abs(cut.w - 600) <= 6 && Math.abs(cut.h - 400) <= 6, `끌어 자른 크기 ${cut.w}×${cut.h}`); colours(cut, [QUADS[1]]);
-    return `회전 800×1200, 좌우 뒤집고 1:1 800×800, 끌어서 ${cut.w}×${cut.h}`;
+    assert.ok(Math.abs(cut.w - 600) <= 6 && Math.abs(cut.h - 400) <= 6, `끌어 자른 크기 ${cut.w}×${cut.h}`); colours(cut, [QUADS[0]]);
+    assert.ok((await k.text(p, '#cSize')).includes(`${cut.w} × ${cut.h}`)); return `1200×800 을 끌어서 ${cut.w}×${cut.h}, 화면에 적힌 크기와 같음`;
   });
   await k.check('사진 합치기', async (open) => {
     const p = await open('img-merge.html'), small = k.put('작은 사진.png', await k.paint(400, 300, drawQuads));
