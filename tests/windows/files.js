@@ -167,7 +167,7 @@ async function image(k) {
     return notes.join(', ') + ', ZIP 2장';
   });
   await k.check('이미지 용량 맞추기', async (open) => {
-    const p = await open('img-size.html'), notes = [];
+    const p = await open('img-size.html'), notes = []; p.on('dialog', (d) => d.accept());
     for (const [kb, type] of [['500', JPG], ['100', JPG], ['200', 'image/webp']]) {
       if (await p.locator('#szClear').isVisible()) await p.locator('#szClear').click();
       await p.locator('#fi').setInputFiles(ph); await ready(p);
@@ -211,6 +211,7 @@ async function image(k) {
     const p = await open('img-mosaic.html'), src = await k.image(photo, JPG, [[0.5, 0.5]]), notes = [];
     const grid = (x, y) => Array.from({ length: 64 }, (_, i) => [x + (i % 8) / 2400, y + (i >> 3) / 1800]);
     const rough = (px) => px.reduce((s, c, i) => s + (i ? Math.abs(c[0] - px[i - 1][0]) : 0), 0);
+    p.on('dialog', (d) => d.accept()); // 가린 곳을 버리고 새 사진을 열지 묻는 창
     const before = await k.image(photo, JPG, [...grid(0.5, 0.5), ...grid(0.1, 0.1)]);
     for (const mode of ['pixel', 'blur', 'black']) {
       await p.locator('#fi').setInputFiles(ph); await k.until(p, '#st', /드래그해서/);
