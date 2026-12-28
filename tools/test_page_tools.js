@@ -4,7 +4,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -22,6 +21,7 @@ class El {
   append(...c) { this.children.push(...c); }
   remove() {}
   focus() {}
+  click() { this.fire('click'); }
   setAttribute(k, v) { this[k] = v; }
   removeAttribute(k) { delete this[k]; }
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
@@ -53,12 +53,14 @@ function open(page, extra = {}) {
   });
   const timers = [];
   const window = Object.assign(new El('window'), extra);
-  vm.runInNewContext(scripts[scripts.length - 1][1], {
+  const scope = {
     document, window, console, Blob, TextDecoder, TextEncoder, crypto: globalThis.crypto, navigator: {},
     URL: PageURL, location: { href: 'http://localhost/' },
     localStorage: { getItem: () => null, setItem() {} }, confirm: () => true,
     MutationObserver: class { observe() {} }, setTimeout: (fn) => timers.push(fn), clearTimeout() {}, ...extra,
-  });
+  };
+  // pdf-lib 이 배열을 instanceof 로 보므로 따로 된 vm 이 아니라 같은 자리에서 돌린다
+  new Function(...Object.keys(scope), scripts[scripts.length - 1][1])(...Object.values(scope));
   return { el, picked, timers, runTimers() { timers.splice(0).forEach((fn) => fn()); } };
 }
 
@@ -119,4 +121,32 @@ test('QR: UTF-8 이 아닌 한글도 읽고, 글자가 아니면 못 읽었다�
   const binary = scan([0xff, 0xff, 0x80, 0x01]);
   assert.equal(binary.el('qrRes').hidden, true);
   assert.match(binary.el('qrErr').textContent, /글자로 바꾸지 못했어요/);
+});
+
+const JPEG = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/wAALCAAEAAgBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/ANWv/9k=', 'base64'); // 8×4
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAAAAACWpiEsAAAAEElEQVR4nGM8wQABTAw4GQAcDADQ5bJf7gAAAABJRU5ErkJggg==', 'base64'); // 8×4
+const fileOf = (name, bytes) => ({ name, size: bytes.length, arrayBuffer: async () => new Uint8Array(bytes).buffer });
+
+// pdf.html 에서 파일을 넣고 단추를 누른 뒤 저장된 파일과 오류 글을 돌려준다
+async function runPdf(tab, files, extra = {}) {
+  const saved = [];
+  class SaveURL extends URL { static createObjectURL(blob) { saved.push(blob); return 'blob:x'; } static revokeObjectURL() {} }
+  const page = open('pdf.html', { PDFLib: require('../vendor/pdf-lib.min.js'), URL: SaveURL, ...extra });
+  Object.assign(page.picked, extra.picked);
+  page.el('in' + tab).files = files;
+  page.el('in' + tab).fire('change');
+  page.el('btn' + tab).fire('click');
+  for (let i = 0; i < 2000 && !/완료|실패|저장하지/.test(page.el('st' + tab).textContent); i++) await new Promise((r) => setImmediate(r));
+  return { saved: await Promise.all(saved.map((b) => b.arrayBuffer())), error: page.el('err' + tab).textContent, status: page.el('st' + tab).textContent };
+}
+
+test('이미지→PDF: 확장자가 바뀐 사진도 넣고, 못 읽는 파일은 이름을 알린다', async () => {
+  const ok = await runPdf('Img', [fileOf('a.jpg', PNG), fileOf('b.png', JPEG)]);
+  assert.equal(ok.error, '');
+  assert.equal(ok.saved.length, 1);
+  for (const bytes of [Buffer.alloc(0), Buffer.from('RIFF....WEBP'), JPEG.subarray(0, 40), PNG.subarray(0, 30)]) {
+    const bad = await runPdf('Img', [fileOf('good.jpg', JPEG), fileOf('bad.png', bytes)]);
+    assert.match(bad.error, /'bad\.png'/);
+    assert.equal(bad.saved.length, 0);
+  }
 });
