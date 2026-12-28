@@ -194,7 +194,8 @@ async function image(k) {
     await p.locator('#fi').setInputFiles(q); await k.until(p, '#st', /드래그해서/);
     await p.locator('#cbox').scrollIntoViewIfNeeded(); await p.waitForTimeout(900); // 부드럽게 밀리는 화면이 멈출 때까지
     const box = await p.locator('#cbox').boundingBox(), grip = await p.locator('#cbox [data-h=se]').boundingBox();
-    await p.mouse.move(grip.x + 5, grip.y + 5); await p.mouse.down(); // 손잡이는 사진 안쪽 절반만 보인다 await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.mouse.up();
+    await p.mouse.move(grip.x + 5, grip.y + 5); await p.mouse.down(); // 손잡이는 사진 안쪽 절반만 보인다
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.mouse.up();
     const cut = await k.image((await k.save(p, () => p.locator('#cSave').click())).data, PNG, [[0.5, 0.5]]);
     assert.ok(Math.abs(cut.w - 600) <= 6 && Math.abs(cut.h - 400) <= 6, `끌어 자른 크기 ${cut.w}×${cut.h}`); colours(cut, [QUADS[0]]);
     assert.ok((await k.text(p, '#cSize')).includes(`${cut.w} × ${cut.h}`)); return `1200×800 을 끌어서 ${cut.w}×${cut.h}, 화면에 적힌 크기와 같음`;
