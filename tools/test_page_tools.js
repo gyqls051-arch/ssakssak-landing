@@ -181,15 +181,16 @@ test('이미지→PDF: 확장자가 바뀐 사진도 넣고, 못 읽는 파일�
   }
 });
 
-// 한글 글자 하나를 encoding 문자표로 적은 한 쪽짜리 PDF
-function koreanPdf(encoding) {
-  const text = 'BT /F1 24 Tf 40 100 Td <b1e8> Tj ET';
+// 한글 글자 하나를 encoding 문자표로 적은 한 쪽짜리 PDF. mode 는 글자 앞에 둘 명령, toUnicode 는 글꼴의 ToUnicode 내용이다
+function koreanPdf(encoding, { mode = '', ordering = 'Korea1', toUnicode = '' } = {}) {
+  const text = `BT ${mode} /F1 24 Tf 40 100 Td <b1e8> Tj ET`;
   const objects = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
-    encoding ? `<< /Type /Font /Subtype /Type0 /BaseFont /Dotum /Encoding /${encoding} /DescendantFonts [6 0 R] >>` : '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    encoding ? `<< /Type /Font /Subtype /Type0 /BaseFont /Dotum /Encoding /${encoding} /DescendantFonts [6 0 R] ${toUnicode && '/ToUnicode 8 0 R'} >>` : '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
     `<< /Length ${text.length} >>\nstream\n${text}\nendstream`,
-    '<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Dotum /CIDSystemInfo << /Registry (Adobe) /Ordering (Korea1) /Supplement 1 >> /DW 1000 /FontDescriptor 7 0 R >>',
-    '<< /Type /FontDescriptor /FontName /Dotum /Flags 4 /FontBBox [0 -200 1000 900] /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 >>'];
+    `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Dotum /CIDSystemInfo << /Registry (Adobe) /Ordering (${ordering}) /Supplement 1 >> /DW 1000 /FontDescriptor 7 0 R >>`,
+    '<< /Type /FontDescriptor /FontName /Dotum /Flags 4 /FontBBox [0 -200 1000 900] /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 >>',
+    `<< /Length ${toUnicode.length} >>\nstream\n${toUnicode}\nendstream`];
   let pdf = '%PDF-1.4\n';
   const offsets = objects.map((body, i) => { const at = pdf.length; pdf += `${i + 1} 0 obj\n${body}\nendobj\n`; return at; });
   const xref = pdf.length;
@@ -204,18 +205,31 @@ test('PDF 압축·이미지 저장: 글자가 빠질 PDF 는 완료라고 하지
   try { real = require('../vendor/pdf.min.js'); } finally { console.log = warn; }
   real.GlobalWorkerOptions.workerSrc = path.join(ROOT, 'vendor', 'pdf.worker.min.js');
   // 노드에는 그림판이 없어 그리는 대신 그릴 내용만 읽는다. 글꼴은 이때 똑같이 준비된다
-  const pdfjsLib = { GlobalWorkerOptions: {}, getDocument: (options) => ({ promise: real.getDocument({ ...options, verbosity: 0 }).promise.then((pdf) => {
+  const pdfjsLib = { GlobalWorkerOptions: {}, OPS: real.OPS, getDocument: (options) => ({ promise: real.getDocument({ ...options, verbosity: 0 }).promise.then((pdf) => {
     const getPage = pdf.getPage.bind(pdf);
     pdf.getPage = (n) => getPage(n).then((page) => { page.render = () => ({ promise: page.getOperatorList() }); return page; });
     return pdf;
   }) }) };
   const picked = { 'input[name=cLevel]:checked': 'mid', 'input[name=tiFmt]:checked': 'jpg', 'input[name=tiScale]:checked': '1' };
+  const run = (tab, name, bytes) => runPdf(tab, [fileOf(name, bytes)], { pdfjsLib, picked });
+  // 글꼴은 그대로 그려지고 ToUnicode 만 없는 문자표를 부르는 PDF
+  const ownMap = koreanPdf('Identity-H', { ordering: 'Identity', toUnicode: 'begincmap\n/Adobe-Korea1-UCS2 usecmap\n1 begincodespacerange\n<0000> <ffff>\nendcodespacerange\nendcmap' });
   for (const tab of ['Comp', 'Toimg']) {
-    for (const encoding of ['KSCms-UHC-H', 'UniKS-UCS2-H']) {
-      const bad = await runPdf(tab, [fileOf('옛문서.pdf', koreanPdf(encoding))], { pdfjsLib, picked });
-      assert.equal(bad.saved.length, 0, tab);
-      assert.match(bad.error, new RegExp("'옛문서\\.pdf'.*" + encoding));
+    for (const encoding of ['KSCms-UHC-H', 'UniKS-UCS2-H', 'Identity-H']) {
+      const map = encoding === 'Identity-H' ? 'Adobe-Korea1-UCS2' : encoding;
+      for (const mode of ['', 'q 3 Tr Q', '3 Tr 2 Tr']) {
+        const bad = await run(tab, '옛문서.pdf', koreanPdf(encoding, { mode }));
+        assert.equal(bad.saved.length, 0, tab);
+        assert.match(bad.error, new RegExp("'옛문서\\.pdf'.*" + map));
+      }
+      // 스캔 그림 위에 숨겨 둔 글자(OCR)는 빠져도 보이는 것이 그대로다
+      const scan = await run(tab, '스캔.pdf', koreanPdf(encoding, { mode: '3 Tr' }));
+      assert.equal(scan.error, '', tab + ' ' + encoding);
+      assert.match(scan.status, /완료|원본을 그대로/);
     }
+    const drawn = await run(tab, 'a.pdf', ownMap);
+    assert.equal(drawn.error, '', tab);
+    assert.match(drawn.status, /완료|원본을 그대로/);
     assert.equal((await runPdf(tab, [fileOf('a.pdf', koreanPdf(''))], { pdfjsLib, picked })).error, '', tab);
   }
 });
