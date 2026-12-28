@@ -188,8 +188,9 @@ async function image(k) {
     const sq = await k.save(p, () => p.locator('#cSave').click()), s = await k.image(sq.data, PNG, CORNERS);
     assert.equal(sq.name, '여행 사진_자름.png'); assert.deepEqual([s.w, s.h], [800, 800]); colours(s, [QUADS[1], QUADS[0], QUADS[3], QUADS[2]]);
     await p.locator('#cRatio').selectOption('free');
-    const box = await p.locator('#cbox').boundingBox();
-    await p.mouse.move(box.x + box.width - 1, box.y + box.height - 1); await p.mouse.down(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.mouse.up();
+    await p.locator('#cbox').scrollIntoViewIfNeeded();
+    const box = await p.locator('#cbox').boundingBox(), grip = await p.locator('#cbox [data-h=se]').boundingBox();
+    await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2); await p.mouse.down(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.mouse.up();
     const cut = await k.image((await k.save(p, () => p.locator('#cSave').click())).data, PNG, [[0.5, 0.5]]);
     assert.ok(Math.abs(cut.w - 600) <= 6 && Math.abs(cut.h - 400) <= 6, `끌어 자른 크기 ${cut.w}×${cut.h}`); colours(cut, [QUADS[1]]);
     return `회전 800×1200, 좌우 뒤집고 1:1 800×800, 끌어서 ${cut.w}×${cut.h}`;
@@ -224,7 +225,13 @@ async function image(k) {
       assert.ok(outside.every((c, i) => near(c, before.px[64 + i], 3)), mode + ' 바깥이 바뀜');
       notes.push(`${mode} ${rough(before.px.slice(0, 64))}→${rough(inside)}`);
     }
-    return '안쪽 무늬 ' + notes.join(', ') + ', 바깥은 그대로';
+    // 마우스로 왼쪽 위 1/4 을 끌어 까맣게 칠한다
+    await p.locator('#mReset').click(); await p.locator('#mview').scrollIntoViewIfNeeded();
+    const v = await p.locator('#mview').boundingBox();
+    await p.mouse.move(v.x + 2, v.y + 2); await p.mouse.down(); await p.mouse.move(v.x + v.width / 2, v.y + v.height / 2, { steps: 6 }); await p.mouse.up();
+    const hand = await k.image((await k.save(p, () => p.locator('#mSave').click())).data, PNG, [[0.25, 0.25], [0.48, 0.48], [0.75, 0.75]]);
+    assert.deepEqual(hand.px.slice(0, 2).map((c) => c[0] + c[1] + c[2]), [0, 0]); assert.ok(hand.px[2][0] + hand.px[2][1] > 0);
+    return '끌어서 가리기 됨, 안쪽 무늬 ' + notes.join(', ') + ', 바깥은 그대로';
   });
   await k.check('워터마크', async (open) => {
     const p = await open('img-watermark.html');
