@@ -575,6 +575,19 @@ function openPdf(buf,name){
     return doc;
   },function(){throw isLocked(buf)?lockedPdf(name):brokenPdf(name);});
 }
+/* PDF.js 로 연다. 글꼴이 미리 정해진 문자표(KSCms-UHC-H 같은 CMap)를 쓰는 예전 한글 PDF 는 문자표 자료가 없어
+   글자가 말없이 빠진 채 그려진다. 문자표를 찾는 순간을 적어 두고, 그런 결과는 저장하지 않는다 */
+function readPdf(data,name){
+  var missing='';
+  function NoMaps(){}
+  NoMaps.prototype.fetch=function(q){missing=q.name;return Promise.reject(new Error('no CMap '+q.name));};
+  return pdfjsLib.getDocument({isEvalSupported:false,data:data,useWorkerFetch:false,CMapReaderFactory:NoMaps}).promise.then(function(pdf){
+    pdf.checkText=function(){
+      if(missing)throw pdfErr("'"+name+"'의 글꼴을 여기서는 그리지 못해 글자가 빠져요(문자표 "+missing+"). 그래서 저장하지 않았어요. 크롬 같은 프로그램에서 파일을 연 뒤, 인쇄 메뉴에서 'PDF로 저장'을 골라 만든 사본을 넣어 주세요.");
+    };
+    return pdf;
+  });
+}
 function wireDrop(dropId,inputId,onFiles){
   var tab=inputId.slice(2);
   var d=document.getElementById(dropId),inp=document.getElementById(inputId);
@@ -800,7 +813,7 @@ document.getElementById('btnComp').addEventListener('click',function(){
   var srcBytes,out,i=0,total=0;
   file.arrayBuffer().then(function(b){
     srcBytes=b;
-    return pdfjsLib.getDocument({isEvalSupported:false,data:b.slice(0)}).promise;
+    return readPdf(b.slice(0),file.name);
   }).then(function(pdf){
     total=pdf.numPages;
     st('dotComp','stComp','0/'+total+' 페이지 처리 중…','busy');
@@ -815,6 +828,7 @@ document.getElementById('btnComp').addEventListener('click',function(){
         var vp=page.getViewport({scale:scale}),paper=page.getViewport({scale:1});
         var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
         return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){
+          pdf.checkText();
           return new Promise(function(res){cv.toBlob(res,'image/jpeg',q);});
         }).then(function(blob){return blob.arrayBuffer();}).then(function(buf){
           return out.embedJpg(buf).then(function(img){
@@ -939,7 +953,7 @@ document.getElementById('btnToimg').addEventListener('click',function(){
   var pdfDoc,list,done=0,files=[];
   var bytesSum=0;
   function finish(){wrap.style.display='none';btn.disabled=busy.Toimg=false;cancel.hidden=true;if(pdfDoc&&pdfDoc.destroy){try{pdfDoc.destroy();}catch(e){}}pdfDoc=null;}
-  file.arrayBuffer().then(function(b){return pdfjsLib.getDocument({isEvalSupported:false,data:b}).promise;}).then(function(pdf){
+  file.arrayBuffer().then(function(b){return readPdf(b,file.name);}).then(function(pdf){
     pdfDoc=pdf;var rng=document.getElementById('tiRange').value.trim();
     if(rng){try{parseRanges(rng,pdf.numPages);}catch(re){re._pdfMsg=true;throw re;}}
     list=rng?parseRanges(rng,pdf.numPages).sort(function(a,b){return a-b;}):Array.from({length:pdf.numPages},function(_,i){return i;});
@@ -953,6 +967,7 @@ document.getElementById('btnToimg').addEventListener('click',function(){
         var cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
         var c=cv.getContext('2d');if(mime==='image/jpeg'){c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);}
         return page.render({canvasContext:c,viewport:vp}).promise.then(function(){
+          pdf.checkText();
           return new Promise(function(res,rej){cv.toBlob(function(bl){cv.width=cv.height=0;bl?res(bl):rej(new Error('이미지를 만들지 못했어요(메모리 부족일 수 있어요)'));},mime,0.9);});
         });
       }).then(function(bl){

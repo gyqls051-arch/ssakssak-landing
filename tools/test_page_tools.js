@@ -22,6 +22,7 @@ class El {
   remove() {}
   focus() {}
   click() { this.fire('click'); }
+  toBlob(done, type) { done(new Blob([JPEG], { type })); }
   setAttribute(k, v) { this[k] = v; }
   removeAttribute(k) { delete this[k]; }
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
@@ -177,5 +178,44 @@ test('이미지→PDF: 확장자가 바뀐 사진도 넣고, 못 읽는 파일�
     const bad = await runPdf('Img', [fileOf('good.jpg', JPEG), fileOf('bad.png', bytes)]);
     assert.match(bad.error, /'bad\.png'/);
     assert.equal(bad.saved.length, 0);
+  }
+});
+
+// 한글 글자 하나를 encoding 문자표로 적은 한 쪽짜리 PDF
+function koreanPdf(encoding) {
+  const text = 'BT /F1 24 Tf 40 100 Td <b1e8> Tj ET';
+  const objects = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    encoding ? `<< /Type /Font /Subtype /Type0 /BaseFont /Dotum /Encoding /${encoding} /DescendantFonts [6 0 R] >>` : '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    `<< /Length ${text.length} >>\nstream\n${text}\nendstream`,
+    '<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Dotum /CIDSystemInfo << /Registry (Adobe) /Ordering (Korea1) /Supplement 1 >> /DW 1000 /FontDescriptor 7 0 R >>',
+    '<< /Type /FontDescriptor /FontName /Dotum /Flags 4 /FontBBox [0 -200 1000 900] /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 >>'];
+  let pdf = '%PDF-1.4\n';
+  const offsets = objects.map((body, i) => { const at = pdf.length; pdf += `${i + 1} 0 obj\n${body}\nendobj\n`; return at; });
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n` + offsets.map((n) => String(n).padStart(10, '0') + ' 00000 n \n').join('');
+  return Buffer.from(pdf + `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+}
+
+test('PDF 압축·이미지 저장: 글자가 빠질 PDF 는 완료라고 하지 않고 알린다', async () => {
+  const warn = console.log;
+  console.log = () => {}; // 그림판이 없다는 pdf.js 안내
+  let real;
+  try { real = require('../vendor/pdf.min.js'); } finally { console.log = warn; }
+  real.GlobalWorkerOptions.workerSrc = path.join(ROOT, 'vendor', 'pdf.worker.min.js');
+  // 노드에는 그림판이 없어 그리는 대신 그릴 내용만 읽는다. 글꼴은 이때 똑같이 준비된다
+  const pdfjsLib = { GlobalWorkerOptions: {}, getDocument: (options) => ({ promise: real.getDocument({ ...options, verbosity: 0 }).promise.then((pdf) => {
+    const getPage = pdf.getPage.bind(pdf);
+    pdf.getPage = (n) => getPage(n).then((page) => { page.render = () => ({ promise: page.getOperatorList() }); return page; });
+    return pdf;
+  }) }) };
+  const picked = { 'input[name=cLevel]:checked': 'mid', 'input[name=tiFmt]:checked': 'jpg', 'input[name=tiScale]:checked': '1' };
+  for (const tab of ['Comp', 'Toimg']) {
+    for (const encoding of ['KSCms-UHC-H', 'UniKS-UCS2-H']) {
+      const bad = await runPdf(tab, [fileOf('옛문서.pdf', koreanPdf(encoding))], { pdfjsLib, picked });
+      assert.equal(bad.saved.length, 0, tab);
+      assert.match(bad.error, new RegExp("'옛문서\\.pdf'.*" + encoding));
+    }
+    assert.equal((await runPdf(tab, [fileOf('a.pdf', koreanPdf(''))], { pdfjsLib, picked })).error, '', tab);
   }
 });
